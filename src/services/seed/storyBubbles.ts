@@ -198,8 +198,8 @@ export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
     speech(50, 64, 'Almost at the top.', 'قربنا من فوق.'),
   ],
   '/pages/moonlit-blade/06.jpg': [
-    narr(4, 4, 'Three moments, one moon, and a blade that never moved.', 'ثلاث لحظات، قمر واحد، وسيف ما اتحركش.'),
-    speech(50, 64, 'Still waiting?', 'لسه مستنية؟'),
+    narr(4, 4, 'At dawn the blade rested, and the curse was finally gone.', 'مع الفجر السيف ارتاح، واللعنة خلاص راحت.'),
+    speech(50, 64, 'Rest now.', 'ارتاحي دلوقتي.'),
   ],
   '/pages/neon-requiem/06.jpg': [
     narr(4, 4, 'The city lit up for her, one tower at a time.', 'المدينة نوّرت ليها، برج ورا برج.'),
