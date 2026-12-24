@@ -1,0 +1,1 @@
+export { AdminGenres } from './AdminGenres';
