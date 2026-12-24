@@ -18,36 +18,36 @@ const speech = (x: number, y: number, en: string, ar: string): StoryBubble => ({
 
 export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
   '/pages/page-01.jpg': [
-    narr(4, 60, "The rain never stops over the old road.", "المطر ما بيقفش على الطريق القديم."),
-    speech(54, 60, "Who sent you?", "مين بعتك؟"),
+    narr(2, 60, "The rain never stops over the old road.", "المطر ما بيقفش على الطريق القديم."),
+    speech(52, 30, "Who sent you?", "مين بعتك؟"),
   ],
   '/pages/moonlit-blade/02.jpg': [
-    narr(4, 4, "Something in the mist is following the moon.", "حاجة في الضباب بتتبع القمر."),
-    speech(52, 66, "Show yourself.", "اظهر."),
+    narr(2, 2, "Something in the mist is following the moon.", "حاجة في الضباب بتتبع القمر."),
+    speech(54, 68, "Show yourself.", "اظهر."),
   ],
   '/pages/moonlit-blade/03.jpg': [
-    narr(4, 80, "She laid the blade down, and the shrine went quiet.", "حطّت السيف على الأرض، والمعبد سكت."),
-    speech(50, 10, "I came to end this.", "جيت أنهي الموضوع ده."),
+    narr(2, 2, "She laid the blade down, and the shrine went quiet.", "حطّت السيف على الأرض، والمعبد سكت."),
+    speech(54, 36, "I came to end this.", "جيت أنهي الموضوع ده."),
   ],
   '/pages/moonlit-blade/04.jpg': [
-    narr(4, 4, "Alone in the grass, under the biggest moon of the year.", "لوحدها في الحشيش، تحت أكبر قمر في السنة."),
-    speech(50, 66, "The curse ends tonight.", "اللعنة بتخلص الليلة."),
+    narr(2, 4, "Alone in the grass, under the biggest moon of the year.", "لوحدها في الحشيش، تحت أكبر قمر في السنة."),
+    speech(50, 78, "The curse ends tonight.", "اللعنة بتخلص الليلة."),
   ],
   '/pages/moonlit-blade/05.jpg': [
-    narr(4, 4, "One pull of the blade, and the mist tore open.", "سحبة واحدة للسيف، والضباب اتشق."),
-    speech(52, 62, "Now, moon. Let go.", "دلوقتي يا قمر، سيب."),
+    narr(2, 70, "One pull of the blade, and the mist tore open.", "سحبة واحدة للسيف، والضباب اتشق."),
+    speech(52, 80, "Now, moon. Let go.", "دلوقتي يا قمر، سيب."),
   ],
   '/pages/page-03.jpg': [
-    narr(4, 4, "Every memory here has a price tag.", "كل ذكرى هنا ليها سعر."),
-    speech(52, 62, "I need one memory back.", "عايزة ذكرى واحدة ترجع."),
+    narr(2, 2, "Every memory here has a price tag.", "كل ذكرى هنا ليها سعر."),
+    speech(54, 66, "I need one memory back.", "عايزة ذكرى واحدة ترجع."),
   ],
   '/pages/neon-requiem/02.jpg': [
-    narr(4, 80, "The job pays well. Her past pays more.", "الشغلانة بتدفع كويس، وماضيها بيدفع أكتر."),
-    speech(50, 8, "Erase the file. Keep the girl.", "امسح الملف، واسيب البنت."),
+    narr(2, 70, "The job pays well. Her past pays more.", "الشغلانة بتدفع كويس، وماضيها بيدفع أكتر."),
+    speech(52, 36, "Erase the file. Keep the girl.", "امسح الملف، واسيب البنت."),
   ],
   '/pages/neon-requiem/03.jpg': [
-    narr(4, 4, "When the last sign goes dark, the city forgets too.", "لما آخر لافتة تنطفي، المدينة هتنسى كمان."),
-    speech(52, 64, "Don't look at the sign.", "ماتبصش على اللافتة."),
+    narr(2, 2, "When the last sign goes dark, the city forgets too.", "لما آخر لافتة تنطفي، المدينة هتنسى كمان."),
+    speech(28, 70, "Don't look at the sign.", "ماتبصش على اللافتة."),
   ],
   '/pages/neon-requiem/04.jpg': [
     narr(4, 4, "Six locks, six lies, one way in.", "ست أقفال، ست أكاذيب، ودخلة واحدة."),
@@ -110,8 +110,8 @@ export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
     speech(40, 60, "Lead us home, Prince.", "وديني البيت يا أمير."),
   ],
   '/pages/page-02.jpg': [
-    narr(4, 4, "Beyond the ridge, the old oath still burns.", "ورا الجبل، القسم القديم لسه بيتحرق."),
-    speech(52, 64, "The oath is still alive.", "القسم لسه عايش."),
+    narr(2, 2, "Beyond the ridge, the old oath still burns.", "ورا الجبل، القسم القديم لسه بيتحرق."),
+    speech(56, 52, "The oath is still alive.", "القسم لسه عايش."),
   ],
   '/pages/echo-protocol/01.jpg': [
     narr(4, 4, "Unit 7 has been silent for six years. Until now.", "الوحدة 7 كانت ساكتة ست سنين. لحد دلوقتي."),
@@ -198,8 +198,8 @@ export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
     speech(50, 64, 'Almost at the top.', 'قربنا من فوق.'),
   ],
   '/pages/moonlit-blade/06.jpg': [
-    narr(4, 4, 'At dawn the blade rested, and the curse was finally gone.', 'مع الفجر السيف ارتاح، واللعنة خلاص راحت.'),
-    speech(50, 64, 'Rest now.', 'ارتاحي دلوقتي.'),
+    narr(2, 74, 'At dawn the blade rested, and the curse was finally gone.', 'مع الفجر السيف ارتاح، واللعنة خلاص راحت.'),
+    speech(56, 82, 'Rest now.', 'ارتاحي دلوقتي.'),
   ],
   '/pages/neon-requiem/06.jpg': [
     narr(4, 4, 'The city lit up for her, one tower at a time.', 'المدينة نوّرت ليها، برج ورا برج.'),
