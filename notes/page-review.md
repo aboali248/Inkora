@@ -1,0 +1,24 @@
+# Page review notes (bubble placement)
+Coordinates: x/y are percent from top-left of the page image.
+
+## crimson-orchard
+- 04: top wide: school gate and orchard at dusk, red apples in trees. Middle-left: classroom desk, open notebook, red apple. Middle-right: frightened girl looking sideways. Bottom wide: dusk orchard, dark silhouettes standing among trees.
+- 05: left tall: girl in sailor uniform walks away into orchard toward sunset. Top-right: black loafer in grass. Middle-right: torn white ribbon on branch. Bottom-right: night school window.
+- 06: top wide: long hallway with lockers and one hanging bulb. Bottom-left: girl holding apple, worried face. Bottom-right: hand-shaped shadow on floor.
+
+## ashen-crown
+- 01: top wide: burning ruined city, torn banners. Middle-left: hooded young man kneels holding glowing crown. Middle-right top: close-up eye, crown reflected. Middle-right bottom: close-up eye, crown reflected. Bottom wide: crowd of silhouettes watching him walk away with crown.
+- 02: top wide: ruined throne hall, light beam, throne. Middle-left: old man kneels with dagger. Middle-right: young crowned man seated on lion-carved throne. Bottom wide: long shadow of crowned figure on marble floor, broken banners.
+
+## Status
+- Bubbles repositioned from this review: crimson-orchard 04, 05, 06; ashen-crown 01, 02.
+- Still to review: ashen-crown 03, 04, 05; echo-protocol 01-06; lantern-alley 01-06; iron-petal 01-05.
+
+## ashen-crown (continued)
+- 03: top wide: ruined city through a gate, banners. Middle-left: kneeling man with glowing crown. Middle-right: close-up eyes reflecting crown. Bottom wide: crowd of hooded backs watching him walk away.  NOTE: composition is close to ashen-crown/01 (same kneeling/crown/crowd beats); consider regenerating if it reads as a repeat.
+- 04: one wide panorama: crowned man leads a long line of refugees (mother with baby, child, old man with staff) away from burning city across a plain.
+- 05: left column top: burning castle gate. Left bottom: old man with hand on chin. Center column: crowned king stands on a burning bridge. Right top: burning banner. Right bottom: kneeling crowd of people.
+
+## echo-protocol
+- 01: top wide: giant mech in hangar, technicians on gantries. Middle-left: woman with ponytail touches cockpit glass. Middle-right: monitor with heartbeat line, woman's face beside it. Bottom wide: close-up of mech head with blue eye.
+- 02: top wide: airfield at dawn, transport plane with ramp open. Middle-left: pilot in cockpit, grimacing. Middle-right: close-up of blue mech eye. Bottom wide: full mech standing in gantry, crew below.
