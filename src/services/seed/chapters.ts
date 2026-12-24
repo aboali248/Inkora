@@ -25,7 +25,6 @@ export function buildSeedChapters(mangaUpdatedAt: Record<string, string>): Chapt
         number: n,
         title: null,
         pages: pagesFor(mangaId, pageCount, n).map((p) => p.src),
-        captions: pagesFor(mangaId, pageCount, n).map((p) => p.caption),
         publishedAt: new Date(updated - (count - n) * 7 * 86_400_000).toISOString(),
         views: 1000 + ((n * 977 + mangaId.length * 313) % 90_000),
       });

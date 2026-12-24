@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import type { ReaderFit } from '@/types/reader';
+import { STORY_BUBBLES } from '@/services/seed/storyBubbles';
+import { StoryBubble } from './StoryBubble';
 
 interface PageImageProps {
   src: string;
@@ -23,16 +25,19 @@ export function PageImage({ src, label, fit, eager, className, maxHeightClass = 
           <ImageOff className="size-10" aria-hidden />
         </div>
       ) : (
-        <img
-          src={src}
-          alt={label}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-          draggable={false}
-          onLoad={() => setState('ready')}
-          onError={() => setState('error')}
-          className={cn('select-none transition-opacity duration-300', sizing, state === 'ready' ? 'opacity-100' : 'opacity-0')}
-        />
+        <div className={cn('relative', fit === 'width' ? 'w-full' : 'max-w-full')}>
+          <img
+            src={src}
+            alt={label}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            draggable={false}
+            onLoad={() => setState('ready')}
+            onError={() => setState('error')}
+            className={cn('select-none transition-opacity duration-300', sizing, state === 'ready' ? 'opacity-100' : 'opacity-0')}
+          />
+          {state === 'ready' && STORY_BUBBLES[src]?.map((bubble, i) => <StoryBubble key={i} {...bubble} />)}
+        </div>
       )}
     </div>
   );

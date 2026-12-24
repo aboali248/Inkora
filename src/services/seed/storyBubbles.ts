@@ -1,0 +1,168 @@
+import type { Localized } from '@/types/common';
+
+/**
+ * Story text placed on top of each page image.
+ * `x` and `y` are percentages from the top-left corner of the image.
+ * Edit the English and Arabic text here freely; the reader shows the one matching the site language.
+ * kind: "speech" = white bubble, "narration" = dark caption box.
+ */
+export interface StoryBubble {
+  kind: 'speech' | 'narration';
+  x: number;
+  y: number;
+  text: Localized;
+}
+
+const narr = (x: number, y: number, en: string, ar: string): StoryBubble => ({ kind: 'narration', x, y, text: { en, ar } });
+const speech = (x: number, y: number, en: string, ar: string): StoryBubble => ({ kind: 'speech', x, y, text: { en, ar } });
+
+export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
+  '/pages/page-01.jpg': [
+    narr(4, 4, "The rain never stops over the old road.", "المطر ما بيقفش على الطريق القديم."),
+    speech(54, 60, "Who sent you?", "مين بعتك؟"),
+  ],
+  '/pages/moonlit-blade/02.jpg': [
+    narr(4, 4, "Something in the mist is following the moon.", "حاجة في الضباب بتتبع القمر."),
+    speech(52, 66, "Show yourself.", "اظهر."),
+  ],
+  '/pages/moonlit-blade/03.jpg': [
+    narr(4, 80, "She laid the blade down, and the shrine went quiet.", "حطّت السيف على الأرض، والمعبد سكت."),
+    speech(50, 10, "I came to end this.", "جيت أنهي الموضوع ده."),
+  ],
+  '/pages/moonlit-blade/04.jpg': [
+    narr(4, 4, "Alone in the grass, under the biggest moon of the year.", "لوحدها في الحشيش، تحت أكبر قمر في السنة."),
+    speech(50, 66, "The curse ends tonight.", "اللعنة بتخلص الليلة."),
+  ],
+  '/pages/moonlit-blade/05.jpg': [
+    narr(4, 4, "One pull of the blade, and the mist tore open.", "سحبة واحدة للسيف، والضباب اتشق."),
+    speech(52, 62, "Now, moon. Let go.", "دلوقتي يا قمر، سيب."),
+  ],
+  '/pages/page-03.jpg': [
+    narr(4, 4, "Every memory here has a price tag.", "كل ذكرى هنا ليها سعر."),
+    speech(52, 62, "I need one memory back.", "عايزة ذكرى واحدة ترجع."),
+  ],
+  '/pages/neon-requiem/02.jpg': [
+    narr(4, 80, "The job pays well. Her past pays more.", "الشغلانة بتدفع كويس، وماضيها بيدفع أكتر."),
+    speech(50, 8, "Erase the file. Keep the girl.", "امسح الملف، واسيب البنت."),
+  ],
+  '/pages/neon-requiem/03.jpg': [
+    narr(4, 4, "When the last sign goes dark, the city forgets too.", "لما آخر لافتة تنطفي، المدينة هتنسى كمان."),
+    speech(52, 64, "Don't look at the sign.", "ماتبصش على اللافتة."),
+  ],
+  '/pages/neon-requiem/04.jpg': [
+    narr(4, 4, "Six locks, six lies, one way in.", "ست أقفال، ست أكاذيب، ودخلة واحدة."),
+    speech(50, 66, "Heartbeat is steady. Go.", "نبض القلب مستقر. يلا."),
+  ],
+  '/pages/neon-requiem/05.jpg': [
+    narr(4, 4, "She walked into the glow and didn't look back.", "مشيت داخل الضوء من غير ما أبص ورا."),
+    speech(52, 62, "Coming back?", "هترجعي؟"),
+  ],
+  '/pages/starbound-teahouse/01.jpg': [
+    narr(4, 4, "The kettle is always warm for late travelers.", "الإبريق دايمًا سخن للمسافرين المتأخرين."),
+    speech(52, 64, "One cup, please. Just one.", "كوباية واحدة من فضلك."),
+  ],
+  '/pages/starbound-teahouse/02.jpg': [
+    narr(4, 4, "Tonight the stars came in for tea.", "الليلة النجوم دخلت تشرب شاي."),
+    speech(50, 62, "They like the honey kind.", "هما بيحبوا اللي فيه عسل."),
+  ],
+  '/pages/starbound-teahouse/03.jpg': [
+    narr(4, 80, "Someone drew the constellation of a friend.", "حد رسم كوكبة لصاحبه."),
+    speech(52, 10, "Hold still, I'm almost done.", "استني شوية، خلصت تقريبًا."),
+  ],
+  '/pages/starbound-teahouse/04.jpg': [
+    narr(4, 4, "Two bowls of soup, and the whole sky leaning in.", "طبقين شوربة، والسما كلها ميلة تسمع."),
+    speech(52, 66, "The sky is listening.", "السما بتسمع."),
+  ],
+  '/pages/crimson-orchard/01.jpg': [
+    narr(4, 4, "Her seat stayed empty. Nobody moved it.", "كرسيها فضل فاضي، ومحدش حركه."),
+    speech(52, 62, "Who keeps saying her name?", "مين فضل بيقول اسمها؟"),
+  ],
+  '/pages/crimson-orchard/02.jpg': [
+    narr(4, 80, "A note under the door. No name, only a date.", "ورقة تحت الباب. من غير اسم، بس تاريخ."),
+    speech(50, 10, "Meet me at the gate. Midnight.", "قابلني عند البوابة. نص الليل."),
+  ],
+  '/pages/crimson-orchard/03.jpg': [
+    narr(4, 4, "The old class photo was turned face down for a reason.", "صورة الفصل القديمة كانت مقلوبة لسبب."),
+    speech(52, 66, "Don't turn it back.", "ماترجعهاش."),
+  ],
+  '/pages/crimson-orchard/04.jpg': [
+    narr(4, 4, "At dusk, the orchard whispers the names of the silent.", "مع الغروب، البستان بيهمس بأسامي اللي ساكتين."),
+    speech(50, 64, "Did you hear that?", "سمعت ده؟"),
+  ],
+  '/pages/crimson-orchard/05.jpg': [
+    narr(4, 80, "A single shoe on the grass. She never reached the gate.", "جزمة واحدة على الحشيش. هي ماوصلتش للبوابة."),
+    speech(52, 8, "She was right here.", "كانت هنا بالظبط."),
+  ],
+  '/pages/ashen-crown/01.jpg': [
+    narr(4, 4, "The capital still smokes after three winters.", "العاصمة لسه بتدخن بعد تلات شتاوات."),
+    speech(50, 64, "Your Majesty, the gates are open.", "يا جلالة الملك، البوابات مفتوحة."),
+  ],
+  '/pages/ashen-crown/02.jpg': [
+    narr(4, 80, "The crown chose him. The court did not.", "التاج اختاره هو، والبلاط ما اختارهوش."),
+    speech(52, 10, "The crown doesn't lie.", "التاج مابيكدبش."),
+  ],
+  '/pages/ashen-crown/03.jpg': [
+    narr(4, 4, "He walked into the ash without looking back.", "مشي في الرماد من غير ما يبص ورا."),
+    speech(52, 66, "Don't look back.", "ماتبصش ورا."),
+  ],
+  '/pages/ashen-crown/04.jpg': [
+    narr(4, 4, "The exiles walked for days toward a city with no king.", "المنفيين مشيوا أيام لمدينة مابقاش ليها ملك."),
+    speech(40, 60, "Lead us home, Prince.", "وديني البيت يا أمير."),
+  ],
+  '/pages/page-02.jpg': [
+    narr(4, 4, "Beyond the ridge, the old oath still burns.", "ورا الجبل، القسم القديم لسه بيتحرق."),
+    speech(52, 64, "The oath is still alive.", "القسم لسه عايش."),
+  ],
+  '/pages/echo-protocol/01.jpg': [
+    narr(4, 4, "Unit 7 has been silent for six years. Until now.", "الوحدة 7 كانت ساكتة ست سنين. لحد دلوقتي."),
+    speech(52, 62, "Pilot, wake up.", "يا طيارة، صحي."),
+  ],
+  '/pages/echo-protocol/02.jpg': [
+    narr(4, 80, "The cockpit lights came on before anyone touched the switch.", "أنوار الكابينة ولعت قبل ما حد يلمس المفتاح."),
+    speech(50, 8, "Who turned you on?", "مين شغّلك؟"),
+  ],
+  '/pages/echo-protocol/03.jpg': [
+    narr(4, 4, "A voice on the radio knew her callsign.", "صوت في الراديو عرف اسم النداء بتاعها."),
+    speech(52, 64, "Callsign: Echo. Welcome back.", "اسم النداء: صدى. نورتي تاني."),
+  ],
+  '/pages/echo-protocol/04.jpg': [
+    narr(4, 80, "The machine turned its head. It was waiting for her.", "الماكينة لفت راسها. كانت مستنياها."),
+    speech(52, 10, "Hold on, I'm coming.", "استني، جاية."),
+  ],
+  '/pages/echo-protocol/05.jpg': [
+    narr(4, 4, "Inside the circle, the pilot saw the mech see her back.", "جوّا الدايرة، الطيارة شافت الماكينة شايفاها."),
+    speech(40, 62, "It sees me.", "شايفني."),
+  ],
+  '/pages/lantern-alley/01.jpg': [
+    narr(4, 4, "Under the same lantern, for the third night in a row.", "تحت نفس الفانوس، لتالت ليلة على التوالي."),
+    speech(52, 64, "You again?", "إنتِ تاني؟"),
+  ],
+  '/pages/lantern-alley/02.jpg': [
+    narr(4, 80, "One bowl, two spoons, and a laugh that lasted too long.", "طبق واحد، ملعقتين، وضحكة طولت شوية."),
+    speech(50, 10, "Two spoons? You planned this.", "ملعقتين؟ كنت مخططلي."),
+  ],
+  '/pages/lantern-alley/03.jpg': [
+    narr(4, 4, "The letter was never opened. The lantern went out instead.", "الجواب ماتفتحش. الفانوس طفى بدله."),
+    speech(52, 66, "I can't read it. Not yet.", "مش قادرة أقرأه. لسه."),
+  ],
+  '/pages/lantern-alley/04.jpg': [
+    narr(4, 4, "Every step on the wet stones brought them closer.", "كل خطوة على الحجارة المبلولة قربتهم."),
+    speech(50, 64, "Stay under my umbrella.", "خليكي تحت الشمسية."),
+  ],
+  '/pages/iron-petal/01.jpg': [
+    narr(4, 4, "The guilds knock politely. Then they stop knocking.", "النقابات بتخبط بأدب، وبعدين بتبطل تخبط."),
+    speech(52, 64, "Open the door, inventor.", "افتحي الباب يا مخترعة."),
+  ],
+  '/pages/iron-petal/02.jpg': [
+    narr(4, 80, "The petals opened, and the square went silent.", "البتلات اتفتحت، والميدان سكت."),
+    speech(50, 10, "It's not a weapon. It's a promise.", "ده مش سلاح، ده وعد."),
+  ],
+  '/pages/iron-petal/03.jpg': [
+    narr(4, 4, "Her mentor gave her one gear. It was the key to everything.", "أستاذها أداها ترس واحد. كان مفتاح كل حاجة."),
+    speech(52, 66, "Keep this. It opens the city.", "خليه معاكِ، ده بيفتح المدينة."),
+  ],
+  '/pages/iron-petal/04.jpg': [
+    narr(4, 80, "Four gears, four clues, one city waiting for the bloom.", "أربع تروس، أربع أدلة، ومدينة مستنية التفتح."),
+    speech(50, 10, "Time to bloom.", "وقت التفتح."),
+  ],
+};

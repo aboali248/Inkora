@@ -37,8 +37,6 @@ export interface Chapter {
   number: number;
   title: Localized | null;
   pages: string[];
-  /** Optional story line per page, same length as `pages`. */
-  captions?: Localized[];
   publishedAt: string;
   views: number;
 }
