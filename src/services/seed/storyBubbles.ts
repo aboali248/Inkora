@@ -76,10 +76,9 @@ export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
     narr(3, 58, "Only the garden lanterns were still awake.", "الفوانيس اللي في الجنينة كانت لسه صاحية."),
   ],
   '/pages/starbound-teahouse/03.jpg': [
-    narr(3, 3, "The teahouse on the lake was full every night.", "المقهى اللي على البحيرة كان مليان كل ليلة."),
-    speech(4, 36, "Tell me the story again!", "احكيها تاني!"),
-    narr(54, 56, "Her map had the whole lake in it.", "خريطتها فيها البحيرة كلها."),
-    narr(56, 88, "Thousands of lanterns rose over the lake.", "آلاف الفوانيس طلعت فوق البحيرة."),
+    narr(56, 2, "A paper boat drifted out past the last lantern.", "مركب ورق عدّت آخر فانوس."),
+    speech(44, 14, "Tea for the boat, too.", "شاي للمركب كمان."),
+    narr(2, 78, "Every night the lake got one new light.", "كل ليلة البحيرة كانت بتاخد نور جديد."),
   ],
   '/pages/starbound-teahouse/04.jpg': [
     narr(3, 3, "Autumn came, and the teahouse kept its lights on.", "الخريف جه، والمقهى فضل منور."),
@@ -124,9 +123,9 @@ export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
     narr(54, 86, "Only his shadow still wears the crown.", "الضل بس هو اللي لابس التاج."),
   ],
   '/pages/ashen-crown/03.jpg': [
-    narr(3, 3, "Three winters of war, and the gates still burn.", "تلات شتاوات حرب، والبوابات لسه بتتحرق."),
-    speech(57, 58, "I see my own face in the embers.", "شايف وشي في الجمر."),
-    narr(54, 68, "They followed him out of the ashes.", "اتبعوه خارج الرماد."),
+    narr(2, 2, "The bakery was the only place still warm.", "المخبز كان المكان الوحيد اللي لسه دافي."),
+    speech(3, 60, "Eat first, little one.", "كُل الأول يا صغيرة."),
+    speech(64, 36, "Are you sure?", "متأكد؟"),
   ],
   '/pages/ashen-crown/04.jpg': [
     speech(42, 5, "Keep walking. The road is long.", "كملوا. الطريق طويل."),
