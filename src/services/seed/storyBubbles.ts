@@ -128,16 +128,21 @@ export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
     narr(3, 54, "The steel giant stood up, and the gantry shook.", "العملاق الحديد وقف، والجانتري اهتز."),
   ],
   '/pages/echo-protocol/03.jpg': [
-    narr(4, 4, "A voice on the radio knew her callsign.", "صوت في الراديو عرف اسم النداء بتاعها."),
-    speech(52, 64, "Callsign: Echo. Welcome back.", "اسم النداء: صدى. نورتي تاني."),
+    narr(3, 3, "The city below had been empty for eleven years.", "المدينة اللي تحت فضيت من إحدى عشرة سنة."),
+    speech(32, 40, "Something is answering me.", "فيه حاجة بترد عليا."),
+    narr(54, 36, "A red line runs straight to the river.", "خط أحمر بيجري على طول لحد النهر."),
+    speech(4, 68, "Stay where I can see you.", "خليك في مكان أشوفك فيه."),
+    narr(2, 90, "It knelt by the water and waited.", "ركع جنب الميه واستنى."),
   ],
   '/pages/echo-protocol/04.jpg': [
-    narr(4, 80, "The machine turned its head. It was waiting for her.", "الماكينة لفت راسها. كانت مستنياها."),
-    speech(52, 10, "Hold on, I'm coming.", "استني، جاية."),
+    narr(3, 3, "The hangar lights came on, one tower at a time.", "أنوار الهانجار اتفتحت برج ورا التاني."),
+    speech(4, 58, "Echo, can you hear me?", "إيكو، بتسمعيني؟"),
+    speech(56, 40, "Don't leave me alone again.", "ماتسيبنيش لوحدي تاني."),
+    narr(3, 68, "Its eye turned toward her voice.", "عينها لفت على صوتها."),
   ],
   '/pages/echo-protocol/05.jpg': [
-    narr(4, 4, "Inside the circle, the pilot saw the mech see her back.", "جوّا الدايرة، الطيارة شافت الماكينة شايفاها."),
-    speech(40, 62, "It sees me.", "شايفني."),
+    narr(3, 3, "Two years of quiet, and the hangar still hummed.", "سنتين هدوء، والهانجار لسه بيطن."),
+    speech(60, 26, "Stay with me, Echo.", "خليك معايا يا إيكو."),
   ],
   '/pages/lantern-alley/01.jpg': [
     narr(4, 4, "Under the same lantern, for the third night in a row.", "تحت نفس الفانوس، لتالت ليلة على التوالي."),
@@ -191,8 +196,9 @@ export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
     speech(76, 84, "We rebuild from the ash.", "هنبني من تاني من الرماد."),
   ],
   '/pages/echo-protocol/06.jpg': [
-    narr(4, 4, 'Three stripes, one launch, and no way back.', 'تلات خطوط، وإقلاع واحد، ومفيش رجوع.'),
-    speech(50, 64, 'Launch!', 'إقلاع!'),
+    narr(3, 3, "The launch window opened at 06:12.", "نافذة الإطلاق اتفتحت الساعة 6 و12."),
+    speech(3, 40, "Go! Go! Go!", "يلا! يلا! يلا!"),
+    narr(56, 68, "Echo rose through the clouds.", "إيكو طلعت فوق السحاب."),
   ],
   '/pages/lantern-alley/05.jpg': [
     narr(4, 4, 'The rain stopped, and the lanterns stayed lit.', 'المطر وقف، والفوانيس فضلت منوّرة.'),

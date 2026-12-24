@@ -22,3 +22,9 @@ Coordinates: x/y are percent from top-left of the page image.
 ## echo-protocol
 - 01: top wide: giant mech in hangar, technicians on gantries. Middle-left: woman with ponytail touches cockpit glass. Middle-right: monitor with heartbeat line, woman's face beside it. Bottom wide: close-up of mech head with blue eye.
 - 02: top wide: airfield at dawn, transport plane with ramp open. Middle-left: pilot in cockpit, grimacing. Middle-right: close-up of blue mech eye. Bottom wide: full mech standing in gantry, crew below.
+
+## echo-protocol (continued)
+- 03: top wide: night ruins, mech standing with sparks. Middle-left: woman with headphones, monitors. Middle-right: map of city with red line to river. Bottom wide: woman on bridge, mech kneeling by the river.
+- 04: top wide: hangar, mech standing. Middle-left: woman's hand on cockpit glass. Middle-right: woman's face in blue holo light. Bottom wide: close-up of mech head, blue eye.
+- 05: one large hangar shot: mech standing. Top-right inset: pilot's face in cockpit light.
+- 06: three diagonal bands: mech head with blue eye at top, pilot shouting in helmet in middle, fist in foreground and rocket launch into sky at bottom.
