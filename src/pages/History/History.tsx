@@ -45,7 +45,6 @@ export function History() {
     <div className="mx-auto w-full max-w-4xl space-y-8 px-4 py-10 sm:px-6">
       <PageHeader
         title={t('hist.title')}
-        subtitle={t('hist.subtitle')}
         actions={items.length > 0 ? (
           <Button variant="danger" size="sm" onClick={() => setPending({ kind: 'all' })} icon={<Trash2 className="size-4" aria-hidden />}>{t('hist.clearAll')}</Button>
         ) : undefined}

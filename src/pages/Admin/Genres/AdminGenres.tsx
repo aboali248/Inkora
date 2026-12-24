@@ -61,7 +61,7 @@ export function AdminGenres() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('admin.genreTitle')} subtitle={t('admin.genreSubtitle')} />
+      <PageHeader title={t('admin.genreTitle')} />
       <section className="panel grid gap-4 rounded-2xl p-5 md:grid-cols-[1fr_1fr_auto] md:items-end">
         <TextField label={t('admin.genreName')} value={en} onChange={(e) => { setEn(e.target.value); setError(null); }} error={error ?? undefined} />
         <TextField label={t('admin.genreNameAr')} value={ar} onChange={(e) => setAr(e.target.value)} dir="rtl" />

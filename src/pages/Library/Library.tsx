@@ -43,7 +43,7 @@ export function Library() {
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-10 sm:px-6">
-      <PageHeader title={t('lib.title')} subtitle={t('lib.subtitle')} />
+      <PageHeader title={t('lib.title')} />
       <Segmented label={t('lib.title')} value={shelf} onChange={setShelf} className="w-full sm:w-auto" options={tabs.map((tab) => ({ value: tab.value, label: tab.count !== undefined ? `${tab.label} (${tab.count})` : tab.label, icon: tab.icon }))} />
 
       {!isList && (

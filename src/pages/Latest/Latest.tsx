@@ -36,7 +36,6 @@ export function Latest() {
     <div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-10 sm:px-6">
       <PageHeader
         title={t('latest.title')}
-        subtitle={t('latest.subtitle')}
         actions={
           <Segmented
             label={t('common.all')}

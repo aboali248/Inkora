@@ -103,7 +103,7 @@ export function AdminChapters() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('admin.chapterTitle')} subtitle={t('admin.chapterSubtitle')} />
+      <PageHeader title={t('admin.chapterTitle')} />
 
       <section className="panel grid gap-4 rounded-2xl p-5 md:grid-cols-[1.3fr_0.7fr_1fr_auto] md:items-end" aria-label={t('admin.addChapter')}>
         <SelectField label={t('admin.selectManga')} value={mangaId} onChange={(e) => setMangaId(e.target.value)} options={manga.map((m) => ({ value: m.id, label: pick(m.title, lang) }))} />

@@ -82,7 +82,6 @@ export function AdminManga() {
     <div className="space-y-6">
       <PageHeader
         title={t('admin.mangaTitle')}
-        subtitle={t('admin.mangaSubtitle')}
         actions={<Button variant="primary" onClick={() => setEditing({ mode: 'create' })} icon={<Plus className="size-4" aria-hidden />}>{t('admin.addManga')}</Button>}
       />
       <div className="relative max-w-md">

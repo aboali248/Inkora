@@ -39,7 +39,6 @@ export function AdminDashboard() {
     <div className="space-y-8">
       <PageHeader
         title={t('admin.title')}
-        subtitle={t('admin.subtitle')}
         actions={<Button variant="danger" size="sm" onClick={() => setConfirm(true)} icon={<RotateCcw className="size-4" aria-hidden />}>{t('admin.resetCatalog')}</Button>}
       />
 

@@ -29,7 +29,7 @@ export function AdminFeatured() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('admin.feat.title')} subtitle={t('admin.feat.subtitle')} actions={<Badge tone="primary">{t('admin.feat.count', { n: formatNumber(featured.length, lang) })}</Badge>} />
+      <PageHeader title={t('admin.feat.title')} actions={<Badge tone="primary">{t('admin.feat.count', { n: formatNumber(featured.length, lang) })}</Badge>} />
       {featured.length === 0 && <EmptyState icon={<Star className="size-7" aria-hidden />} title={t('admin.feat.empty')} />}
       <ul className="grid gap-3 md:grid-cols-2">
         {manga.map((m) => (

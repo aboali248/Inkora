@@ -50,17 +50,13 @@ export function HeroSection({ items }: { items: Manga[] }) {
       className="relative isolate overflow-hidden border-b border-line"
     >
       <div key={current.id} className="absolute inset-0 -z-10 animate-fade-up">
-        <img src={current.banner} alt="" aria-hidden className="h-full w-full object-cover opacity-40 blur-[1px] scale-105" />
+        <img src={current.banner} alt="" aria-hidden className="animate-ken-burns h-full w-full object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/20 rtl:bg-gradient-to-l" aria-hidden />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent" aria-hidden />
       </div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 md:min-h-[540px] md:grid-cols-[1fr_auto] md:py-16 lg:gap-12">
         <div key={`text-${current.id}`} className="animate-fade-up space-y-5">
-          <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-            <span className="size-1.5 rounded-full bg-accent" aria-hidden />
-            {t('home.hero.eyebrow')}
-          </p>
           <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
           <div className="flex flex-wrap items-center gap-2">
             <TypeBadge type={current.type} />
@@ -68,7 +64,7 @@ export function HeroSection({ items }: { items: Manga[] }) {
             <Rating value={current.rating} size="md" />
             <span className="text-sm text-muted">{current.year}</span>
           </div>
-          <p className="line-clamp-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{pick(current.description, lang)}</p>
+          <p className="line-clamp-2 hidden max-w-xl text-sm leading-relaxed text-muted sm:block sm:text-base">{pick(current.description, lang)}</p>
           <div className="flex flex-wrap gap-2">
             {current.genres.slice(0, 4).map((g) => <GenreChip key={g} id={g} asLink={false} />)}
           </div>

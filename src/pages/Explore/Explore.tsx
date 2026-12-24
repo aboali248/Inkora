@@ -37,7 +37,7 @@ export function Explore() {
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-10 sm:px-6">
-      <PageHeader title={t('explore.title')} subtitle={t('explore.subtitle')} />
+      <PageHeader title={t('explore.title')} />
       <div className="grid gap-8 lg:grid-cols-[18rem_1fr] xl:grid-cols-[20rem_1fr]">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <button

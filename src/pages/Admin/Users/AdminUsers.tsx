@@ -60,7 +60,7 @@ export function AdminUsers() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('admin.users.title')} subtitle={t('admin.users.subtitle')} />
+      <PageHeader title={t('admin.users.title')} />
       <AdminTable
         caption={t('admin.users.title')}
         empty={t('admin.users.empty')}

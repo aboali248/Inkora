@@ -35,7 +35,7 @@ export function AdminModeration() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('admin.mod.title')} subtitle={t('admin.mod.subtitle')} />
+      <PageHeader title={t('admin.mod.title')} />
       <Segmented
         label={t('admin.mod.title')}
         value={filter}

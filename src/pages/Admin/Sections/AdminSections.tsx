@@ -45,7 +45,6 @@ export function AdminSections() {
     <div className="space-y-6">
       <PageHeader
         title={t('admin.sec.title')}
-        subtitle={t('admin.sec.subtitle')}
         actions={
           <Button variant="secondary" size="sm" onClick={() => save(DEFAULT_SECTIONS.map((s) => ({ ...s })), 'admin.sec.resetDone')} icon={<RotateCcw className="size-4" aria-hidden />}>
             {t('admin.sec.resetDefault')}
