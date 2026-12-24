@@ -1,0 +1,1 @@
+export { AdminManga } from './AdminManga';

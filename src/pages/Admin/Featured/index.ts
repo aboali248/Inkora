@@ -1,0 +1,1 @@
+export { AdminFeatured } from './AdminFeatured';
