@@ -18,7 +18,7 @@ const speech = (x: number, y: number, en: string, ar: string): StoryBubble => ({
 
 export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
   '/pages/page-01.jpg': [
-    narr(4, 4, "The rain never stops over the old road.", "المطر ما بيقفش على الطريق القديم."),
+    narr(4, 60, "The rain never stops over the old road.", "المطر ما بيقفش على الطريق القديم."),
     speech(54, 60, "Who sent you?", "مين بعتك؟"),
   ],
   '/pages/moonlit-blade/02.jpg': [

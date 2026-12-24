@@ -1,13 +1,9 @@
-/** One original illustrated page; its story text lives in storyBubbles.ts. */
+/** Each title is one story in reading order: chapter 1 walks its pages from start to finish. */
 export interface StoryPage {
   src: string;
 }
 
-/**
- * Each title has its own pool of original pages in mixed art styles
- * (ink, watercolor, sumi-e, western comic, woodcut, oil, synthwave).
- * Chapters draw from their title's pool only, so stories never share art.
- */
+/** Original pages per title, in story order. Chapters repeat this arc once it ends. */
 export const STORY_PAGES: Record<string, StoryPage[]> = {
   'moonlit-blade': [
     { src: '/pages/page-01.jpg' },
@@ -37,16 +33,16 @@ export const STORY_PAGES: Record<string, StoryPage[]> = {
     { src: '/pages/crimson-orchard/01.jpg' },
     { src: '/pages/crimson-orchard/02.jpg' },
     { src: '/pages/crimson-orchard/03.jpg' },
+    { src: '/pages/crimson-orchard/06.jpg' },
     { src: '/pages/crimson-orchard/04.jpg' },
     { src: '/pages/crimson-orchard/05.jpg' },
-    { src: '/pages/crimson-orchard/06.jpg' },
   ],
   'ashen-crown': [
     { src: '/pages/ashen-crown/01.jpg' },
     { src: '/pages/ashen-crown/02.jpg' },
     { src: '/pages/ashen-crown/03.jpg' },
-    { src: '/pages/page-02.jpg' },
     { src: '/pages/ashen-crown/04.jpg' },
+    { src: '/pages/page-02.jpg' },
     { src: '/pages/ashen-crown/05.jpg' },
   ],
   'echo-protocol': [
@@ -62,13 +58,13 @@ export const STORY_PAGES: Record<string, StoryPage[]> = {
     { src: '/pages/lantern-alley/02.jpg' },
     { src: '/pages/lantern-alley/03.jpg' },
     { src: '/pages/lantern-alley/04.jpg' },
-    { src: '/pages/lantern-alley/05.jpg' },
     { src: '/pages/lantern-alley/06.jpg' },
+    { src: '/pages/lantern-alley/05.jpg' },
   ],
   'iron-petal': [
     { src: '/pages/iron-petal/01.jpg' },
-    { src: '/pages/iron-petal/02.jpg' },
     { src: '/pages/iron-petal/03.jpg' },
+    { src: '/pages/iron-petal/02.jpg' },
     { src: '/pages/iron-petal/04.jpg' },
     { src: '/pages/iron-petal/05.jpg' },
   ],

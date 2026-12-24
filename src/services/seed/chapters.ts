@@ -24,7 +24,7 @@ export function buildSeedChapters(mangaUpdatedAt: Record<string, string>): Chapt
         mangaId,
         number: n,
         title: null,
-        pages: pagesFor(mangaId, pageCount, n).map((p) => p.src),
+        pages: pagesFor(mangaId, pageCount).map((p) => p.src),
         publishedAt: new Date(updated - (count - n) * 7 * 86_400_000).toISOString(),
         views: 1000 + ((n * 977 + mangaId.length * 313) % 90_000),
       });
@@ -33,8 +33,8 @@ export function buildSeedChapters(mangaUpdatedAt: Record<string, string>): Chapt
   return chapters;
 }
 
-/** Picks this title's own pages for a chapter, rotating the start per chapter. */
-function pagesFor(mangaId: string, count: number, chapterNumber: number): StoryPage[] {
+/** Picks this title's pages in story order (the arc repeats for longer chapters). */
+function pagesFor(mangaId: string, count: number): StoryPage[] {
   const pool = STORY_PAGES[mangaId] ?? [];
-  return Array.from({ length: count }, (_, i) => pool[(i + chapterNumber) % pool.length]!);
+  return Array.from({ length: count }, (_, i) => pool[i % pool.length]!);
 }
