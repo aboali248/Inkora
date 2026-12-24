@@ -165,4 +165,44 @@ export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
     narr(4, 80, "Four gears, four clues, one city waiting for the bloom.", "أربع تروس، أربع أدلة، ومدينة مستنية التفتح."),
     speech(50, 10, "Time to bloom.", "وقت التفتح."),
   ],
+  '/pages/starbound-teahouse/05.jpg': [
+    narr(4, 4, 'Four small windows, four small wishes.', 'أربع شبابيك صغيرين، وأربع أمنيات.'),
+    speech(50, 64, 'Make a wish on the owl.', 'اتمني على البومة.'),
+  ],
+  '/pages/starbound-teahouse/06.jpg': [
+    narr(4, 4, 'The paper boat floated on the puddle, carrying a star home.', 'المركب الورق طافت على البركة، وشايلة نجمة للبيت.'),
+    speech(50, 64, "Look! It's carrying a star.", 'شوف! شايلة نجمة.'),
+  ],
+  '/pages/crimson-orchard/06.jpg': [
+    narr(4, 4, 'The corridor was empty, but one bulb kept swinging.', 'الممر كان فاضي، بس لمبة واحدة فضلت بتتأرجح.'),
+    speech(50, 64, 'Someone is still here.', 'لسه فيه حد هنا.'),
+  ],
+  '/pages/ashen-crown/05.jpg': [
+    narr(4, 4, 'He stood on the burnt bridge, and the crown lit his face.', 'وقف على الكوبري المحروق، والتاج نوّر وشه.'),
+    speech(50, 64, "I'll rebuild what you burned.", 'هبني اللي اتحرق.'),
+  ],
+  '/pages/echo-protocol/06.jpg': [
+    narr(4, 4, 'Three stripes, one launch, and no way back.', 'تلات خطوط، وإقلاع واحد، ومفيش رجوع.'),
+    speech(50, 64, 'Launch!', 'إقلاع!'),
+  ],
+  '/pages/lantern-alley/05.jpg': [
+    narr(4, 4, 'The rain stopped, and the lanterns stayed lit.', 'المطر وقف، والفوانيس فضلت منوّرة.'),
+    speech(50, 64, 'Sit with me a while.', 'اقعدي معايا شوية.'),
+  ],
+  '/pages/lantern-alley/06.jpg': [
+    narr(4, 4, 'Through the rain they ran, closer with every step.', 'جريوا في المطر، وكل خطوة قربتهم أكتر.'),
+    speech(50, 64, 'Wait for me!', 'استني!'),
+  ],
+  '/pages/iron-petal/05.jpg': [
+    narr(4, 4, 'She climbed the clocktower with the bloom in her hand.', 'طلعت برج الساعة وهي شايلة التفتح في إيدها.'),
+    speech(50, 64, 'Almost at the top.', 'قربنا من فوق.'),
+  ],
+  '/pages/moonlit-blade/06.jpg': [
+    narr(4, 4, 'Three moments, one moon, and a blade that never moved.', 'ثلاث لحظات، قمر واحد، وسيف ما اتحركش.'),
+    speech(50, 64, 'Still waiting?', 'لسه مستنية؟'),
+  ],
+  '/pages/neon-requiem/06.jpg': [
+    narr(4, 4, 'The city lit up for her, one tower at a time.', 'المدينة نوّرت ليها، برج ورا برج.'),
+    speech(50, 64, 'Last stop: the tower.', 'المحطة الأخيرة: البرج.'),
+  ],
 };

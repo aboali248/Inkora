@@ -5,16 +5,20 @@ import type { StoryBubble as StoryBubbleData } from '@/services/seed/storyBubble
 /** One piece of story text placed over a page image (percent coordinates). */
 export function StoryBubble({ kind, x, y, text }: StoryBubbleData) {
   const { lang } = useLang();
+  const speech = kind === 'speech';
   return (
     <div
       style={{ insetInlineStart: `${x}%`, top: `${y}%` }}
       className={cn(
-        'pointer-events-none absolute w-[38%] animate-fade-up rounded-xl px-2 py-1.5 font-semibold leading-snug shadow-lg',
-        'text-[clamp(9px,1.5vw,14px)] sm:px-3 sm:py-2',
-        kind === 'speech' ? 'rounded-2xl bg-white text-[#1B1726]' : 'bg-black/75 text-white backdrop-blur-sm',
+        'pointer-events-none absolute w-[44%] animate-fade-up font-bold leading-relaxed shadow-2xl',
+        'text-[clamp(12px,2.1vw,18px)] px-3 py-2 sm:px-4 sm:py-3',
+        speech
+          ? 'rounded-[1.4rem] bg-white text-[#17141F] ring-2 ring-black/5'
+          : 'rounded-2xl border-s-4 border-primary bg-[#100F17]/85 text-white backdrop-blur-md',
       )}
     >
       {text[lang]}
+      {speech && <span aria-hidden className="absolute -bottom-2 start-6 size-4 rotate-45 bg-white" />}
     </div>
   );
 }

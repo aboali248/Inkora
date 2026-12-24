@@ -19,7 +19,7 @@ interface ReaderTopBarProps {
 }
 
 export function ReaderTopBar({ manga, chapter, visible, dark, fullscreen, panel, onPanel, onFullscreen, onHide }: ReaderTopBarProps) {
-  const { t, lang, dir } = useLang();
+  const { t, lang, dir, toggleLang } = useLang();
   const Back = dir === 'rtl' ? ArrowRight : ArrowLeft;
   const btn = cn('grid size-10 shrink-0 place-items-center rounded-xl transition', dark ? 'text-white/85 hover:bg-white/10' : 'text-black/80 hover:bg-black/10');
   return (
@@ -32,6 +32,9 @@ export function ReaderTopBar({ manga, chapter, visible, dark, fullscreen, panel,
           <p className="truncate text-sm font-bold">{pick(manga.title, lang)}</p>
           <p className={cn('truncate text-xs', dark ? 'text-white/60' : 'text-black/60')}>{t('common.chapter')} {formatNumber(chapter.number, lang)}</p>
         </div>
+        <button type="button" onClick={toggleLang} aria-label={t('nav.language')} className={cn(btn, 'w-auto px-3 text-xs font-extrabold tracking-wide')}>
+          {lang === 'ar' ? 'EN' : 'عربي'}
+        </button>
         <button type="button" onClick={() => onPanel('chapters')} aria-expanded={panel === 'chapters'} aria-label={t('reader.chapters')} className={cn(btn, 'w-auto px-3 gap-1.5 text-sm font-semibold')}>
           <List className="size-4" aria-hidden />
           <span className="hidden sm:inline">{t('reader.chapters')}</span>
