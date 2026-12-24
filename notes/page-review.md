@@ -36,3 +36,14 @@ Coordinates: x/y are percent from top-left of the page image.
 - 04: five diagonal bands: lanterns, girl looking back, girl's face, hand reaching toward umbrella, boy and girl face to face under umbrella.
 - 05: top-left: girl with clear umbrella. Top-right: boy buying flowers from an old woman. Bottom wide: couple on a bench by the river.
 - 06: top wide chase: man reaching left, woman running right in red coat; inset circle of hands almost touching at bottom-right.
+
+## iron-petal
+- 01: top wide: workshop with window onto a city of spires and airships. Middle-left: boy in goggles holding a metal flower. Middle-right: flower close-up. Bottom wide: four guards in long coats walking toward a door at night.
+- 02: top wide: market square with clock tower and banners. Middle-left: guard aiming a rifle. Middle-right: girl hiding behind a crate, holding the flower. Bottom wide: giant flower bursting with sparks over the crowd.
+- 03: top wide: forge with a huge furnace. Middle-left: old man and boy with a gear. Middle-right: goggle lens close-up showing the flower. Bottom wide: boy on a rooftop under a full moon, holding the flower.
+- 04: four vertical strips: gears, flower on stem, airship over city, goggles close-up.
+- 05: left tall: girl climbing the clock tower with the flower. Top-right: airship over the city. Bottom-right: girl on a rooftop above the pipes.
+
+## Status
+- Reviewed and bubbles repositioned: crimson-orchard 04-06, ashen-crown 01-05, echo-protocol 01-06, lantern-alley 01-06, iron-petal 01-05 (this batch).
+- Still to reposition: starbound-teahouse 01-06, neon-requiem 04-06, crimson-orchard 01-03 (viewed earlier; re-view before editing).
