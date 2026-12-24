@@ -28,3 +28,11 @@ Coordinates: x/y are percent from top-left of the page image.
 - 04: top wide: hangar, mech standing. Middle-left: woman's hand on cockpit glass. Middle-right: woman's face in blue holo light. Bottom wide: close-up of mech head, blue eye.
 - 05: one large hangar shot: mech standing. Top-right inset: pilot's face in cockpit light.
 - 06: three diagonal bands: mech head with blue eye at top, pilot shouting in helmet in middle, fist in foreground and rocket launch into sky at bottom.
+
+## lantern-alley
+- 01: top wide: rainy lantern alley. Middle-left: girl with umbrella. Middle-right: boy with grocery bag. Bottom wide: both under one umbrella.
+- 02: top wide: ramen stall with steam and lanterns. Middle-left: boy handing a bowl. Middle-right: girl smiling, scarf. Bottom wide: couple walking away down the lantern street.
+- 03: top wide: Venice-like canal at dusk. Middle-left: woman reading a sealed letter. Middle-right: man under a lamp in the rain. Bottom wide: the two face to face by a lantern.
+- 04: five diagonal bands: lanterns, girl looking back, girl's face, hand reaching toward umbrella, boy and girl face to face under umbrella.
+- 05: top-left: girl with clear umbrella. Top-right: boy buying flowers from an old woman. Bottom wide: couple on a bench by the river.
+- 06: top wide chase: man reaching left, woman running right in red coat; inset circle of hands almost touching at bottom-right.
