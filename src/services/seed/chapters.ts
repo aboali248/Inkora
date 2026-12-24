@@ -1,7 +1,5 @@
 import type { Chapter } from '@/types/manga';
-
-/** Licensed-style sample art: three original pages rotated across chapters. */
-export const SAMPLE_PAGES = ['/pages/page-01.jpg', '/pages/page-02.jpg', '/pages/page-03.jpg'];
+import { STORY_PAGES, type StoryPage } from './storyPages';
 
 const CHAPTER_COUNTS: Record<string, number> = {
   'moonlit-blade': 48,
@@ -26,11 +24,18 @@ export function buildSeedChapters(mangaUpdatedAt: Record<string, string>): Chapt
         mangaId,
         number: n,
         title: null,
-        pages: Array.from({ length: pageCount }, (_, i) => SAMPLE_PAGES[(i + n) % SAMPLE_PAGES.length]!),
+        pages: pagesFor(mangaId, pageCount, n).map((p) => p.src),
+        captions: pagesFor(mangaId, pageCount, n).map((p) => p.caption),
         publishedAt: new Date(updated - (count - n) * 7 * 86_400_000).toISOString(),
         views: 1000 + ((n * 977 + mangaId.length * 313) % 90_000),
       });
     }
   }
   return chapters;
+}
+
+/** Picks this title's own pages for a chapter, rotating the start per chapter. */
+function pagesFor(mangaId: string, count: number, chapterNumber: number): StoryPage[] {
+  const pool = STORY_PAGES[mangaId] ?? [];
+  return Array.from({ length: count }, (_, i) => pool[(i + chapterNumber) % pool.length]!);
 }

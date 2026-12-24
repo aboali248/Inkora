@@ -161,6 +161,14 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         onFullscreen={toggleFullscreen}
         onHide={() => setControlsOn(false)}
       />
+      {paged && controlsOn && chapter.captions?.[index] && (
+        <p
+          key={index}
+          className="pointer-events-none absolute inset-x-4 bottom-20 z-[65] mx-auto max-w-xl animate-fade-up rounded-2xl bg-black/55 px-4 py-2.5 text-center text-sm leading-relaxed text-white backdrop-blur-md sm:text-base"
+        >
+          {chapter.captions[index]![lang]}
+        </p>
+      )}
       <ReaderBottomBar
         index={index}
         total={total}

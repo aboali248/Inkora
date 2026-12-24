@@ -4,7 +4,7 @@ import { SEED_MANGA } from './manga';
 import { buildSeedChapters } from './chapters';
 import { daysAgoIso } from '@/utils/format';
 
-export const CATALOG_VERSION = 4;
+export const CATALOG_VERSION = 5;
 
 export const DEFAULT_SECTIONS: HomeSection[] = [
   { key: 'continueReading', enabled: true },
