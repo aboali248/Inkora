@@ -1,23 +1,37 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '@/contexts/LanguageContext';
+import { cn } from '@/utils/cn';
 
-export function Logo({ compact = false }: { compact?: boolean }) {
+interface LogoProps {
+  compact?: boolean;
+  /** Keep icon-only on small screens and show brand wordmark from `sm:` up. */
+  responsive?: boolean;
+}
+
+export function Logo({ compact = false, responsive = false }: LogoProps) {
   const { t } = useLang();
+  const showWordmark = !compact;
   return (
-    <Link to="/" className="group flex items-center gap-2.5 rounded-xl focus-visible:outline-none" aria-label={t('brand.name')}>
-      <svg viewBox="0 0 64 64" className="size-9 shrink-0 transition group-hover:rotate-6" aria-hidden>
-        <defs>
-          <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#B58AFF" />
-            <stop offset="1" stopColor="#FF6B9D" />
-          </linearGradient>
-        </defs>
-        <rect width="64" height="64" rx="18" fill="#191824" />
-        <path d="M14 46V18l12 16 8-10 16 22H14z" fill="url(#logo-g)" />
-      </svg>
-      {!compact && (
-        <span className="flex flex-col leading-none">
-          <span className="text-lg font-extrabold tracking-tight">{t('brand.name')}</span>
+    <Link
+      to="/"
+      className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none"
+      aria-label={t('brand.name')}
+    >
+      <img
+        src="/logo.png"
+        alt=""
+        aria-hidden
+        decoding="async"
+        className={cn(
+          'shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(124,58,237,0.35)] transition-transform duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_16px_rgba(167,139,250,0.7)]',
+          compact ? 'size-10' : 'size-11',
+        )}
+      />
+      {showWordmark && (
+        <span className={cn('flex-col leading-none', responsive ? 'hidden sm:flex' : 'flex')}>
+          <span className="bg-gradient-to-r from-fg via-fg to-primary bg-clip-text text-lg font-extrabold tracking-tight text-transparent">
+            {t('brand.name')}
+          </span>
           <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-muted">{t('brand.tagline')}</span>
         </span>
       )}
