@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Complete 3-chapter continuous script for The Ashen Crown (11 unified pages). */
 export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Return of the Exile (عودة المنفي) ──────────────────────────
-  '/pages/ashen-crown/01.jpg': [
+  '/stories/ashen-crown/images/01.webp': [
     narr(
       { x: 28, y: 2, maxW: 44 },
       'Three winters after the siege, the capital still smoked behind its torn lion banners.',
@@ -25,7 +25,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'وسط بحرٍ صامت من الناجين، سار الأمير بثباتٍ نحو العرش.',
     ),
   ],
-  '/pages/ashen-crown/02.jpg': [
+  '/stories/ashen-crown/images/02.webp': [
     narr(
       { x: 3, y: 2, maxW: 42 },
       'The high court knelt beneath a shattered roof—and not a single lord knelt honestly.',
@@ -47,7 +47,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'تركهم لرخامهم المحطّم ومضى… فلا قيمة لملكٍ يجوع شعبه خارج أسواره.',
     ),
   ],
-  '/pages/ashen-crown/03.jpg': [
+  '/stories/ashen-crown/images/03.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'While the lords plotted, the last bakery on the lower wall burned through its final sack of flour.',
@@ -64,7 +64,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الباب، ترك كايلن خاتم الأسد الملكي عهداً ألا يبقى مخزن قمحٍ موصداً الليلة.',
     ),
   ],
-  '/pages/ashen-crown/06.jpg': [
+  '/stories/ashen-crown/images/06.webp': [
     narr(
       { x: 3, y: 2, maxW: 38 },
       'The council answered with knives—four masked killers dropping from the cathedral arches.',
@@ -83,7 +83,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Exodus of Ash (مسيرة الرماد) ───────────────────────────
-  '/pages/ashen-crown/07.jpg': [
+  '/stories/ashen-crown/images/07.webp': [
     speech(
       { x: 2, y: 2, maxW: 28, tail: 'bottom-left' },
       'Heave the winch! Break the council chains—open the South Gate!',
@@ -100,7 +100,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'وبالمئات، تدفّقت العائلات عبر البوابة نحو طريق الثلج.',
     ),
   ],
-  '/pages/ashen-crown/04.jpg': [
+  '/stories/ashen-crown/images/04.webp': [
     speech(
       { x: 30, y: 4, maxW: 36, tail: 'bottom-left' },
       'Leave the stone to the fire! The kingdom is whoever still breathes!',
@@ -112,7 +112,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'تبع عشرة آلافٍ عباءته خارج الرماد نحو الممر الجليدي الشمالي.',
     ),
   ],
-  '/pages/ashen-crown/08.jpg': [
+  '/stories/ashen-crown/images/08.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Behind them thundered the Chancellor’s heavy horse—spears lowered into the snowy gorge.',
@@ -129,7 +129,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'أرى شعلتك يا كايلن! لتلبِّ عنقاء الملوك النداء الآن!',
     ),
   ],
-  '/pages/page-02.jpg': [
+  '/stories/ashen-crown/images/00.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'Ahead at the frozen ridge, Kaelen’s sworn sentinel Rina waited for his signal.',
@@ -148,7 +148,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: A Crown Across the Water (تاجٌ على الضفة الأخرى) ────────────
-  '/pages/ashen-crown/09.jpg': [
+  '/stories/ashen-crown/images/09.webp': [
     speech(
       { x: 2, y: 23, maxW: 30, tail: 'top-left' },
       'Stop him! If he drops that bridge, the crown is lost forever!',
@@ -165,7 +165,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'شطرت ضربةٌ مشتعلة السلسلة الحديدية، ففصلت العاصمة القديمة بجدارٍ من اللهب.',
     ),
   ],
-  '/pages/ashen-crown/05.jpg': [
+  '/stories/ashen-crown/images/05.webp': [
     narr(
       { x: 27, y: 2, maxW: 46 },
       'At the last bridge out of the capital, Kaelen stood alone between the fire and his people.',
@@ -187,7 +187,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'ولأول مرّة ركعوا بإرادتهم.',
     ),
   ],
-  '/pages/ashen-crown/10.jpg': [
+  '/stories/ashen-crown/images/10.webp': [
     narr(
       { x: 3, y: 2, maxW: 42 },
       'Golden dawn broke over calm fjord waters as the last refugee sails touched green shore.',
@@ -211,7 +211,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Harbor of Sun and Ash (ميناء الشمس والرماد) ────────────
-  '/pages/ashen-crown/11.jpg': [
+  '/stories/ashen-crown/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'One spring after building the free fjord harbor, five iron warships under tattered purple council sails broke through the sea-fog.',
@@ -243,7 +243,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'إذن فلننزل إلى الشاطئ ونذكّرهم بمن بنى هذا الميناء.',
     ),
   ],
-  '/pages/ashen-crown/12.jpg': [
+  '/stories/ashen-crown/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'An ironclad council herald rowed ashore and threw a black-sealed decree onto the wet pebbles at Kaelen’s boots.',
@@ -275,7 +275,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'أطلقوا أبواق الحرب!! أمطروا الأرصفة الخشبية بسهام النار!',
     ),
   ],
-  '/pages/ashen-crown/13.jpg': [
+  '/stories/ashen-crown/images/13.webp': [
     narr(
       { x: 6, y: 2, maxW: 38 },
       'A hundred flaming pitch arrows arched across the stormy dusk sky straight toward the harbor’s wooden piers.',
@@ -307,7 +307,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'لقد أبقى على سفينتنا… وأبقى على أرواح كل البحارة! أنزلوا الرايات الأرجوانية!!',
     ),
   ],
-  '/pages/ashen-crown/14.jpg': [
+  '/stories/ashen-crown/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Golden dawn broke over a calm fjord as the council ships raised white peace cloths and rowed quietly to the welcoming docks.',

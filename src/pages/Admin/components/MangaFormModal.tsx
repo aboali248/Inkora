@@ -56,7 +56,7 @@ export function draftFrom(m: Manga | null): MangaDraft {
 /** Converts the form draft into a Manga record, keeping stats for existing titles. */
 export function buildManga(draft: MangaDraft, existing: Manga | null): Manga {
   const now = new Date().toISOString();
-  const cover = draft.cover || '/covers/moonlit-blade.jpg';
+  const cover = draft.cover || '/covers/moonlit-blade.webp';
   return {
     id: existing?.id ?? uid('manga'),
     slug: draft.slug || toSlug(draft.titleEn),

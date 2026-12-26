@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Complete 3-chapter script for Echo Protocol (11 unique pages). */
 export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Ghost in the Core (شبحٌ في القلب) ──────────────────────────
-  '/pages/echo-protocol/01.jpg': [
+  '/stories/echo-protocol/images/01.webp': [
     narr(
       { x: 3, y: 2, maxW: 38 },
       'Unit-07 “Echo” had sat powered down in Hangar Four for eleven years.',
@@ -25,7 +25,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'ومن دون قطرة وقودٍ واحدة، اشتعلت عين إيكو اليسرى بوهجٍ أزرق.',
     ),
   ],
-  '/pages/echo-protocol/02.jpg': [
+  '/stories/echo-protocol/images/02.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'Command ordered Echo airlifted to the coastal scrapyard by sunrise.',
@@ -42,7 +42,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'حطّم إيكو قيوده الفولاذية وحده… وخرج سائراً من القاعدة بإرادته.',
     ),
   ],
-  '/pages/echo-protocol/03.jpg': [
+  '/stories/echo-protocol/images/03.webp': [
     narr(
       { x: 3, y: 2, maxW: 38 },
       'All night the runaway unit marched through the flooded old quarter, shedding sparks.',
@@ -66,7 +66,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: Hold the Bridge (حماية الجسر) ──────────────────────────────
-  '/pages/echo-protocol/04.jpg': [
+  '/stories/echo-protocol/images/04.webp': [
     narr(
       { x: 3, y: 24, maxW: 46 },
       'Seconds later, storm clouds split—and orbital hunter drones dove straight for the river bridge.',
@@ -88,7 +88,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'ارتطمت الضربة الأولى بدرع إيكو… ولم يتزحزح العملاق قيد أنملة.',
     ),
   ],
-  '/pages/echo-protocol/05.jpg': [
+  '/stories/echo-protocol/images/05.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'After holding the bridge, Command had no choice—they cleared Hangar One for full orbital launch.',
@@ -105,7 +105,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'انفكّت الأقفال كلها… وانتهى أحد عشر عاماً من الصمت بعدٍّ تنازلي واحد.',
     ),
   ],
-  '/pages/echo-protocol/06.jpg': [
+  '/stories/echo-protocol/images/06.webp': [
     narr(
       { x: 3, y: 2, maxW: 40 },
       'Launch window open—06:12. All thrusters at maximum burn.',
@@ -122,7 +122,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'عبر الدخان والسماء الزرقاء، لبّى العملاق المتقاعد النداء لآخر مرّة.',
     ),
   ],
-  '/pages/echo-protocol/07.jpg': [
+  '/stories/echo-protocol/images/07.webp': [
     narr(
       { x: 3, y: 2, maxW: 36 },
       'Echo tore through the storm ceiling on twin pillars of cobalt fire.',
@@ -141,7 +141,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: End of Transmission (نهاية الإرسال) ────────────────────────
-  '/pages/echo-protocol/08.jpg': [
+  '/stories/echo-protocol/images/08.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'The relay’s automated guard woke at once—dozens of hunter drones weaving a web of blue lasers.',
@@ -163,7 +163,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'أُقفل الهدف على برج البث المركزي… أقصى سرعة!',
     ),
   ],
-  '/pages/echo-protocol/09.jpg': [
+  '/stories/echo-protocol/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 28 },
       'Eleven years ago, Kenji promised she’d never fly Echo alone.',
@@ -185,7 +185,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'وباختراقٍ مدوٍّ، حطّم إيكو القبة ووصل إلى القلب.',
     ),
   ],
-  '/pages/echo-protocol/10.jpg': [
+  '/stories/echo-protocol/images/10.webp': [
     speech(
       { x: 3, y: 2, maxW: 42, tail: 'bottom-right' },
       'Protocol complete—pull the rogue crystal free, Echo!',
@@ -202,7 +202,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'اجتاحت موجةٌ زرقاء هادئة المدار بأكمله… فانطفأت كل المسيّرات المهاجمة إلى الأبد.',
     ),
   ],
-  '/pages/echo-protocol/11.jpg': [
+  '/stories/echo-protocol/images/11.webp': [
     narr(
       { x: 3, y: 2, maxW: 40 },
       'By afternoon, Unit-07 dropped gently through blue coastal clouds above cheering crowds.',
@@ -226,7 +226,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: Signal from the Deep (إشارةٌ من الأعماق) ───────────────────
-  '/pages/echo-protocol/12.jpg': [
+  '/stories/echo-protocol/images/12.webp': [
     narr(
       { x: 25, y: 2, maxW: 46 },
       'Months later, a fierce coastal typhoon battered the sea-bridge outside Hangar Four while retired Unit-07 knelt beside fresh white flowers.',
@@ -258,7 +258,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'لقد سمعتهم أنت أيضاً يا رفيقي القديم… لم تستطع يوماً تجاهل نداء استغاثة، أليس كذلك؟',
     ),
   ],
-  '/pages/echo-protocol/13.jpg': [
+  '/stories/echo-protocol/images/13.webp': [
     narr(
       { x: 6, y: 4, maxW: 32 },
       'Skipping the weapons rack completely, Rei sealed her helmet inside the glowing blue cockpit.',
@@ -290,7 +290,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'أرى امتداد الجسر المتصدّع أمامنا! سنهبط مباشرةً وسط الأمواج يا إيكو!',
     ),
   ],
-  '/pages/echo-protocol/14.jpg': [
+  '/stories/echo-protocol/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Waist-deep in roaring typhoon swells, Echo braced one mighty arm beneath the cracking bridge pillar.',
@@ -322,7 +322,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'وداخل القمرة، أضاءت مؤشرات التوازن كلها بأخضر زمردي هادئ وسط المطر المتلاشي.',
     ),
   ],
-  '/pages/echo-protocol/15.jpg': [
+  '/stories/echo-protocol/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'Golden morning broke over a calm bay as rescued families cheered along the sunlit pier.',

@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Complete 3-chapter continuous script for Moonlit Blade (12 unique pages). */
 export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Night of the Bleeding Moon (ليلة القمر الدامي) ───────────────
-  '/pages/page-01.jpg': [
+  '/stories/moonlit-blade/images/01.webp': [
     narr(
       { x: 3, y: 2, maxW: 36 },
       'Every full moon, the bamboo ridge turns blood-red—and the ghost of the eastern clan walks again.',
@@ -20,7 +20,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'استلّت كوروها نصلها الفضي… وما زال عهدٌ قديم ينتظرها فوق القمة.',
     ),
   ],
-  '/pages/moonlit-blade/07.jpg': [
+  '/stories/moonlit-blade/images/07.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'Down in the misty valley, not a single lantern dared burn past midnight.',
@@ -42,7 +42,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'انحنت للشيخ مرّةً واحدة… ثم صعدت الدرج الحجري وسط الضباب وحدها.',
     ),
   ],
-  '/pages/moonlit-blade/03.jpg': [
+  '/stories/moonlit-blade/images/03.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'Three nights earlier, the mountain shrine had been silent except for falling ash.',
@@ -64,7 +64,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'وحين تلاشى الضوء، لم يبقَ على أرض المعبد سوى شريطٍ محترق.',
     ),
   ],
-  '/pages/moonlit-blade/08.jpg': [
+  '/stories/moonlit-blade/images/08.webp': [
     narr(
       { right: 3, y: 2, maxW: 40 },
       'She remembered the night it began—two sisters standing back-to-back beneath a devouring shadow.',
@@ -88,7 +88,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Cursed Sister (الأخت الملعونة) ─────────────────────────
-  '/pages/moonlit-blade/04.jpg': [
+  '/stories/moonlit-blade/images/04.webp': [
     narr(
       { x: 3, y: 2, maxW: 42 },
       'Now the shrine bell tolled—and the howling fog parted around a single pale blade.',
@@ -105,7 +105,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'ارتطم الفولاذ بالصمت، فتناثر الشرر الفضي كالمطر فوق الجرف المظلم.',
     ),
   ],
-  '/pages/moonlit-blade/05.jpg': [
+  '/stories/moonlit-blade/images/05.webp': [
     narr(
       { x: 3, y: 2, maxW: 42 },
       'The first slash snapped ancient stone cleanly in half.',
@@ -127,7 +127,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'حتى وهي أسيرة اللعنة، أبعدت شيرو قتالها عن كل بيتٍ نائم في القرية.',
     ),
   ],
-  '/pages/moonlit-blade/09.jpg': [
+  '/stories/moonlit-blade/images/09.webp': [
     narr(
       { x: 3, y: 31, maxW: 42 },
       'High above the roaring waterfall, blades clashed in a storm of silver spray.',
@@ -149,7 +149,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'انزلقت الأختان للخلف فوق الدرج المبلل بينما انهمر ضوء القمر بينهما.',
     ),
   ],
-  '/pages/moonlit-blade/10.jpg': [
+  '/stories/moonlit-blade/images/10.webp': [
     narr(
       { x: 3, y: 23, maxW: 42 },
       'At the cliff edge, Shiro pinned the blade down—and waited for mercy.',
@@ -173,7 +173,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: Dawn Beyond the Mist (فجرٌ خلف الضباب) ─────────────────────
-  '/pages/moonlit-blade/02.jpg': [
+  '/stories/moonlit-blade/images/02.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'Instead of swinging for the heart, Kuroha flipped her grip—and sliced the spirit-knot in one clean stroke.',
@@ -190,7 +190,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'عاد القمر الدامي فضياً هادئاً… وتبدّد الظل الأسود في الهواء.',
     ),
   ],
-  '/pages/moonlit-blade/11.jpg': [
+  '/stories/moonlit-blade/images/11.webp': [
     narr(
       { x: 3, y: 2, maxW: 38 },
       'Out of the silver mist stepped Shiro—free of claws, free of rage, smiling at last.',
@@ -212,7 +212,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع نسيم منتصف الليل، ارتفعت روح شيرو نحو السماء كأنها نهرٌ من بتلات النور.',
     ),
   ],
-  '/pages/moonlit-blade/06.jpg': [
+  '/stories/moonlit-blade/images/06.webp': [
     narr(
       { x: 3, y: 2, maxW: 46 },
       'First light washed over the mountain path, burning the last cold fog off the valley.',
@@ -229,7 +229,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'أعادت السيف النقي إلى غمده… فقد أُوفي الدَّين القديم أخيراً.',
     ),
   ],
-  '/pages/moonlit-blade/12.jpg': [
+  '/stories/moonlit-blade/images/12.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'By morning, warm sunlight flooded every wooden roof in the mountain village.',
@@ -253,7 +253,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Shrine of the White Blossom (معبد الزهرة البيضاء) ──────
-  '/pages/moonlit-blade/13.jpg': [
+  '/stories/moonlit-blade/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Weeks after laying Shiro’s curse to rest, Kuroha followed a quiet pine valley down to a riverside shrine town.',
@@ -285,7 +285,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'لامست الزهرة البيضاء المعقودة بمقبض سيفها المغمد، ثم خطت بهدوءٍ نحو الجسر.',
     ),
   ],
-  '/pages/moonlit-blade/14.jpg': [
+  '/stories/moonlit-blade/images/14.webp': [
     speech(
       { x: 18, y: 2, maxW: 36, tail: 'bottom-right' },
       'Leave Grandpa alone!! That bronze bell belongs to our whole village!',
@@ -317,7 +317,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'سيبقى سيفي في غمده لأنكم لا تستحقون قطرة دمٍ واحدة. اتركوا الجرس وارحلوا.',
     ),
   ],
-  '/pages/moonlit-blade/15.jpg': [
+  '/stories/moonlit-blade/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 32 },
       'Beneath the rising full moon, the masked leader rushed across the planks with an overhead strike.',
@@ -349,7 +349,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'إنسانةٌ تعلّمت أن أعظم قوةٍ للنصل هي معرفة متى لا يُستلّ. خذ رجالك وارحل بسلام.',
     ),
   ],
-  '/pages/moonlit-blade/16.jpg': [
+  '/stories/moonlit-blade/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'At sunrise, warm golden rays flooded the cedar valley as smiling villagers carried the sacred bronze bell back to the shrine.',

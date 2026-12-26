@@ -105,6 +105,20 @@ html.light {
 .animate-pop-in { animation: pop-in 0.25s ease-out both; }
 .page-enter { animation: fade-up 0.4s ease-out both; }
 
+@keyframes voice-eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.voice-bar {
+  display: inline-block;
+  width: 2px;
+  height: 10px;
+  border-radius: 9999px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: voice-eq 0.72s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

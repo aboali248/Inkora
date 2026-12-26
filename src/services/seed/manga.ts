@@ -3,14 +3,14 @@ import { daysAgoIso } from '@/utils/format';
 
 const NOW = Date.now();
 const ago = (d: number) => daysAgoIso(d, NOW);
-const cover = (name: string) => `/covers/${name}.jpg`;
+const cover = (name: string) => `/covers/${name}.webp`;
 
 export const SEED_MANGA: Manga[] = [
   {
     id: 'one-piece-golden-compass', slug: 'one-piece-golden-compass',
     title: { en: 'One Piece: Island of the Golden Lantern', ar: 'ون بيس: جزيرة الفانوس الذهبي' },
     altTitles: ['One Piece Special Arc', 'Wan Pīsu: Ōgon no Tōdai', 'مغامرة طاقم قبعة القش'],
-    cover: cover('one-piece-golden-compass'), banner: '/pages/one-piece-golden-compass/02.jpg',
+    cover: cover('one-piece-golden-compass'), banner: '/stories/one-piece-golden-compass/images/02.webp',
     type: 'manga', status: 'completed', year: 2026, rating: 4.9, views: 3450000, popularity: 99,
     authors: ['MangaVerse Studio'], artists: ['MangaVerse Studio'], genres: ['action', 'fantasy', 'comedy'],
     tags: ['One Piece', 'Pirates', 'Grand Line', 'Adventure', 'Treasure'],
@@ -24,7 +24,7 @@ export const SEED_MANGA: Manga[] = [
     id: 'moonlit-blade', slug: 'moonlit-blade',
     title: { en: 'Moonlit Blade', ar: 'نصل ضوء القمر' },
     altTitles: ['Tsuki no Ken', 'Ghost Moon Sword'],
-    cover: cover('moonlit-blade'), banner: '/hero/hero-banner.jpg',
+    cover: cover('moonlit-blade'), banner: '/hero/hero-banner.webp',
     type: 'manga', status: 'ongoing', year: 2021, rating: 4.8, views: 2400000, popularity: 98,
     authors: ['Hana Mizuki'], artists: ['Hana Mizuki'], genres: ['action', 'fantasy', 'historical'],
     tags: ['Swordplay', 'Wandering', 'Curse', 'Yokai'],

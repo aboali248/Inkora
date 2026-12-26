@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Complete 3-chapter script for Crimson Orchard Academy (12 unique pages). */
 export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: The Open Gate (البوابة المفتوحة) ───────────────────────────
-  '/pages/crimson-orchard/01.jpg': [
+  '/stories/crimson-orchard/images/01.webp': [
     narr(
       { x: 3, y: 2, maxW: 46 },
       'On the first evening of autumn, Mina vanished—and the locked orchard gate swung wide open by itself.',
@@ -25,7 +25,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'وقفت خمسة أطيافٍ ساكنة بين الأشجار… ولم يطرف لأحدٍ منها جفن.',
     ),
   ],
-  '/pages/crimson-orchard/02.jpg': [
+  '/stories/crimson-orchard/images/02.webp': [
     narr(
       { x: 3, y: 2, maxW: 45 },
       'By Friday, half-eaten apples lined the wet corridor like a trail of breadcrumbs.',
@@ -47,7 +47,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'ومجدداً، تحت ضوء البدر، كانت بوابة البستان مفتوحةً تنتظرها.',
     ),
   ],
-  '/pages/crimson-orchard/03.jpg': [
+  '/stories/crimson-orchard/images/03.webp': [
     narr(
       { x: 3, y: 2, maxW: 45 },
       'Yuna slipped into the restricted archive looking for the old class rosters.',
@@ -69,7 +69,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي تلك الليلة، أضاءت نوافذ الأكاديمية الخالية كلها فجأةً باتجاه البستان.',
     ),
   ],
-  '/pages/crimson-orchard/07.jpg': [
+  '/stories/crimson-orchard/images/07.webp': [
     narr(
       { x: 3, y: 2, maxW: 42 },
       'By dusk, six black crows watched the rain-slick courtyard from the rusted orchard fence.',
@@ -93,7 +93,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: Whispers in the Hall (همساتٌ في الممر) ──────────────────────
-  '/pages/crimson-orchard/06.jpg': [
+  '/stories/crimson-orchard/images/06.webp': [
     narr(
       { x: 3, y: 3, maxW: 45 },
       'She stayed after curfew. Only one bare bulb swung at the end of the hall.',
@@ -110,7 +110,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'وخلف الباب الموارب، امتدّ ظلٌّ على البلاط… بأصابع غير بشرية.',
     ),
   ],
-  '/pages/crimson-orchard/08.jpg': [
+  '/stories/crimson-orchard/images/08.webp': [
     narr(
       { x: 3, y: 2, maxW: 40 },
       'After midnight, wet muddy footprints led straight up the locked roof stairs.',
@@ -132,7 +132,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'وداخل الدفيئة المهجورة تدلّت عشرات التفاحات السوداء فوق مقعدٍ نُقشت عليه خمسة أسماء.',
     ),
   ],
-  '/pages/crimson-orchard/04.jpg': [
+  '/stories/crimson-orchard/images/04.webp': [
     narr(
       { right: 3, y: 3, maxW: 46 },
       'Following the whispers past the gate, she found the oldest tree—and a rusted cellar buried in its roots.',
@@ -154,7 +154,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'أمسكت اليوميات بقوة، فانفتح باب القبو أمامها تحت الأشرطة البيضاء.',
     ),
   ],
-  '/pages/crimson-orchard/09.jpg': [
+  '/stories/crimson-orchard/images/09.webp': [
     narr(
       { x: 3, y: 2, maxW: 40 },
       'Beneath the oldest orchard roots, mossy stone stairs dropped into a forgotten stone vault.',
@@ -173,7 +173,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Buried Names (الأسماء المدفونة) ────────────────────────
-  '/pages/crimson-orchard/10.jpg': [
+  '/stories/crimson-orchard/images/10.webp': [
     narr(
       { x: 3, y: 2, maxW: 36 },
       'Outside the roots waited the Headmaster—lantern blazing, shovel raised.',
@@ -195,7 +195,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'اقرعي جرس البرج يا يونا… أيقظي المدرسة بأكملها كي يتذكروا أسماءنا.',
     ),
   ],
-  '/pages/crimson-orchard/11.jpg': [
+  '/stories/crimson-orchard/images/11.webp': [
     speech(
       { x: 3, y: 21, maxW: 32, tail: 'top-right' },
       'The courtyard floor—stop it! Every buried ledger is flying everywhere!',
@@ -212,7 +212,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'شكراً لكِ يا يونا… احتفظي بشارتنا لديكِ.',
     ),
   ],
-  '/pages/crimson-orchard/05.jpg': [
+  '/stories/crimson-orchard/images/05.webp': [
     narr(
       { x: 3, y: 3, maxW: 45 },
       'Before dawn, Yuna walked back through the quiet crimson trees one last time to tie every white ribbon home.',
@@ -234,7 +234,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع الصباح، انكشفت الحقيقة للجميع… ولم يعد البستان بحاجةٍ لمناداة أحد.',
     ),
   ],
-  '/pages/crimson-orchard/12.jpg': [
+  '/stories/crimson-orchard/images/12.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'Sunlight washed over five blooming apple trees—each wrapped gently in a clean white memorial ribbon.',
@@ -258,7 +258,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Sixth Apple Tree (شجرة التفاح السادسة) ──────────────────
-  '/pages/crimson-orchard/13.jpg': [
+  '/stories/crimson-orchard/images/13.webp': [
     narr(
       { right: 2, y: 2, maxW: 40 },
       'Weeks after honoring the five forgotten names, morning sunlight poured peacefully across the white-ribboned apple trees.',
@@ -290,7 +290,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'لطالما تساءلت إن ظننّ أنها تخلّت عنهن… أتقصدين أن أثراً منهن ما زال هنا؟!',
     ),
   ],
-  '/pages/crimson-orchard/14.jpg': [
+  '/stories/crimson-orchard/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Inside the newly reopened archive bathed in morning light, Yuna laid the recovered metal time-capsule on the reading table.',
@@ -322,7 +322,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'شكراً لكِ يا يونا… هل يمكننا غرس شجرةٍ سادسة بجوار أشجارهن ليزهرن جميعاً معاً؟',
     ),
   ],
-  '/pages/crimson-orchard/15.jpg': [
+  '/stories/crimson-orchard/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'That afternoon, classmates and teachers gathered in the sunlit orchard as Yuna and her new friend lowered a slender apple sapling into the earth.',
@@ -354,7 +354,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'والآن صار كل اسمٍ من الأسماء الستة ملكاً لضوء الشمس إلى الأبد.',
     ),
   ],
-  '/pages/crimson-orchard/16.jpg': [
+  '/stories/crimson-orchard/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Golden morning rays stretched across six blooming apple trees swaying beneath six soaring spring birds.',

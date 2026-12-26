@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Complete 4-chapter adventure script for Paper Wings (17 unique pages, 5–6 Fus'ha sentences per page). */
 export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Across the Storm (عبر العاصفة) ─────────────────────────────
-  '/pages/paper-wings/01.jpg': [
+  '/stories/paper-wings/images/01.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'When the autumn gale snapped the canyon bridge, the island lighthouse went completely dark.',
@@ -35,7 +35,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'اربطوا علبة الدواء بإحكامٍ على ظهري… فأجنحة الخيزران والورق جاهزة للطيران!',
     ),
   ],
-  '/pages/paper-wings/02.jpg': [
+  '/stories/paper-wings/images/02.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'Thunder cracked over Windmill Cliff as Kai raced into the teeth of the gale.',
@@ -67,7 +67,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وأمام الغيوم الداكنة، وقف البرج الحجري صامتاً في انتظار النجاة.',
     ),
   ],
-  '/pages/paper-wings/03.jpg': [
+  '/stories/paper-wings/images/03.webp': [
     speech(
       { x: 2, y: 2, maxW: 38, tail: 'bottom-right' },
       'Special express delivery from Windmill Cliff, Captain!',
@@ -96,7 +96,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Sky-Harbor Race (سباق ميناء السحاب) ────────────────────
-  '/pages/paper-wings/04.jpg': [
+  '/stories/paper-wings/images/04.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Three days later, a roaring iron Guild dirigible blotted out the morning sun over Windmill Cliff.',
@@ -123,7 +123,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'حدّد الموعد أيها القبطان! غداً عند الشروق سترى سفينتك الحديدية معنى الريح الحقيقية!',
     ),
   ],
-  '/pages/paper-wings/05.jpg': [
+  '/stories/paper-wings/images/05.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'All night inside the cliff windmill, Kai and the healed Lighthouse Keeper rebuilt her wings from storm-silk.',
@@ -150,7 +150,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'البوصلة جاهزة، والحرير مشدود، ونسيم البحر يشتد… انتظروا طلقة الإشارة!',
     ),
   ],
-  '/pages/paper-wings/06.jpg': [
+  '/stories/paper-wings/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'White signal smoke burst above the cliff—and Kai dove straight beneath the roaring brass propellers!',
@@ -177,7 +177,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'اطوِ الجناحين بإحكام… اهبطي مباشرةً نحو تيار البحر الدافئ الصاعد!',
     ),
   ],
-  '/pages/paper-wings/07.jpg': [
+  '/stories/paper-wings/images/07.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Inches above the turquoise whitecaps, Kai snapped her silk wings wide open!',
@@ -204,7 +204,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'قبل الظهيرة بعشر دقائق كاملة! اقرعوا جرس النصر… السماء باقيةٌ لأهل جرف الطواحين!',
     ),
   ],
-  '/pages/paper-wings/08.jpg': [
+  '/stories/paper-wings/images/08.webp': [
     narr(
       { right: 2, y: 2, maxW: 46 },
       'That sunset, hundreds of white paper gliders filled the golden sky as the Guild airship retreated over the horizon.',
@@ -233,7 +233,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: Rescue Above the Storm-Sea (إنقاذ منطاد الغيوم) ────────────
-  '/pages/paper-wings/09.jpg': [
+  '/stories/paper-wings/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Every bright morning atop Windmill Cliff, Kai trained the coastal children to ride the sea breeze on bamboo wings.',
@@ -265,7 +265,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'خصوماً كانوا أم أصدقاء، لن يغرق أحدٌ على ساحلي! جهّزوا رافعة الطاحونة… سأطير إليهم بحبل الإنقاذ!',
     ),
   ],
-  '/pages/paper-wings/10.jpg': [
+  '/stories/paper-wings/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'Through blinding lightning, Kai swooped beside the crippled hull—locking the brass grapple onto the bow!',
@@ -292,7 +292,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وشبراً بعد شبر، سحبت الأجنحة الورقية وأيدي القرية العملاق الحديدي بعيداً عن أنياب الشعاب.',
     ),
   ],
-  '/pages/paper-wings/11.jpg': [
+  '/stories/paper-wings/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Golden sunbeams broke through the parting storm as the battered airship floated safely into Windmill Harbor.',
@@ -324,7 +324,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وجنباً إلى جنب على الرصيف المشرق، ركّب مهندسو النقابة وبنّاءو الجرف أجنحة حريرٍ خفيفة للسفينة.',
     ),
   ],
-  '/pages/paper-wings/12.jpg': [
+  '/stories/paper-wings/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'At dawn the repaired iron airship rose effortlessly on pale storm-silk sails beside Kai’s flying squadron.',
@@ -353,7 +353,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Island Beyond the Horizon (الجزيرة خلف الأفق) ─────────
-  '/pages/paper-wings/13.jpg': [
+  '/stories/paper-wings/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 34 },
       'One crisp dawn, Kai and her young sky-recruits loaded morning mail beneath the moored storm-silk airship.',
@@ -385,7 +385,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'ثمة من يرسل طائراتٍ ورقية في الريح على أمل أن نستجيب… سأطير إليهم اليوم!',
     ),
   ],
-  '/pages/paper-wings/14.jpg': [
+  '/stories/paper-wings/images/14.webp': [
     narr(
       { x: 2, y: 22, maxW: 38 },
       'Soaring over turquoise waves, the winged airship and Kai’s V-formation squadron approached the towering silver fog-wall.',
@@ -417,7 +417,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وجدناهم أيها القبطان!! انظر إلى رصيفهم المتهدم… أدخل المنطاد خلفنا مباشرةً!',
     ),
   ],
-  '/pages/paper-wings/15.jpg': [
+  '/stories/paper-wings/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 34 },
       'Spiraling down on glowing silk wings, Kai drew astonished cheers and waving blue scarves across every stone terrace.',
@@ -449,7 +449,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'أنتم تصنعون أضلاع الخيزران ببراعةٍ مذهلة… انتظروا حتى تجرّبوا أجنحة الطيران!',
     ),
   ],
-  '/pages/paper-wings/16.jpg': [
+  '/stories/paper-wings/images/16.webp': [
     narr(
       { right: 4, y: 3, maxW: 40 },
       'Together, mechanics and island weavers lit a towering brass cliff-beacon and anchored channel buoys through the mist.',
@@ -481,7 +481,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت رايات المنطاد المجنّح المبهجة، حلّقت الصديقتان الجديدتان عبر القوس المشمس.',
     ),
   ],
-  '/pages/paper-wings/17.jpg': [
+  '/stories/paper-wings/images/17.webp': [
     narr(
       { right: 2, y: 2, maxW: 44 },
       'At golden sunset, Windmill Cliff and Emerald Island shone across one open sea.',

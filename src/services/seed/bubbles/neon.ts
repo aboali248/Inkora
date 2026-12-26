@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Complete 3-chapter script for Neon Requiem (12 unique pages). */
 export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: The Unopened Chip (الشريحة المحظورة) ───────────────────────
-  '/pages/page-03.jpg': [
+  '/stories/neon-requiem/images/01.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'In District Nine, memories are bought, edited, and erased by the hour—and nobody asks whose life was wiped.',
@@ -20,7 +20,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'القاعدة الأولى لساعي الذكريات: لا تتسلل أبداً إلى عقل عميل… خاصةً حين يتعقبك صيّاد الشركة.',
     ),
   ],
-  '/pages/neon-requiem/04.jpg': [
+  '/stories/neon-requiem/images/04.webp': [
     narr(
       { x: 3, y: 2, maxW: 45 },
       'Sora broke rule one. The chip’s header pointed straight back to Mnemos Clinic.',
@@ -42,7 +42,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'لماذا أبكي إذن على صوتٍ لا أذكره أصلاً؟',
     ),
   ],
-  '/pages/neon-requiem/07.jpg': [
+  '/stories/neon-requiem/images/07.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'Beneath the clinic lay Mnemos’s cold-storage vault—guarded by crisscrossing laser grids.',
@@ -64,7 +64,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'انطلق الإنذار بالفعل؟! مينهو… هذا اسمه! اصمد، سأخرج بهذا الملف!',
     ),
   ],
-  '/pages/neon-requiem/02.jpg': [
+  '/stories/neon-requiem/images/02.webp': [
     narr(
       { x: 3, y: 21, maxW: 42 },
       'Above the rain, the corporation’s towers broadcast stolen dreams on every screen.',
@@ -81,7 +81,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'وما إن خطت نحو الزقاق، حتى سدّ ظلّان طويلان الطريق أمامها.',
     ),
   ],
-  '/pages/neon-requiem/08.jpg': [
+  '/stories/neon-requiem/images/08.webp': [
     narr(
       { right: 3, y: 2, maxW: 42 },
       'Alarms roared across the skyline as Sora vaulted straight over the elevated monorail.',
@@ -105,7 +105,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: Stolen Summer (صيفٌ مسروق) ─────────────────────────────────
-  '/pages/neon-requiem/03.jpg': [
+  '/stories/neon-requiem/images/03.webp': [
     narr(
       { right: 3, y: 2, maxW: 45 },
       'She shook the hunters before sunset and tracked the auction trail to the rooftop black market.',
@@ -127,7 +127,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'وعبر الأفق المعتم، توهّج برجٌ وردي وحيد كأنه منارةٌ تنادي اسمها.',
     ),
   ],
-  '/pages/neon-requiem/09.jpg': [
+  '/stories/neon-requiem/images/09.webp': [
     narr(
       { right: 3, y: 2, maxW: 40 },
       'The moment her fingertips brushed the glass, a stolen spring rushed back in warm sunlight.',
@@ -149,7 +149,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'عادت إلى عتمة النيون والدموع تنهمر على خدها… لم يسرقوا ذكرياتها فحسب، بل احتجزوه أيضاً.',
     ),
   ],
-  '/pages/neon-requiem/10.jpg': [
+  '/stories/neon-requiem/images/10.webp': [
     narr(
       { x: 3, y: 2, maxW: 40 },
       'In her flooded rooftop safehouse, she mapped every floor of Blossom Spire from the stolen blueprint.',
@@ -173,7 +173,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: Requiem of Lights (رثاء الأضواء) ───────────────────────────
-  '/pages/neon-requiem/05.jpg': [
+  '/stories/neon-requiem/images/05.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'At midnight, Sora stormed the Blossom Spire in the middle of the squall.',
@@ -195,7 +195,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'خطت داخل وهج النور الأبيض، مستعدةً لاستعادة اسمها وحياتها.',
     ),
   ],
-  '/pages/neon-requiem/11.jpg': [
+  '/stories/neon-requiem/images/11.webp': [
     narr(
       { x: 3, y: 2, maxW: 36 },
       'Inside the spire rose a dizzying cathedral of ten thousand stolen lives.',
@@ -217,7 +217,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'شقّ عمودٌ باهر من الذكريات القبة الزجاجية ناشراً ضوءه فوق المدينة كلها.',
     ),
   ],
-  '/pages/neon-requiem/06.jpg': [
+  '/stories/neon-requiem/images/06.webp': [
     speech(
       { right: 3, y: 2, maxW: 44, tail: 'bottom-left' },
       'Decryption done. Every stolen memory in the vault is broadcasting free right now.',
@@ -234,7 +234,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'ما زالت المدينة تبيع أحلاماً زائفة بالساعة… لكن سورا احتفظت الليلة بحلمها الحقيقي.',
     ),
   ],
-  '/pages/neon-requiem/12.jpg': [
+  '/stories/neon-requiem/images/12.webp': [
     narr(
       { x: 3, y: 2, maxW: 40 },
       'By sunrise, golden memory-lights drifted down through the wet neon avenues like petals.',
@@ -263,7 +263,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: Two Coffees at Sunrise (فنجانان عند الفجر — الجزء الأول) ──
-  '/pages/neon-requiem/13.jpg': [
+  '/stories/neon-requiem/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Minutes after their reunion on the cherry-blossom bridge, Mnemos Corporation’s towering billboards flickered dark across District Nine.',
@@ -295,7 +295,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'ليس وحدكِ… لن تكوني وحدكِ بعد اليوم! اركبي دراجتي يا سورا ولنلحق بهم قبل الجسر!',
     ),
   ],
-  '/pages/neon-requiem/14.jpg': [
+  '/stories/neon-requiem/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Cyan wheel-rings tore through rain-wet neon streets as Minho accelerated while Sora synced her holographic cyberdeck.',
@@ -327,7 +327,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'انتبهي يا سورا… سأعود بالضبط إلى جانب المصدّ الخلفي خلال عشر ثوانٍ!',
     ),
   ],
-  '/pages/neon-requiem/15.jpg': [
+  '/stories/neon-requiem/images/15.webp': [
     narr(
       { right: 5, y: 24, maxW: 38 },
       'Banking hard through sparks and golden spray, Minho lured both corporate drones wide along the sweeping bay curve.',
@@ -359,7 +359,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'اكتمل الاختراق!! ابتعد قليلاً يا مينهو… ستتحرّر آخر الذكريات المسروقة خلال ثلاث، اثنتين، واحدة!!',
     ),
   ],
-  '/pages/neon-requiem/16.jpg': [
+  '/stories/neon-requiem/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'With a sharp metallic click, the armored vault swung wide—and a swirling river of glowing memory-lights surged into the sunrise sky.',
@@ -391,7 +391,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'وعلى الشرفات المشرقة، استقبلت العائلات الشرارات الدافئة العائدة بسلام.',
     ),
   ],
-  '/pages/neon-requiem/17.jpg': [
+  '/stories/neon-requiem/images/17.webp': [
     narr(
       { x: 5, y: 4, maxW: 42 },
       'Minutes later, golden morning sun bathed a quiet corner café beside the blooming cherry-blossom canal.',

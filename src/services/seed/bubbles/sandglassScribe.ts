@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Expanded 2-chapter script for The Sandglass Scribe (9 unique pages, 5–6 Fus'ha sentences per page). */
 export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Sand of the Stars (رمال النجوم) ─────────────────────────────
-  '/pages/sandglass-scribe/01.jpg': [
+  '/stories/sandglass-scribe/images/01.webp': [
     narr(
       { right: 2, y: 2, maxW: 46 },
       'At dusk, a towering wall of desert sand swept down upon the Great Library beside the Nile.',
@@ -30,7 +30,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'إلى الأعلى…؟ لقد توقّف الزمن نفسه!',
     ),
   ],
-  '/pages/sandglass-scribe/02.jpg': [
+  '/stories/sandglass-scribe/images/02.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Sand and parchment froze motionless beneath the starry observatory arches.',
@@ -57,7 +57,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'اختر أيها الكاتب الشاب: أن نحفظ القاعة بذهبٍ أبدي جامد… أم نطلق علومها حرةً مع الريح.',
     ),
   ],
-  '/pages/sandglass-scribe/03.jpg': [
+  '/stories/sandglass-scribe/images/03.webp': [
     narr(
       { x: 2, y: 2, maxW: 28 },
       'A frozen monument of gold—safe forever, yet unread by any living soul.',
@@ -89,7 +89,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'وبجناحين فرحين، شقّ الصقر القبة محلقاً وسط العاصفة المنفرجة.',
     ),
   ],
-  '/pages/sandglass-scribe/04.jpg': [
+  '/stories/sandglass-scribe/images/04.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'A river of golden starlight drifted gently over the Nile, lighting every rooftop and sailboat below.',
@@ -118,7 +118,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Caravan of Lost Stars (قافلة النجوم الضائعة) ───────────
-  '/pages/sandglass-scribe/05.jpg': [
+  '/stories/sandglass-scribe/images/05.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Weeks later, a weary camel caravan stumbled back to the Nile harbor from the Great Western Desert.',
@@ -150,7 +150,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'إنه يشير مباشرةً إلى القافلة التائهة! أعدّوا الحبر والبرديات الفارغة… سننطلق الليلة!',
     ),
   ],
-  '/pages/sandglass-scribe/06.jpg': [
+  '/stories/sandglass-scribe/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'Under a river of desert stars, Tariq rode westward atop a swift white camel.',
@@ -182,7 +182,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'لقد لبّيت ندائي مجدداً يا صقر النجوم! قدنا مباشرةً إلى العلماء المحاصرين!',
     ),
   ],
-  '/pages/sandglass-scribe/07.jpg': [
+  '/stories/sandglass-scribe/images/07.webp': [
     narr(
       { x: 2, y: 2, maxW: 34 },
       'Beyond the dune crest huddled the lost caravan beside one dying campfire.',
@@ -214,7 +214,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'باركتك السماء أيها الكاتب الشاب… لقد حملت إلينا الحكمة والنور وسط الكثبان!',
     ),
   ],
-  '/pages/sandglass-scribe/08.jpg': [
+  '/stories/sandglass-scribe/images/08.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'At last the emerald palms and turquoise pools of the Oasis of the Astrolabe welcomed them home.',
@@ -241,7 +241,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي ساعته الرملية تألّقت سبع ذرات فيروزٍ مضيئة… واحدةٌ لكل مكتبةٍ جمعها النور.',
     ),
   ],
-  '/pages/sandglass-scribe/09.jpg': [
+  '/stories/sandglass-scribe/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'At golden sunrise, Tariq sailed home down the Nile aboard a white-sailed felucca brimming with new scrolls.',
@@ -270,7 +270,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Eclipse of the Seven Libraries (كسوف المكتبات السبع) ───
-  '/pages/sandglass-scribe/10.jpg': [
+  '/stories/sandglass-scribe/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'At high noon, a rare silver solar eclipse cast sudden twilight over the domed Great Library beside the Nile.',
@@ -302,7 +302,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'أمستعدٌّ للصعود إلى القبة الكبرى يا صقر النجوم؟! لنوقظ المرآة قبل بلوغ ذروة الكسوف!',
     ),
   ],
-  '/pages/sandglass-scribe/11.jpg': [
+  '/stories/sandglass-scribe/images/11.webp': [
     narr(
       { x: 2, y: 26, maxW: 34 },
       'Up the spiral sandstone dome raced Tariq beside towering bronze star-rings while the Star Falcon circled overhead.',
@@ -329,7 +329,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'نرى إشارة طارق الفيروزية من النيل! وجّهوا كل مرآةٍ صحراوية نحو المركز!',
     ),
   ],
-  '/pages/sandglass-scribe/12.jpg': [
+  '/stories/sandglass-scribe/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 24 },
       'Tariq lifted the sandglass into the golden cradle.',
@@ -356,7 +356,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'رسمت خريطة الواحة الغربية… كل سطحٍ بات يقرأ السماء اليوم!',
     ),
   ],
-  '/pages/sandglass-scribe/13.jpg': [
+  '/stories/sandglass-scribe/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'As golden sunlight returned over the Nile, white-sailed feluccas and camel caravans arrived from all seven desert oases.',
@@ -388,7 +388,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'وحول بركة الفناء المشرق، اجتمع شيوخ الصحراء وأطفال النيل في مدرسةٍ حية للنجوم.',
     ),
   ],
-  '/pages/sandglass-scribe/14.jpg': [
+  '/stories/sandglass-scribe/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'At golden sunset above the wide Nile, the first evening stars woke across a sky newly linked by light.',
@@ -417,7 +417,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Oasis of Living Ink (واحة الحبر الحي) ──────────────────
-  '/pages/sandglass-scribe/15.jpg': [
+  '/stories/sandglass-scribe/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'At dawn atop the new Children’s Observatory, the Star Falcon swooped down carrying a glowing turquoise scroll.',
@@ -444,7 +444,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'اضبطوا الشراع أيها الكتّاب الصغار… صقر النجوم لمح وادي الصخر الذهبي أمامنا!',
     ),
   ],
-  '/pages/sandglass-scribe/16.jpg': [
+  '/stories/sandglass-scribe/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Hidden between carved sandstone arches and tall palms gleamed a turquoise spring brimming with liquid stardust.',
@@ -476,7 +476,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'املؤوا كل قارورةٍ بلورية… هذا النور ملكٌ لكل مكتبةٍ على امتداد الصحراء!',
     ),
   ],
-  '/pages/sandglass-scribe/17.jpg': [
+  '/stories/sandglass-scribe/images/17.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'Next sunrise above the Great Nile Library, a new generation of young scribes raised scrolls glowing with living turquoise ink.',

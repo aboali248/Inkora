@@ -8,9 +8,10 @@ const DEFAULTS: ReaderSettings = {
   fit: 'width',
   direction: 'ltr',
   dark: true,
-  showBubbles: true,
   bubbleSize: 'md',
   focusMode: false,
+  focusInterval: 0,
+  voiceEnabled: true,
   autoScroll: 'off',
   zoom: 100,
 };

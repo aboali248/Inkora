@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Complete 3-chapter continuous script for Starbound Teahouse (12 unique pages). */
 export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Open After Midnight (مفتوحٌ بعد منتصف الليل) ────────────────
-  '/pages/starbound-teahouse/01.jpg': [
+  '/stories/starbound-teahouse/images/01.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'At the edge of the city, one small teahouse only unlocks its doors after midnight.',
@@ -25,7 +25,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي الخارج، شقّ شهابٌ عتمة الليل… ولأول مرّة، لم يشأ هارو الرحيل.',
     ),
   ],
-  '/pages/starbound-teahouse/07.jpg': [
+  '/stories/starbound-teahouse/images/07.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'Earlier that night, Haru had wandered miles along the silent lakeside road with nowhere left to go.',
@@ -47,7 +47,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'في الداخل قطةٌ نائمة، وإبريقٌ يتصاعد بخاره، ورفوفٌ من الأكواب الخزفية المصنوعة يدوياً.',
     ),
   ],
-  '/pages/starbound-teahouse/02.jpg': [
+  '/stories/starbound-teahouse/images/02.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'Every night the teahouse filled with strays, regulars, and quiet stories.',
@@ -69,7 +69,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'وخلف النافذة، ارتفعت الفوانيس المضيئة لتعانق السماء.',
     ),
   ],
-  '/pages/starbound-teahouse/03.jpg': [
+  '/stories/starbound-teahouse/images/03.webp': [
     narr(
       { x: 43, y: 4, maxW: 38 },
       'By summer, Haru carried tea down the lantern pier himself.',
@@ -83,7 +83,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Paper Boat Wish (أمنية القارب الورقي) ───────────────────
-  '/pages/starbound-teahouse/08.jpg': [
+  '/stories/starbound-teahouse/images/08.webp': [
     speech(
       { right: 3, y: 24, maxW: 40, tail: 'top-right' },
       'Easy wrist, Haru—foam like moonlight on water. You’re a natural!',
@@ -105,7 +105,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'شمعةٌ صغيرة في داخله… ثم أبحر أول قاربٍ ورقي صنعاه معاً بين النجوم.',
     ),
   ],
-  '/pages/starbound-teahouse/04.jpg': [
+  '/stories/starbound-teahouse/images/04.webp': [
     narr(
       { right: 14, y: 3, maxW: 36 },
       'Autumn brought crisp nights and steaming bowls of soup.',
@@ -127,7 +127,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'وفوق الأسطح الساكنة، تدفّق نهر النجوم في السماء كأنه دعوةٌ للبقاء.',
     ),
   ],
-  '/pages/starbound-teahouse/09.jpg': [
+  '/stories/starbound-teahouse/images/09.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'Then a sudden autumn squall blew across the lake, rattling every lantern along the dock.',
@@ -149,7 +149,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند العتبة، وجدت قطةٌ صغيرة مبللة منشفةً دافئة… وبيتاً جديداً.',
     ),
   ],
-  '/pages/starbound-teahouse/10.jpg': [
+  '/stories/starbound-teahouse/images/10.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'When the first winter snow drifted over the lake, the teahouse grew quiet.',
@@ -173,7 +173,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: Under the Same Galaxy (تحت المجرة ذاتها) ───────────────────
-  '/pages/starbound-teahouse/05.jpg': [
+  '/stories/starbound-teahouse/images/05.webp': [
     narr(
       { x: 3, y: 2, maxW: 40 },
       'On the night of the Lantern Festival, Hana brewed their rarest silver-leaf tea.',
@@ -195,7 +195,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'فانوساً تلو آخر، أرسلت البلدة بأكملها أنوارها لتسبح نحو النجوم.',
     ),
   ],
-  '/pages/starbound-teahouse/11.jpg': [
+  '/stories/starbound-teahouse/images/11.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'Beneath the swirling Milky Way, hundreds of paper wishes lit the dark lake like gold.',
@@ -217,7 +217,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'جنباً إلى جنب فوق الرصيف، أبحر قاربان مضيئان معاً تحت المجرة ذاتها.',
     ),
   ],
-  '/pages/starbound-teahouse/06.jpg': [
+  '/stories/starbound-teahouse/images/06.webp': [
     narr(
       { x: 3, y: 2, maxW: 42 },
       'Under a spinning sky, the little teahouse kept every lantern burning till dawn.',
@@ -234,7 +234,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'وفوق الماء، حمل قاربٌ ورقي أمنيةً هادئة: «ابقَ هنا».',
     ),
   ],
-  '/pages/starbound-teahouse/12.jpg': [
+  '/stories/starbound-teahouse/images/12.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'Sunrise broke peach and gold over the still water—a brand-new season beginning.',
@@ -258,7 +258,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Guest Under the Comet (ضيفُ المذنّب) ───────────────────
-  '/pages/starbound-teahouse/13.jpg': [
+  '/stories/starbound-teahouse/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'One crisp spring midnight, a rare silver comet trailed across the Milky Way above the lakeside teahouse.',
@@ -290,7 +290,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'آه… شكراً لك! حتى قطتكم البرتقالية الصغيرة جاءت للترحيب بي!',
     ),
   ],
-  '/pages/starbound-teahouse/14.jpg': [
+  '/stories/starbound-teahouse/images/14.webp': [
     narr(
       { right: 2, y: 2, maxW: 40 },
       'Beside the wide window facing the silver comet, the warm teacup and purring ginger tabby eased her tired shoulders.',
@@ -322,7 +322,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'مسرحٌ تحت مذنّبٍ فضي؟ إذن… دعوني أعزف لحناً واحداً إهداءً لهذا المقهى!',
     ),
   ],
-  '/pages/starbound-teahouse/15.jpg': [
+  '/stories/starbound-teahouse/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Out on the lantern-lit pier beneath the blazing comet, her bow drew a shimmering golden melody across the quiet water.',
@@ -354,7 +354,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت ذيل المذنّب الفضي المتلاشي، حملت الأمواج الهادئة موسيقاها نحو الفجر.',
     ),
   ],
-  '/pages/starbound-teahouse/16.jpg': [
+  '/stories/starbound-teahouse/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'At peach-gold sunrise, the smiling violinist stepped aboard the morning boat clutching Haru’s star map beside her violin.',
