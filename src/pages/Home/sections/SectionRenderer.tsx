@@ -1,6 +1,8 @@
 import type { HomeSection, HomeSectionKey } from '@/types/catalog';
 import type { TKey } from '@/i18n';
 import { useLang } from '@/contexts/LanguageContext';
+import { SectionHeader } from '@/components/shared/SectionHeader';
+import { MangaGrid } from '@/components/manga/MangaGrid';
 import { MangaRailSection } from './MangaRailSection';
 import { ContinueReadingSection } from './ContinueReadingSection';
 import { CategoriesSection } from './CategoriesSection';
@@ -28,9 +30,19 @@ export function SectionRenderer({ sections, data }: { sections: HomeSection[]; d
         if (key === 'continueReading') return <ContinueReadingSection key={key} />;
         if (key === 'categories') return <CategoriesSection key={key} items={data.categories} />;
         if (key === 'recentChapters') return <RecentChaptersSection key={key} chapters={data.recentChapters} />;
+        if (key === 'latest') {
+          return (
+            <section key={key} aria-labelledby="home-all-stories" className="animate-fade-up">
+              <div id="home-all-stories">
+                <SectionHeader title={t('home.sections.latest')} description={t('home.sections.latestDesc')} href="/explore" />
+              </div>
+              <MangaGrid items={data.latest} />
+            </section>
+          );
+        }
         const meta = RAIL_META[key];
         if (!meta) return null;
-        const items = data[key as 'trending' | 'latest' | 'recentlyAdded' | 'popularManhwa' | 'mostViewed' | 'topRated'];
+        const items = data[key as 'trending' | 'recentlyAdded' | 'popularManhwa' | 'mostViewed' | 'topRated'];
         return (
           <MangaRailSection
             key={key}

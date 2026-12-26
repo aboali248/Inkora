@@ -6,9 +6,7 @@ import { useLang } from '@/contexts/LanguageContext';
 import { useCatalog } from '@/contexts/CatalogContext';
 import { chaptersOf } from '@/services/catalogService';
 import { Button } from '@/components/ui/Button';
-import { Rating } from '@/components/ui/Rating';
-import { StatusBadge, TypeBadge } from '@/components/manga/MangaBadges';
-import { GenreChip } from '@/components/manga/GenreChips';
+import { SurpriseButton } from '@/components/shared/SurpriseButton';
 import { CoverImage } from '@/components/manga/CoverImage';
 import { pick } from '@/utils/localized';
 import { cn } from '@/utils/cn';
@@ -34,10 +32,8 @@ export function HeroSection({ items }: { items: Manga[] }) {
   const firstChapter = chaptersOf(chapters, current.id)[0];
   const title = pick(current.title, lang);
   const step = (dir_: 1 | -1) => setIndex((i) => (i + dir_ + count) % count);
-  const prevIcon = dir === 'rtl' ? ChevronRight : ChevronLeft;
-  const nextIcon = dir === 'rtl' ? ChevronLeft : ChevronRight;
-  const PrevIcon = prevIcon;
-  const NextIcon = nextIcon;
+  const PrevIcon = dir === 'rtl' ? ChevronRight : ChevronLeft;
+  const NextIcon = dir === 'rtl' ? ChevronLeft : ChevronRight;
 
   return (
     <section
@@ -55,20 +51,11 @@ export function HeroSection({ items }: { items: Manga[] }) {
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent" aria-hidden />
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 md:min-h-[540px] md:grid-cols-[1fr_auto] md:py-16 lg:gap-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 md:min-h-[480px] md:grid-cols-[1fr_auto] md:py-14 lg:gap-12">
         <div key={`text-${current.id}`} className="animate-fade-up space-y-5">
-          <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
-          <div className="flex flex-wrap items-center gap-2">
-            <TypeBadge type={current.type} />
-            <StatusBadge status={current.status} />
-            <Rating value={current.rating} size="md" />
-            <span className="text-sm text-muted">{current.year}</span>
-          </div>
+          <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
           <p className="line-clamp-2 hidden max-w-xl text-sm leading-relaxed text-muted sm:block sm:text-base">{pick(current.description, lang)}</p>
-          <div className="flex flex-wrap gap-2">
-            {current.genres.slice(0, 4).map((g) => <GenreChip key={g} id={g} asLink={false} />)}
-          </div>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             {firstChapter && (
               <Link to={`/read/${firstChapter.id}`}>
                 <Button variant="primary" size="lg" icon={<BookOpen className="size-5" aria-hidden />}>{t('home.hero.read')}</Button>
@@ -77,6 +64,7 @@ export function HeroSection({ items }: { items: Manga[] }) {
             <Link to={`/manga/${current.slug}`}>
               <Button variant="secondary" size="lg" icon={<Info className="size-5" aria-hidden />}>{t('home.hero.details')}</Button>
             </Link>
+            <SurpriseButton size="lg" variant="ghost" excludeId={current.id} />
           </div>
         </div>
 

@@ -21,7 +21,10 @@ export function EndOfChapter({ manga, chapter, next, onNext, onBack }: EndOfChap
     <div className="mx-auto my-10 w-full max-w-md rounded-3xl bg-white/5 p-8 text-center ring-1 ring-white/10 backdrop-blur animate-pop-in" role="region" aria-label={t('reader.endOfChapter')}>
       <CheckCircle2 className="mx-auto size-12 text-success" aria-hidden />
       <h2 className="mt-4 text-xl font-bold">{t('reader.endOfChapter')}</h2>
-      <p className="mt-1 text-sm opacity-70">{pick(manga.title, lang)} · {t('common.chapter')} {formatNumber(chapter.number, lang)}</p>
+      <p className="mt-1 text-sm opacity-70">
+        {pick(manga.title, lang)} · {t('common.chapter')} {formatNumber(chapter.number, lang)}
+        {chapter.title ? ` — ${pick(chapter.title, lang)}` : ''}
+      </p>
       <p className="mt-3 text-sm opacity-80">{next ? t('reader.endText') : t('reader.noNext')}</p>
       <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
         {next ? (

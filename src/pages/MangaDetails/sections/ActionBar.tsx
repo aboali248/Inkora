@@ -5,7 +5,6 @@ import type { Chapter, Manga } from '@/types/manga';
 import { useLang } from '@/contexts/LanguageContext';
 import { useLibrary } from '@/contexts/LibraryContext';
 import { useToast } from '@/contexts/ToastContext';
-import { useAuth } from '@/contexts/AuthContext';
 import { useHistory } from '@/contexts/HistoryContext';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
@@ -19,7 +18,6 @@ interface ActionBarProps {
 
 export function ActionBar({ manga, firstChapter, lastReadChapter }: ActionBarProps) {
   const { t } = useLang();
-  const { user } = useAuth();
   const { getEntry, toggleBookmark, toggleFavorite, lists, toggleInList } = useLibrary();
   const { getItem } = useHistory();
   const { show } = useToast();
@@ -70,9 +68,7 @@ export function ActionBar({ manga, firstChapter, lastReadChapter }: ActionBarPro
       </Button>
 
       <Modal open={listOpen} onClose={() => setListOpen(false)} title={t('detail.listMenu')} size="sm">
-        {!user ? (
-          <p className="text-sm text-muted">{t('detail.loginToSave')}</p>
-        ) : lists.length === 0 ? (
+        {lists.length === 0 ? (
           <div className="space-y-4">
             <p className="text-sm text-muted">{t('detail.noCustomLists')}</p>
             <Link to="/library" onClick={() => setListOpen(false)} className="text-sm font-semibold text-primary hover:underline">{t('profile.viewLibrary')}</Link>

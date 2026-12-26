@@ -4,6 +4,7 @@ import { BookOpenCheck, X } from 'lucide-react';
 import type { Chapter } from '@/types/manga';
 import { useLang } from '@/contexts/LanguageContext';
 import { formatNumber } from '@/utils/format';
+import { pick } from '@/utils/localized';
 import { cn } from '@/utils/cn';
 
 interface ChapterMenuProps {
@@ -47,8 +48,11 @@ export function ChapterMenu({ chapters, currentId, dark, onClose }: ChapterMenuP
                 }}
                 className={cn('flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-start text-sm font-medium transition', current ? 'btn-brand' : dark ? 'hover:bg-white/10' : 'hover:bg-black/5')}
               >
-                <span>{t('common.chapter')} {formatNumber(c.number, lang)}</span>
-                {current && <BookOpenCheck className="size-4" aria-hidden />}
+                <span className="min-w-0 truncate">
+                  {t('common.chapter')} {formatNumber(c.number, lang)}
+                  {c.title ? ` · ${pick(c.title, lang)}` : ''}
+                </span>
+                {current && <BookOpenCheck className="size-4 shrink-0" aria-hidden />}
               </button>
             </li>
           );
