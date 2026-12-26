@@ -25,7 +25,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/75 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
-        <Logo compact />
+        <Logo responsive />
         <nav aria-label={t('a11y.mainNav')} className="hidden items-center gap-1 lg:flex">
           {PRIMARY_LINKS.map(({ to, key, end }) => (
             <NavLink
