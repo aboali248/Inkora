@@ -72,7 +72,7 @@ export const arLibrary = {
   'home.sections.latestDesc': 'استكشف جميع القصص المصورة الأصلية في الكتالوج.',
   'card.progress': 'الفصل {c} من {total}',
   'home.sections.recentlyAdded': 'أُضيفت حديثاً',
-  'home.sections.recentlyAddedDesc': 'أحدث الإضافات على مانجا فيرس.',
+  'home.sections.recentlyAddedDesc': 'أحدث الإضافات على إنكورا.',
   'home.sections.popularManhwa': 'مانهوا شائعة',
   'home.sections.popularManhwaDesc': 'قصص تُقرأ بالتمرير العمودي يتابعها الجميع.',
   'home.sections.mostViewed': 'الأكثر مشاهدة',

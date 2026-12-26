@@ -26,7 +26,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    document.title = lang === 'ar' ? 'مانجا فيرس' : 'MangaVerse';
+    document.title = lang === 'ar' ? 'إنكورا' : 'Inkora';
   }, [lang, dir]);
 
   const setLang = useCallback((next: Lang) => {

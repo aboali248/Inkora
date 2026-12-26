@@ -1,7 +1,7 @@
 // Translations: admin
 export const arAdmin = {
   'admin.title': 'لوحة الإدارة',
-  'admin.subtitle': 'أدر كتالوج مانجا فيرس والأعضاء والصفحة الرئيسية.',
+  'admin.subtitle': 'أدر كتالوج إنكورا والأعضاء والصفحة الرئيسية.',
   'admin.nav.dashboard': 'نظرة عامة',
   'admin.nav.manga': 'المانجا',
   'admin.nav.chapters': 'الفصول',
