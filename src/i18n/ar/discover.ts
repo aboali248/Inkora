@@ -122,6 +122,7 @@ export const arDiscover = {
   'reader.playStory': 'تشغيل القصة',
   'reader.pauseStory': 'إيقاف مؤقت',
   'reader.resumeStory': 'متابعة القصة',
+  'reader.quickTools': 'أدوات القراءة',
   'reader.stopStory': 'إيقاف القصة',
   'reader.autoScroll': 'التمرير التلقائي',
   'reader.scrollOff': 'إيقاف',

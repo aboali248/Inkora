@@ -1,6 +1,6 @@
 import { useCallback, useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Headphones, Pause, Play, Timer, Volume2, VolumeX, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Headphones, Pause, Play, X } from 'lucide-react';
 import type { Chapter } from '@/types/manga';
 import type { FocusInterval } from '@/types/reader';
 import type { SpeakerProfile } from '@/services/seed/storyVoices';
@@ -8,13 +8,10 @@ import { useLang } from '@/contexts/LanguageContext';
 import { formatNumber } from '@/utils/format';
 import { cn } from '@/utils/cn';
 
-const FOCUS_INTERVALS: readonly FocusInterval[] = [0, 5, 8, 10];
-
 export interface BottomFocusBarState {
   currentNumber: number;
   totalBubbles: number;
   hasVoice: boolean;
-  voiceEnabled: boolean;
   storyPlaying: boolean;
   storyPaused: boolean;
   activeSpeaker: SpeakerProfile | null;
@@ -26,10 +23,8 @@ export interface BottomFocusBarState {
   showProgress: boolean;
   onPrevBubble: () => void;
   onNextBubble: () => void;
-  onToggleStoryPlay: () => void;
+  onTogglePlay: () => void;
   onReplaySpeaker: () => void;
-  onSelectInterval: (sec: FocusInterval) => void;
-  onToggleFocusPause: () => void;
   onClose: () => void;
 }
 
@@ -63,7 +58,6 @@ export function ReaderBottomBar({
 
   const safeTotal = Math.max(1, total);
   const safeIndex = Math.min(Math.max(index, 0), safeTotal - 1);
-  // Exact 0%..100% slider alignment so thumb center and filled track ALWAYS match in both LTR and RTL.
   const sliderPct = safeTotal > 1 ? (safeIndex / (safeTotal - 1)) * 100 : 100;
   const readPct = Math.round(((safeIndex + 1) / safeTotal) * 100);
   const showTicks = safeTotal > 1 && safeTotal <= 25;
@@ -133,12 +127,27 @@ export function ReaderBottomBar({
         : 'pointer-events-none opacity-30',
     );
 
-  const cycleTimer = () => {
-    if (!focusBar) return;
-    const curIdx = FOCUS_INTERVALS.indexOf(focusBar.focusInterval);
-    const nextSec = FOCUS_INTERVALS[(curIdx + 1) % FOCUS_INTERVALS.length] ?? 0;
-    focusBar.onSelectInterval(nextSec);
-  };
+  // Unified primary playback action inside the inline bottom dock.
+  const canTogglePlay = Boolean(focusBar && (focusBar.storyPlaying || focusBar.focusInterval > 0 || focusBar.hasVoice));
+  const isActivelyRunning = Boolean(
+    focusBar &&
+      ((focusBar.storyPlaying && !focusBar.storyPaused) || (!focusBar.storyPlaying && focusBar.focusInterval > 0 && !focusBar.focusPaused)),
+  );
+  const isPausedState = Boolean(
+    focusBar &&
+      ((focusBar.storyPlaying && focusBar.storyPaused) || (!focusBar.storyPlaying && focusBar.focusInterval > 0 && focusBar.focusPaused)),
+  );
+  const playBtnLabel = !focusBar
+    ? ''
+    : focusBar.storyPlaying
+      ? focusBar.storyPaused
+        ? t('reader.resumeStory')
+        : t('reader.pauseStory')
+      : focusBar.focusInterval > 0
+        ? focusBar.focusPaused
+          ? t('reader.timerPlay')
+          : t('reader.timerPause')
+        : t('reader.playStory');
 
   return (
     <footer
@@ -174,7 +183,7 @@ export function ReaderBottomBar({
           dark ? 'border-white/10 bg-[#0d0c14]/88 text-white' : 'border-black/10 bg-white/92 text-black',
         )}
       >
-        <div className="mx-auto flex max-w-6xl items-center gap-1.5 sm:gap-2.5">
+        <div className="mx-auto flex max-w-5xl items-center gap-1.5 sm:gap-2.5">
           {/* Prev Chapter */}
           {prevChapter ? (
             <Link to={`/read/${prevChapter.id}`} aria-label={t('reader.prevChapter')} title={t('reader.prevChapter')} className={navBtn(true)}>
@@ -188,7 +197,7 @@ export function ReaderBottomBar({
             </span>
           )}
 
-          {/* Cross-browser precision RTL + LTR page progress slider */}
+          {/* Wide precision RTL + LTR page progress slider */}
           <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2.5">
             <div
               dir={dir}
@@ -205,7 +214,7 @@ export function ReaderBottomBar({
               onPointerCancel={onPointerEnd}
               onKeyDown={onSliderKeyDown}
               className={cn(
-                'group/slider relative flex h-8 sm:h-9 min-w-[48px] flex-1 touch-none select-none items-center rounded-xl px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                'group/slider relative flex h-8 sm:h-9 min-w-[72px] flex-1 touch-none select-none items-center rounded-xl px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                 safeTotal > 1 ? 'cursor-pointer' : 'cursor-default',
               )}
             >
@@ -248,11 +257,10 @@ export function ReaderBottomBar({
               </div>
             </div>
 
-            {/* Compact localized page counter */}
             <span
               className={cn(
                 'inline-flex h-7 shrink-0 items-center justify-center rounded-lg px-2 text-[11px] sm:text-xs font-bold tabular-nums',
-                compactNav ? 'hidden sm:inline-flex min-w-[3.25rem]' : 'min-w-[3.75rem]',
+                compactNav ? 'hidden sm:inline-flex min-w-[3.1rem]' : 'min-w-[3.75rem]',
                 dark ? 'bg-white/10 text-white/90' : 'bg-black/8 text-black/85',
               )}
             >
@@ -260,7 +268,7 @@ export function ReaderBottomBar({
             </span>
           </div>
 
-          {/* Sleek inline Focus / Story Playback dock — right beside the progress bar, zero floating overlay, zero extra height */}
+          {/* Minimalist 4-control inline Focus / Story dock — leaves generous room for the progress bar */}
           {focusBar && (
             <div
               data-focus-bar="true"
@@ -280,36 +288,25 @@ export function ReaderBottomBar({
                 <PrevIcon className="size-3.5" aria-hidden />
               </button>
 
-              {focusBar.hasVoice && (
+              {/* Single smart Play / Pause button for Story Mode OR Focus Timer */}
+              {canTogglePlay && (
                 <button
                   type="button"
-                  onClick={focusBar.onToggleStoryPlay}
-                  aria-label={
-                    focusBar.storyPlaying && !focusBar.storyPaused
-                      ? t('reader.pauseStory')
-                      : focusBar.storyPlaying
-                        ? t('reader.resumeStory')
-                        : t('reader.playStory')
-                  }
-                  title={
-                    focusBar.storyPlaying && !focusBar.storyPaused
-                      ? t('reader.pauseStory')
-                      : focusBar.storyPlaying
-                        ? t('reader.resumeStory')
-                        : t('reader.playStory')
-                  }
+                  onClick={focusBar.onTogglePlay}
+                  aria-label={playBtnLabel}
+                  title={playBtnLabel}
                   className={cn(
                     'grid size-6 sm:size-7 shrink-0 place-items-center rounded-lg transition',
-                    focusBar.storyPlaying && !focusBar.storyPaused
+                    isActivelyRunning
                       ? 'btn-brand text-white'
-                      : focusBar.storyPlaying
+                      : isPausedState
                         ? 'bg-amber-500/20 text-amber-400 hover:bg-amber-500/30'
                         : 'bg-primary/20 text-primary hover:bg-primary/30',
                   )}
                 >
-                  {focusBar.storyPlaying && !focusBar.storyPaused ? (
+                  {isActivelyRunning ? (
                     <Pause className="size-3.5" aria-hidden />
-                  ) : focusBar.storyPlaying ? (
+                  ) : isPausedState ? (
                     <Play className="size-3.5" aria-hidden />
                   ) : (
                     <Headphones className="size-3.5" aria-hidden />
@@ -317,9 +314,45 @@ export function ReaderBottomBar({
                 </button>
               )}
 
-              <span className="px-0.5 text-[11px] sm:text-xs font-extrabold tabular-nums whitespace-nowrap">
-                {formatNumber(focusBar.currentNumber, lang)}/{formatNumber(focusBar.totalBubbles, lang)}
-              </span>
+              {/* Unified character dot / equalizer + sentence counter (tap to replay active voice) */}
+              <button
+                type="button"
+                onClick={focusBar.activeHasClip ? focusBar.onReplaySpeaker : undefined}
+                disabled={!focusBar.activeHasClip}
+                title={focusBar.activeSpeaker ? focusBar.activeSpeaker.name[lang] : undefined}
+                className={cn(
+                  'inline-flex h-6 sm:h-7 shrink-0 items-center gap-1.5 rounded-lg px-1.5 text-[11px] sm:text-xs font-extrabold tabular-nums whitespace-nowrap transition',
+                  focusBar.activeHasClip
+                    ? dark
+                      ? 'cursor-pointer hover:bg-white/10'
+                      : 'cursor-pointer hover:bg-black/8'
+                    : 'cursor-default',
+                )}
+              >
+                {focusBar.activeSpeaker && focusBar.activeHasClip && (
+                  focusBar.activeIsSpeaking ? (
+                    <span className="inline-flex h-2.5 items-end gap-[1.5px]" style={{ color: focusBar.activeSpeaker.color }} aria-hidden>
+                      <span className="voice-bar" style={{ animationDelay: '0ms' }} />
+                      <span className="voice-bar" style={{ animationDelay: '180ms' }} />
+                      <span className="voice-bar" style={{ animationDelay: '360ms' }} />
+                    </span>
+                  ) : (
+                    <span
+                      className="size-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: focusBar.activeSpeaker.color }}
+                      aria-hidden
+                    />
+                  )
+                )}
+                {focusBar.activeSpeaker && focusBar.activeHasClip && (
+                  <span className="hidden md:inline max-w-20 truncate font-bold opacity-85">
+                    {focusBar.activeSpeaker.name[lang]}
+                  </span>
+                )}
+                <span>
+                  {formatNumber(focusBar.currentNumber, lang)}/{formatNumber(focusBar.totalBubbles, lang)}
+                </span>
+              </button>
 
               <button
                 type="button"
@@ -329,115 +362,6 @@ export function ReaderBottomBar({
               >
                 <NextIcon className="size-3.5" aria-hidden />
               </button>
-
-              {/* Compact character pill + live equalizer */}
-              {focusBar.activeSpeaker && focusBar.activeHasClip && (
-                <>
-                  <span className={cn('mx-0.5 h-4 w-px shrink-0', dark ? 'bg-white/15' : 'bg-black/15')} aria-hidden />
-                  <button
-                    type="button"
-                    onClick={focusBar.onReplaySpeaker}
-                    aria-label={focusBar.activeIsSpeaking ? t('reader.voiceStop') : t('reader.voicePlay')}
-                    title={focusBar.activeSpeaker.name[lang]}
-                    className={cn(
-                      'inline-flex h-6 sm:h-7 shrink-0 items-center gap-1.5 rounded-lg px-1.5 sm:px-2 text-[11px] font-bold transition',
-                      dark ? 'bg-white/8 hover:bg-white/15' : 'bg-black/6 hover:bg-black/12',
-                    )}
-                  >
-                    <span
-                      className="size-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: focusBar.activeSpeaker.color }}
-                      aria-hidden
-                    />
-                    <span className="hidden md:inline max-w-20 truncate">{focusBar.activeSpeaker.name[lang]}</span>
-                    {focusBar.activeIsSpeaking ? (
-                      <span className="inline-flex h-2.5 items-end gap-[1.5px] text-primary" aria-hidden>
-                        <span className="voice-bar" style={{ animationDelay: '0ms' }} />
-                        <span className="voice-bar" style={{ animationDelay: '180ms' }} />
-                        <span className="voice-bar" style={{ animationDelay: '360ms' }} />
-                      </span>
-                    ) : focusBar.voiceEnabled ? (
-                      <Volume2 className="size-3.5 opacity-75" aria-hidden />
-                    ) : (
-                      <VolumeX className="size-3.5 opacity-55" aria-hidden />
-                    )}
-                  </button>
-                </>
-              )}
-
-              {/* Compact step-by-step timer selector when NOT in continuous Story Audio Mode */}
-              {!focusBar.storyPlaying && (
-                <>
-                  <span className={cn('mx-0.5 h-4 w-px shrink-0', dark ? 'bg-white/15' : 'bg-black/15')} aria-hidden />
-
-                  {/* Single-pill cycler on small/medium viewports so the bar never overflows or wraps */}
-                  <button
-                    type="button"
-                    onClick={cycleTimer}
-                    aria-label={t('reader.focusTimer')}
-                    title={t('reader.focusTimer')}
-                    className={cn(
-                      'inline-flex xl:hidden h-6 shrink-0 items-center gap-1 rounded-md px-1.5 text-[10.5px] font-bold tabular-nums transition',
-                      focusBar.focusInterval > 0
-                        ? 'bg-primary text-white shadow-sm shadow-primary/35'
-                        : dark
-                          ? 'bg-white/8 text-white/80 hover:bg-white/15'
-                          : 'bg-black/6 text-black/75 hover:bg-black/12',
-                    )}
-                  >
-                    <Timer className="size-3 shrink-0" aria-hidden />
-                    <span>
-                      {focusBar.focusInterval === 0
-                        ? t('reader.timerManual')
-                        : t('reader.timerSec', { n: formatNumber(focusBar.focusInterval, lang) })}
-                    </span>
-                  </button>
-
-                  {/* Full inline Manual / 5s / 8s / 10s chips on wide screens */}
-                  <div className="hidden xl:flex items-center gap-1" role="group" aria-label={t('reader.focusTimer')}>
-                    {FOCUS_INTERVALS.map((sec) => {
-                      const active = focusBar.focusInterval === sec;
-                      return (
-                        <button
-                          key={sec}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => focusBar.onSelectInterval(sec)}
-                          className={cn(
-                            'h-6 rounded-md px-1.5 text-[10.5px] font-bold tabular-nums transition',
-                            active
-                              ? 'bg-primary text-white shadow-sm shadow-primary/40'
-                              : dark
-                                ? 'bg-white/8 text-white/75 hover:bg-white/15 hover:text-white'
-                                : 'bg-black/6 text-black/70 hover:bg-black/12 hover:text-black',
-                          )}
-                        >
-                          {sec === 0 ? t('reader.timerManual') : t('reader.timerSec', { n: formatNumber(sec, lang) })}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {focusBar.focusInterval > 0 && (
-                    <button
-                      type="button"
-                      onClick={focusBar.onToggleFocusPause}
-                      aria-label={focusBar.focusPaused ? t('reader.timerPlay') : t('reader.timerPause')}
-                      title={focusBar.focusPaused ? t('reader.timerPlay') : t('reader.timerPause')}
-                      className={cn(
-                        'grid size-6 shrink-0 place-items-center rounded-md transition',
-                        focusBar.focusPaused
-                          ? 'bg-amber-500/20 text-amber-400 hover:bg-amber-500/30'
-                          : dark
-                            ? 'bg-white/10 text-white hover:bg-white/20'
-                            : 'bg-black/8 text-black hover:bg-black/15',
-                      )}
-                    >
-                      {focusBar.focusPaused ? <Play className="size-3" aria-hidden /> : <Pause className="size-3" aria-hidden />}
-                    </button>
-                  )}
-                </>
-              )}
 
               <button
                 type="button"

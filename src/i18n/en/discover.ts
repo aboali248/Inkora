@@ -122,6 +122,7 @@ export const enDiscover = {
   'reader.playStory': 'Play story',
   'reader.pauseStory': 'Pause story',
   'reader.resumeStory': 'Resume story',
+  'reader.quickTools': 'Reading tools',
   'reader.stopStory': 'Stop story',
   'reader.autoScroll': 'Auto-scroll',
   'reader.scrollOff': 'Off',
