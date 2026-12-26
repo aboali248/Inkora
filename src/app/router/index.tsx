@@ -2,9 +2,9 @@ import { lazy } from 'react';
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { MainLayout } from '@/app/layouts/MainLayout';
 import { AdminLayout } from '@/app/layouts/AdminLayout';
+import { Home } from '@/pages/Home';
 import { RequireAdmin } from './guards';
 
-const Home = lazy(() => import('@/pages/Home').then((m) => ({ default: m.Home })));
 const Explore = lazy(() => import('@/pages/Explore').then((m) => ({ default: m.Explore })));
 const Latest = lazy(() => import('@/pages/Latest').then((m) => ({ default: m.Latest })));
 const Search = lazy(() => import('@/pages/Search').then((m) => ({ default: m.Search })));

@@ -16,12 +16,14 @@ import { CORAL_POSTMAN_BUBBLES } from './bubbles/coralPostman';
 import { WINTER_WOLF_FLUTE_BUBBLES } from './bubbles/winterWolfFlute';
 import { CLOUD_SHEPHERD_BUBBLES } from './bubbles/cloudShepherd';
 import { JADE_DRAGON_APOTHECARY_BUBBLES } from './bubbles/jadeDragonApothecary';
+import { ONE_PIECE_GOLDEN_COMPASS_BUBBLES } from './bubbles/onePieceGoldenCompass';
 import type { StoryBubble } from './bubbles/types';
 
 export type { BubbleTail, StoryBubble } from './bubbles/types';
 
 /** Speech and narration overlays keyed by page image URL, with continuous EN + Modern Standard AR stories. */
 export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
+  ...ONE_PIECE_GOLDEN_COMPASS_BUBBLES,
   ...MOONLIT_BUBBLES,
   ...NEON_BUBBLES,
   ...STARBOUND_BUBBLES,
