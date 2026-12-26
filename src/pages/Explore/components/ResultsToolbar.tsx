@@ -17,12 +17,9 @@ interface ResultsToolbarProps {
 export function ResultsToolbar({ count, sort, view, onSort, onView }: ResultsToolbarProps) {
   const { t, lang } = useLang();
   const sorts: Array<{ value: ListSort; label: string }> = [
-    { value: 'popular', label: t('explore.sortPopular') },
-    { value: 'rating', label: t('explore.sortRating') },
     { value: 'latest', label: t('explore.sortLatest') },
     { value: 'newest', label: t('explore.sortNewest') },
     { value: 'title', label: t('explore.sortTitle') },
-    { value: 'year', label: t('explore.sortYear') },
   ];
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">

@@ -3,6 +3,7 @@ import { BookX } from 'lucide-react';
 import { useCatalog } from '@/contexts/CatalogContext';
 import { useLang } from '@/contexts/LanguageContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { pick } from '@/utils/localized';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { ReaderView } from './ReaderView';
@@ -10,10 +11,10 @@ import { ReaderView } from './ReaderView';
 export function Reader() {
   const { chapterId = '' } = useParams();
   const { chapters, getMangaById } = useCatalog();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const chapter = chapters.find((c) => c.id === chapterId);
   const manga = chapter ? getMangaById(chapter.mangaId) : undefined;
-  useDocumentMeta(`${manga ? manga.title.en : t('reader.chapterNotFound')} · ${t('brand.name')}`);
+  useDocumentMeta(`${manga ? pick(manga.title, lang) : t('reader.chapterNotFound')} · ${t('brand.name')}`);
 
   if (!chapter || !manga) {
     return (

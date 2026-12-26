@@ -1,10 +1,8 @@
 import { lazy } from 'react';
-import { createBrowserRouter, type RouteObject } from 'react-router-dom';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { MainLayout } from '@/app/layouts/MainLayout';
-import { AuthLayout } from '@/app/layouts/AuthLayout';
 import { AdminLayout } from '@/app/layouts/AdminLayout';
-import { RequireAdmin, RequireAuth } from './guards';
-// Library and history are stored per device, so guests can use them too.
+import { RequireAdmin } from './guards';
 
 const Home = lazy(() => import('@/pages/Home').then((m) => ({ default: m.Home })));
 const Explore = lazy(() => import('@/pages/Explore').then((m) => ({ default: m.Explore })));
@@ -15,10 +13,6 @@ const Reader = lazy(() => import('@/pages/Reader').then((m) => ({ default: m.Rea
 const Library = lazy(() => import('@/pages/Library').then((m) => ({ default: m.Library })));
 const History = lazy(() => import('@/pages/History').then((m) => ({ default: m.History })));
 const Profile = lazy(() => import('@/pages/Profile').then((m) => ({ default: m.Profile })));
-const Login = lazy(() => import('@/pages/Auth/Login').then((m) => ({ default: m.Login })));
-const Register = lazy(() => import('@/pages/Auth/Register').then((m) => ({ default: m.Register })));
-const ForgotPassword = lazy(() => import('@/pages/Auth/ForgotPassword').then((m) => ({ default: m.ForgotPassword })));
-const ResetPassword = lazy(() => import('@/pages/Auth/ResetPassword').then((m) => ({ default: m.ResetPassword })));
 const NotFound = lazy(() => import('@/pages/NotFound').then((m) => ({ default: m.NotFound })));
 const AdminDashboard = lazy(() => import('@/pages/Admin/Dashboard').then((m) => ({ default: m.AdminDashboard })));
 const AdminManga = lazy(() => import('@/pages/Admin/Manga').then((m) => ({ default: m.AdminManga })));
@@ -40,22 +34,17 @@ const routes: RouteObject[] = [
       { path: '/manga/:slug', element: <MangaDetails /> },
       { path: '/library', element: <Library /> },
       { path: '/history', element: <History /> },
-      { path: '/profile', element: <RequireAuth><Profile /></RequireAuth> },
+      { path: '/profile', element: <Profile /> },
+      { path: '/login', element: <Navigate to="/" replace /> },
+      { path: '/register', element: <Navigate to="/" replace /> },
+      { path: '/forgot-password', element: <Navigate to="/" replace /> },
+      { path: '/reset-password', element: <Navigate to="/" replace /> },
       { path: '*', element: <NotFound /> },
     ],
   },
   {
     path: '/read/:chapterId',
     element: <Reader />,
-  },
-  {
-    element: <AuthLayout />,
-    children: [
-      { path: '/login', element: <Login /> },
-      { path: '/register', element: <Register /> },
-      { path: '/forgot-password', element: <ForgotPassword /> },
-      { path: '/reset-password', element: <ResetPassword /> },
-    ],
   },
   {
     path: '/admin',

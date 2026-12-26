@@ -4,7 +4,7 @@ import { ProfileHeader } from './sections/ProfileHeader';
 import { StatsGrid } from './sections/StatsGrid';
 import { ActivityChart } from './sections/ActivityChart';
 import { FavoritesSection } from './sections/FavoritesSection';
-import { ListsSummary, AccountPanel } from './sections/AccountPanel';
+import { ListsSummary } from './sections/AccountPanel';
 
 export function Profile() {
   const { t } = useLang();
@@ -15,10 +15,7 @@ export function Profile() {
       <StatsGrid />
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <ActivityChart />
-        <div className="space-y-6">
-          <ListsSummary />
-          <AccountPanel />
-        </div>
+        <ListsSummary />
       </div>
       <FavoritesSection />
     </div>

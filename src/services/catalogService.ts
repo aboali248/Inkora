@@ -59,7 +59,9 @@ export function chaptersOf(chapters: Chapter[], mangaId: string): Chapter[] {
 }
 
 export function adjacentChapters(list: Chapter[], chapterId: string): { prev: Chapter | null; next: Chapter | null } {
-  const sorted = [...list].sort((a, b) => a.number - b.number);
+  const target = list.find((c) => c.id === chapterId);
+  if (!target) return { prev: null, next: null };
+  const sorted = chaptersOf(list, target.mangaId);
   const i = sorted.findIndex((c) => c.id === chapterId);
   if (i < 0) return { prev: null, next: null };
   return { prev: sorted[i - 1] ?? null, next: sorted[i + 1] ?? null };

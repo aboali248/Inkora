@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Eye } from 'lucide-react';
 import type { Manga } from '@/types/manga';
 import { CoverImage } from './CoverImage';
-import { TypeBadge } from './MangaBadges';
-import { Rating } from '@/components/ui/Rating';
 import { useLang } from '@/contexts/LanguageContext';
-import { formatCompact } from '@/utils/format';
+import { useHistory } from '@/contexts/HistoryContext';
+import { useCatalog } from '@/contexts/CatalogContext';
+import { chaptersOf } from '@/services/catalogService';
+import { formatNumber } from '@/utils/format';
 import { pick } from '@/utils/localized';
 import { cn } from '@/utils/cn';
 
@@ -16,31 +16,43 @@ interface MangaCardProps {
   priority?: boolean;
 }
 
-export function MangaCard({ manga, latest, className, priority }: MangaCardProps) {
+export function MangaCard({ manga, className, priority }: MangaCardProps) {
   const { lang, t } = useLang();
+  const { getItem } = useHistory();
+  const { chapters } = useCatalog();
   const title = pick(manga.title, lang);
+
+  const hist = getItem(manga.id);
+  const mangaChapters = hist ? chaptersOf(chapters, manga.id) : [];
+  const totalChapters = mangaChapters.length;
+  const currentChIndex = hist ? mangaChapters.findIndex((c) => c.id === hist.chapterId) : -1;
+  const currentChNumber = currentChIndex >= 0 ? mangaChapters[currentChIndex]!.number : undefined;
+  const pct =
+    hist && totalChapters > 0 && currentChIndex >= 0
+      ? Math.min(100, Math.round(((currentChIndex + (hist.page + 1) / Math.max(hist.total, 1)) / totalChapters) * 100))
+      : 0;
+
   return (
     <Link
       to={`/manga/${manga.slug}`}
       className={cn('group relative block focus-visible:outline-none', className)}
-      aria-label={`${title}`}
+      aria-label={title}
     >
       <div className="relative aspect-[2/3] overflow-hidden rounded-2xl shadow-lg shadow-black/20 ring-1 ring-line transition duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-primary/20 group-focus-visible:ring-2 group-focus-visible:ring-primary">
         <CoverImage src={manga.cover} alt="" eager={priority} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" aria-hidden />
-        <div className="absolute start-2 top-2"><TypeBadge type={manga.type} /></div>
-        {latest !== undefined && (
-          <span className="absolute bottom-2 start-2 rounded-lg bg-black/60 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur">
-            {t('common.chapter')} {latest}
-          </span>
+        {hist && pct > 0 && (
+          <div className="absolute inset-x-0 bottom-0 h-1.5 bg-black/55" aria-hidden>
+            <div className="h-full bg-primary transition-[width] duration-500" style={{ width: `${pct}%` }} />
+          </div>
         )}
       </div>
-      <div className="mt-3 space-y-1">
+      <div className="mt-3 space-y-0.5">
         <h3 className="line-clamp-1 text-sm font-bold transition group-hover:text-primary sm:text-base">{title}</h3>
-        <div className="flex items-center justify-between gap-2 text-xs text-muted">
-          <Rating value={manga.rating} />
-          <span className="inline-flex items-center gap-1"><Eye className="size-3.5" aria-hidden />{formatCompact(manga.views, lang)}</span>
-        </div>
+        {hist && currentChNumber !== undefined && totalChapters > 0 && (
+          <p className="text-xs font-medium text-muted">
+            {t('card.progress', { c: formatNumber(currentChNumber, lang), total: formatNumber(totalChapters, lang) })}
+          </p>
+        )}
       </div>
     </Link>
   );

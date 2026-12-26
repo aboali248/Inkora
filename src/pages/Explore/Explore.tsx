@@ -5,6 +5,7 @@ import { useLang } from '@/contexts/LanguageContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { filterManga } from '@/services/catalogService';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { SurpriseButton } from '@/components/shared/SurpriseButton';
 import { MangaGrid } from '@/components/manga/MangaGrid';
 import { MangaListItem } from '@/components/manga/MangaListItem';
 import { Pagination } from '@/components/ui/Pagination';
@@ -24,20 +25,18 @@ export function Explore() {
   const latest = useLatestChapterMap();
   useDocumentMeta(`${t('explore.title')} · ${t('brand.name')}`, t('explore.subtitle'));
 
-  const years = useMemo(() => [...new Set(manga.map((m) => m.year))].sort((a, b) => b - a), [manga]);
   const results = useMemo(
-    () => filterManga(manga, { query: state.query, genres: state.genres, status: state.status, type: state.type, year: state.year, minRating: state.minRating, sort: state.sort }, lang),
+    () => filterManga(manga, { query: state.query, genres: state.genres, sort: state.sort }, lang),
     [manga, state, lang],
   );
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const page = Math.min(state.page, pageCount);
   const pageItems = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const chapterCount = (id: string) => chapters.filter((c) => c.mangaId === id).length;
-  const panelProps = { state, update, toggleGenre, reset, years };
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-10 sm:px-6">
-      <PageHeader title={t('explore.title')} />
+      <PageHeader title={t('explore.title')} actions={<SurpriseButton size="md" variant="secondary" />} />
       <div className="grid gap-8 lg:grid-cols-[18rem_1fr] xl:grid-cols-[20rem_1fr]">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <button
@@ -51,7 +50,7 @@ export function Explore() {
             {showFilters && <X className="size-4" aria-hidden />}
           </button>
           <aside id="explore-filters" aria-label={t('explore.filters')} className={cn('panel rounded-3xl p-5', showFilters ? 'block' : 'hidden', 'lg:block')}>
-            <FilterPanel {...panelProps} />
+            <FilterPanel state={state} update={update} toggleGenre={toggleGenre} reset={reset} />
           </aside>
         </div>
 

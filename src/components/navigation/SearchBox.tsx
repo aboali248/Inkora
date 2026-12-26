@@ -8,7 +8,6 @@ import { filterManga } from '@/services/catalogService';
 import { pick } from '@/utils/localized';
 import { cn } from '@/utils/cn';
 import { CoverImage } from '@/components/manga/CoverImage';
-import { TypeBadge } from '@/components/manga/MangaBadges';
 
 interface SearchBoxProps {
   className?: string;
@@ -149,7 +148,6 @@ export function SearchBox({ className, onDone, autoFocus, inputId = 'site-search
                       <CoverImage src={m.cover} alt="" className="aspect-[2/3] w-10 shrink-0 rounded-lg" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold">{pick(m.title, lang)}</span>
-                        <span className="mt-0.5 flex items-center gap-2 text-xs text-muted"><TypeBadge type={m.type} />{m.year}</span>
                       </span>
                     </button>
                   </li>

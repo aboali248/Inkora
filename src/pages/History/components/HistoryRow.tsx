@@ -4,10 +4,8 @@ import type { Chapter, Manga } from '@/types/manga';
 import type { HistoryItem } from '@/types/user';
 import { useLang } from '@/contexts/LanguageContext';
 import { CoverImage } from '@/components/manga/CoverImage';
-import { TypeBadge } from '@/components/manga/MangaBadges';
-import { timeAgo } from '@/utils/format';
+import { timeAgo, formatNumber } from '@/utils/format';
 import { pick } from '@/utils/localized';
-import { formatNumber } from '@/utils/format';
 
 interface HistoryRowProps {
   item: HistoryItem;
@@ -26,12 +24,10 @@ export function HistoryRow({ item, manga, chapter, onRemove }: HistoryRowProps) 
         <CoverImage src={manga.cover} alt="" className="aspect-[2/3] rounded-xl" />
       </Link>
       <div className="min-w-0 flex-1 space-y-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <TypeBadge type={manga.type} />
-          <time dateTime={item.updatedAt} className="text-xs text-muted">{t('hist.lastRead')} · {timeAgo(item.updatedAt, lang)}</time>
-        </div>
         <Link to={`/manga/${manga.slug}`} className="line-clamp-1 font-bold hover:text-primary">{title}</Link>
-        <p className="text-sm text-muted">{t('common.chapter')} {formatNumber(chapter.number, lang)} · {t('common.page')} {formatNumber(item.page + 1, lang)} / {formatNumber(item.total, lang)}</p>
+        <p className="text-sm text-muted">
+          {t('common.chapter')} {formatNumber(chapter.number, lang)} · {t('common.page')} {formatNumber(item.page + 1, lang)} / {formatNumber(item.total, lang)} · {timeAgo(item.updatedAt, lang)}
+        </p>
         <div className="flex items-center gap-3">
           <div className="h-1.5 max-w-xs flex-1 overflow-hidden rounded-full bg-fg/10" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={t('a11y.progress', { n: pct })}>
             <div className="h-full rounded-full btn-brand" style={{ width: `${pct}%` }} />

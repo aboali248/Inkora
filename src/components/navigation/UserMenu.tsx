@@ -1,21 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Bookmark, History, LayoutDashboard, LogOut, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Bookmark, History, LayoutDashboard, User } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLang } from '@/contexts/LanguageContext';
-import { useToast } from '@/contexts/ToastContext';
 import { Avatar } from '@/components/ui/Avatar';
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { cn } from '@/utils/cn';
 
 export function UserMenu() {
-  const { user, isAdmin, logout } = useAuth();
+  const { user, isAdmin } = useAuth();
   const { t } = useLang();
-  const { show } = useToast();
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [confirm, setConfirm] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEscapeKey(open, () => setOpen(false));
@@ -28,19 +23,6 @@ export function UserMenu() {
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
   }, [open]);
-
-  if (!user) {
-    return (
-      <div className="flex items-center gap-2">
-        <Link to="/login" className="inline-flex h-10 items-center rounded-xl px-4 text-sm font-semibold text-muted hover:text-fg">
-          {t('nav.login')}
-        </Link>
-        <Link to="/register" className="inline-flex h-10 items-center rounded-xl btn-brand px-4 text-sm font-semibold">
-          {t('nav.register')}
-        </Link>
-      </div>
-    );
-  }
 
   const items = [
     { to: '/profile', label: t('nav.profile'), icon: User },
@@ -83,35 +65,8 @@ export function UserMenu() {
               {label}
             </Link>
           ))}
-          <div className="my-1 h-px bg-line" />
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              setOpen(false);
-              setConfirm(true);
-            }}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-danger hover:bg-danger/10"
-          >
-            <LogOut className="size-4" aria-hidden />
-            {t('nav.logout')}
-          </button>
         </div>
       )}
-      <ConfirmDialog
-        open={confirm}
-        title={t('profile.logoutTitle')}
-        description={t('profile.logoutText')}
-        confirmLabel={t('nav.logout')}
-        tone="primary"
-        onCancel={() => setConfirm(false)}
-        onConfirm={() => {
-          setConfirm(false);
-          logout();
-          show({ tone: 'info', title: t('auth.logoutDone') });
-          navigate('/');
-        }}
-      />
     </div>
   );
 }

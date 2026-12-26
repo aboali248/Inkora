@@ -7,16 +7,17 @@ import { useHistory } from '@/contexts/HistoryContext';
 import { TextField } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { formatDate, formatNumber } from '@/utils/format';
+import { formatNumber } from '@/utils/format';
 import { cn } from '@/utils/cn';
 
 export function ChapterList({ chapters }: { chapters: Chapter[] }) {
   const { t, lang } = useLang();
   const { getItem } = useHistory();
   const [query, setQuery] = useState('');
-  const [desc, setDesc] = useState(true);
+  const [desc, setDesc] = useState(false);
   const mangaId = chapters[0]?.mangaId;
   const lastRead = mangaId ? getItem(mangaId)?.chapterId : undefined;
+  const totalPages = useMemo(() => chapters.reduce((sum, c) => sum + c.pages.length, 0), [chapters]);
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -30,7 +31,10 @@ export function ChapterList({ chapters }: { chapters: Chapter[] }) {
     <section aria-labelledby="chapter-list-title" className="panel space-y-5 rounded-3xl p-5 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <h2 id="chapter-list-title" className="text-xl font-bold">
-          {t('detail.chapterList')} <span className="text-base font-medium text-muted">({formatNumber(chapters.length, lang)})</span>
+          {t('detail.chapterList')}{' '}
+          <span className="text-base font-medium text-muted">
+            ({formatNumber(chapters.length, lang)} · {formatNumber(totalPages, lang)} {t('common.pages')})
+          </span>
         </h2>
         <div className="flex items-end gap-2">
           <div className="relative w-full sm:w-72">
@@ -71,7 +75,7 @@ export function ChapterList({ chapters }: { chapters: Chapter[] }) {
                     <span className="block truncate text-sm font-semibold group-hover:text-primary">
                       {t('common.chapter')} {formatNumber(c.number, lang)}{c.title ? ` · ${c.title[lang] || c.title.en}` : ''}
                     </span>
-                    <span className="mt-0.5 block text-xs text-muted">{formatDate(c.publishedAt, lang)} · {c.pages.length} {t('common.pages')}</span>
+                    <span className="mt-0.5 block text-xs text-muted">{formatNumber(c.pages.length, lang)} {t('common.pages')}</span>
                   </span>
                   {isLast && <span className="inline-flex items-center gap-1 text-xs font-bold text-primary"><BookOpenCheck className="size-4" aria-hidden />{t('detail.lastRead', { n: formatNumber(c.number, lang) })}</span>}
                 </Link>

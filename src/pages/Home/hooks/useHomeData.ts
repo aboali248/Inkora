@@ -11,7 +11,7 @@ export function useHomeData(lang: Lang) {
     return {
       featured: featured.length ? featured : sortManga(manga, 'popular', lang).slice(0, 3),
       trending: sortManga(manga, 'popular', lang).slice(0, 12),
-      latest: sortManga(manga, 'latest', lang).slice(0, 12),
+      latest: sortManga(manga, 'latest', lang),
       recentlyAdded: sortManga(manga, 'newest', lang).slice(0, 12),
       popularManhwa: sortManga(manga.filter((m) => m.type === 'manhwa'), 'popular', lang).slice(0, 12),
       mostViewed: [...manga].sort((a, b) => b.views - a.views).slice(0, 12),

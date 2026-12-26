@@ -2,39 +2,48 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { Account, AccountStatus, SessionUser, UserRole } from '@/types/user';
 import type { TKey } from '@/i18n';
 import { loadJson, saveJson } from '@/services/storage';
-import {
-  applyNewPassword,
-  createAccount,
-  createResetToken,
-  isTokenValid,
-  toSession,
-  verifyLogin,
-  type ResetToken,
-} from '@/services/authService';
+import { toSession } from '@/services/authService';
 
 type Outcome = { ok: true; user?: SessionUser; token?: string } | { ok: false; error: TKey };
 
+const DEFAULT_READER: Account = {
+  id: 'local-reader',
+  username: 'Reader',
+  email: 'reader@mangaverse.local',
+  salt: '',
+  passwordHash: '',
+  role: 'admin',
+  status: 'active',
+  avatar: null,
+  bio: '',
+  createdAt: new Date().toISOString(),
+};
+
 interface AuthContextValue {
-  user: SessionUser | null;
+  user: SessionUser;
   isAdmin: boolean;
   accounts: Account[];
-  login: (email: string, password: string) => Promise<Outcome>;
-  register: (input: { username: string; email: string; password: string }) => Promise<Outcome>;
-  logout: () => void;
   updateProfile: (patch: Partial<Pick<Account, 'username' | 'bio' | 'avatar'>>) => Outcome;
-  requestReset: (email: string) => Promise<{ token: string | null }>;
-  resetPassword: (token: string, password: string) => Promise<Outcome>;
-  checkResetToken: (token: string) => boolean;
   setAccountRole: (id: string, role: UserRole) => Outcome;
   setAccountStatus: (id: string, status: AccountStatus) => Outcome;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function loadInitialAccounts(): Account[] {
+  const saved = loadJson<Account[]>('accounts', []);
+  if (saved.some((a) => a.status === 'active')) return saved;
+  return [DEFAULT_READER, ...saved];
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [accounts, setAccounts] = useState<Account[]>(() => loadJson<Account[]>('accounts', []));
-  const [sessionId, setSessionId] = useState<string | null>(() => loadJson<string | null>('session', null));
-  const [resetTokens, setResetTokens] = useState<ResetToken[]>(() => loadJson<ResetToken[]>('resetTokens', []));
+  const [accounts, setAccounts] = useState<Account[]>(loadInitialAccounts);
+  const [sessionId, setSessionId] = useState<string>(() => {
+    const savedId = loadJson<string | null>('session', null);
+    const initial = loadInitialAccounts();
+    const match = initial.find((a) => a.id === savedId && a.status === 'active');
+    return match ? match.id : initial.find((a) => a.status === 'active')!.id;
+  });
   const accountsRef = useRef(accounts);
 
   const persistAccounts = useCallback((next: Account[]): boolean => {
@@ -44,86 +53,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return true;
   }, []);
 
-  const user = useMemo<SessionUser | null>(() => {
-    const acc = accounts.find((a) => a.id === sessionId);
-    return acc && acc.status === 'active' ? toSession(acc) : null;
+  const user = useMemo<SessionUser>(() => {
+    const acc =
+      accounts.find((a) => a.id === sessionId && a.status === 'active') ??
+      accounts.find((a) => a.status === 'active') ??
+      DEFAULT_READER;
+    return toSession(acc);
   }, [accounts, sessionId]);
 
   useEffect(() => {
-    saveJson('session', user ? user.id : null);
-  }, [user]);
+    saveJson('accounts', accounts);
+  }, [accounts]);
 
   useEffect(() => {
-    saveJson('resetTokens', resetTokens.filter((t) => isTokenValid(t)));
-  }, [resetTokens]);
-
-  const login = useCallback<AuthContextValue['login']>(
-    async (email, password) => {
-      const res = await verifyLogin(accountsRef.current, email, password);
-      if (!res.ok) return res;
-      setSessionId(res.value.id);
-      return { ok: true, user: toSession(res.value) };
-    },
-    [],
-  );
-
-  const register = useCallback<AuthContextValue['register']>(
-    async (input) => {
-      const res = await createAccount(accountsRef.current, input);
-      if (!res.ok) return res;
-      if (!persistAccounts([...accountsRef.current, res.value])) return { ok: false, error: 'toast.error.generic' };
-      setSessionId(res.value.id);
-      return { ok: true, user: toSession(res.value) };
-    },
-    [persistAccounts],
-  );
-
-  const logout = useCallback(() => setSessionId(null), []);
+    saveJson('session', user.id);
+    if (sessionId !== user.id) setSessionId(user.id);
+  }, [user.id, sessionId]);
 
   const updateProfile = useCallback<AuthContextValue['updateProfile']>(
     (patch) => {
-      if (!sessionId) return { ok: false, error: 'auth.requireLogin' };
       if (patch.username) {
         const taken = accountsRef.current.some(
-          (a) => a.id !== sessionId && a.username.toLowerCase() === patch.username!.toLowerCase(),
+          (a) => a.id !== user.id && a.username.toLowerCase() === patch.username!.toLowerCase(),
         );
         if (taken) return { ok: false, error: 'auth.register.usernameTaken' };
       }
-      const next = accountsRef.current.map((a) => (a.id === sessionId ? { ...a, ...patch } : a));
+      const next = accountsRef.current.map((a) => (a.id === user.id ? { ...a, ...patch } : a));
       if (!persistAccounts(next)) return { ok: false, error: 'toast.error.generic' };
-      const updated = next.find((a) => a.id === sessionId)!;
+      const updated = next.find((a) => a.id === user.id)!;
       return { ok: true, user: toSession(updated) };
     },
-    [sessionId, persistAccounts],
-  );
-
-  const requestReset = useCallback<AuthContextValue['requestReset']>(
-    async (email) => {
-      const tok = createResetToken(accountsRef.current, email);
-      if (!tok) return { token: null };
-      setResetTokens((list) => [...list.filter((t) => t.accountId !== tok.accountId && isTokenValid(t)), tok]);
-      return { token: tok.token };
-    },
-    [],
-  );
-
-  const checkResetToken = useCallback(
-    (token: string) => isTokenValid(resetTokens.find((t) => t.token === token)),
-    [resetTokens],
-  );
-
-  const resetPassword = useCallback<AuthContextValue['resetPassword']>(
-    async (token, password) => {
-      const entry = resetTokens.find((t) => t.token === token);
-      if (!isTokenValid(entry)) return { ok: false, error: 'auth.reset.invalidToken' };
-      const next = await Promise.all(
-        accountsRef.current.map((a) => (a.id === entry.accountId ? applyNewPassword(a, password) : a)),
-      );
-      if (!persistAccounts(next)) return { ok: false, error: 'toast.error.generic' };
-      setResetTokens((list) => list.filter((t) => t.token !== token));
-      return { ok: true };
-    },
-    [resetTokens, persistAccounts],
+    [user.id, persistAccounts],
   );
 
   const guardLastAdmin = (next: Account[]) => next.some((a) => a.role === 'admin' && a.status === 'active');
@@ -149,19 +109,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
-      isAdmin: user?.role === 'admin',
+      isAdmin: user.role === 'admin',
       accounts,
-      login,
-      register,
-      logout,
       updateProfile,
-      requestReset,
-      resetPassword,
-      checkResetToken,
       setAccountRole,
       setAccountStatus,
     }),
-    [user, accounts, login, register, logout, updateProfile, requestReset, resetPassword, checkResetToken, setAccountRole, setAccountStatus],
+    [user, accounts, updateProfile, setAccountRole, setAccountStatus],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
