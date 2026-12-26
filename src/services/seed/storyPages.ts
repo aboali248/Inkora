@@ -13,6 +13,52 @@ export interface StoryChapterDef {
 
 /** Real multi-chapter story arcs: every page across every chapter is unique. */
 export const STORY_CHAPTERS: Record<string, StoryChapterDef[]> = {
+  'one-piece-golden-compass': [
+    {
+      number: 1,
+      title: { en: 'Signal of the Uncharted Pose', ar: 'إشارة البوصلة المجهولة' },
+      pages: [
+        '/pages/one-piece-golden-compass/01.jpg',
+        '/pages/one-piece-golden-compass/10.jpg',
+        '/pages/one-piece-golden-compass/02.jpg',
+        '/pages/one-piece-golden-compass/11.jpg',
+        '/pages/one-piece-golden-compass/03.jpg',
+      ],
+    },
+    {
+      number: 2,
+      title: { en: 'Plot of the Iron Fleet', ar: 'مؤامرة الأسطول الحديدي' },
+      pages: [
+        '/pages/one-piece-golden-compass/12.jpg',
+        '/pages/one-piece-golden-compass/13.jpg',
+        '/pages/one-piece-golden-compass/04.jpg',
+        '/pages/one-piece-golden-compass/05.jpg',
+        '/pages/one-piece-golden-compass/14.jpg',
+      ],
+    },
+    {
+      number: 3,
+      title: { en: 'Battle for the Golden Beacon', ar: 'معركة منارة الذهب' },
+      pages: [
+        '/pages/one-piece-golden-compass/15.jpg',
+        '/pages/one-piece-golden-compass/16.jpg',
+        '/pages/one-piece-golden-compass/06.jpg',
+        '/pages/one-piece-golden-compass/17.jpg',
+        '/pages/one-piece-golden-compass/07.jpg',
+      ],
+    },
+    {
+      number: 4,
+      title: { en: 'Dawn Light & the Star Chart', ar: 'نور الفجر وخريطة النجوم' },
+      pages: [
+        '/pages/one-piece-golden-compass/18.jpg',
+        '/pages/one-piece-golden-compass/08.jpg',
+        '/pages/one-piece-golden-compass/19.jpg',
+        '/pages/one-piece-golden-compass/20.jpg',
+        '/pages/one-piece-golden-compass/09.jpg',
+      ],
+    },
+  ],
   'moonlit-blade': [
     {
       number: 1,

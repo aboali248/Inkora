@@ -135,3 +135,25 @@ html.light {
 }
 .animate-ken-burns { animation: ken-burns 18s ease-in-out infinite alternate; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .animate-ken-burns { animation: none; } }
+
+@keyframes float-logo {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.03); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes orbit-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+.animate-float-logo { animation: float-logo 2.8s ease-in-out infinite; will-change: transform; }
+.animate-spin-slow { animation: spin-slow 9s linear infinite; will-change: transform; }
+.animate-spin-reverse { animation: spin-reverse 13s linear infinite; will-change: transform; }
+.animate-orbit-pulse { animation: orbit-pulse 3.2s ease-in-out infinite; will-change: transform, opacity; }
+

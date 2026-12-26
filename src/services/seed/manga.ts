@@ -7,6 +7,20 @@ const cover = (name: string) => `/covers/${name}.jpg`;
 
 export const SEED_MANGA: Manga[] = [
   {
+    id: 'one-piece-golden-compass', slug: 'one-piece-golden-compass',
+    title: { en: 'One Piece: Island of the Golden Lantern', ar: 'ون بيس: جزيرة الفانوس الذهبي' },
+    altTitles: ['One Piece Special Arc', 'Wan Pīsu: Ōgon no Tōdai', 'مغامرة طاقم قبعة القش'],
+    cover: cover('one-piece-golden-compass'), banner: '/pages/one-piece-golden-compass/02.jpg',
+    type: 'manga', status: 'completed', year: 2026, rating: 4.9, views: 3450000, popularity: 99,
+    authors: ['MangaVerse Studio'], artists: ['MangaVerse Studio'], genres: ['action', 'fantasy', 'comedy'],
+    tags: ['One Piece', 'Pirates', 'Grand Line', 'Adventure', 'Treasure'],
+    description: {
+      en: 'Deep in the Grand Line, Nami’s Log Pose locks onto an uncharted floating lighthouse: Golden Lantern Island. When Luffy, Zoro, Nami, and Chopper drop anchor on its glowing cliffs, they face Iron-Gauntlet Captain Kurogane in a thrilling race to rekindle the ancient beacon guiding lost sailors home.',
+      ar: 'في أعماق الغراند لاين، تلتقط بوصلة نامي إشارةً غامضة نحو جزيرةٍ عائمة لم تُرسم على أي خريطة: «جزيرة الفانوس الذهبي». حين يرسو لوفي وزورو ونامي وتشوبر على شاطئها المضيء، يواجهون القبطان الحديدي «كوروغاني» في سباقٍ مثير لإعادة إشعال المنارة العتيقة التي تهدي البحّارة التائهين.',
+    },
+    updatedAt: ago(0), addedAt: ago(0), featured: true,
+  },
+  {
     id: 'moonlit-blade', slug: 'moonlit-blade',
     title: { en: 'Moonlit Blade', ar: 'نصل ضوء القمر' },
     altTitles: ['Tsuki no Ken', 'Ghost Moon Sword'],
