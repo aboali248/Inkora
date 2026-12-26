@@ -4,7 +4,7 @@ export const arAccount = {
   'auth.login.subtitle': 'سجّل الدخول لمزامنة مكتبتك وملفك الشخصي.',
   'auth.login.submit': 'تسجيل الدخول',
   'auth.login.forgot': 'نسيت كلمة المرور؟',
-  'auth.login.noAccount': 'جديد على مانجا فيرس؟',
+  'auth.login.noAccount': 'جديد على إنكورا؟',
   'auth.login.createOne': 'إنشاء حساب',
   'auth.login.invalid': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
   'auth.login.banned': 'تم تعليق هذا الحساب. تواصل مع الدعم.',

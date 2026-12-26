@@ -12,7 +12,7 @@ export const SEED_MANGA: Manga[] = [
     altTitles: ['One Piece Special Arc', 'Wan Pīsu: Ōgon no Tōdai', 'مغامرة طاقم قبعة القش'],
     cover: cover('one-piece-golden-compass'), banner: '/stories/one-piece-golden-compass/images/02.webp',
     type: 'manga', status: 'completed', year: 2026, rating: 4.9, views: 3450000, popularity: 99,
-    authors: ['MangaVerse Studio'], artists: ['MangaVerse Studio'], genres: ['action', 'fantasy', 'comedy'],
+    authors: ['Inkora Studio'], artists: ['Inkora Studio'], genres: ['action', 'fantasy', 'comedy'],
     tags: ['One Piece', 'Pirates', 'Grand Line', 'Adventure', 'Treasure'],
     description: {
       en: 'Deep in the Grand Line, Nami’s Log Pose locks onto an uncharted floating lighthouse: Golden Lantern Island. When Luffy, Zoro, Nami, and Chopper drop anchor on its glowing cliffs, they face Iron-Gauntlet Captain Kurogane in a thrilling race to rekindle the ancient beacon guiding lost sailors home.',

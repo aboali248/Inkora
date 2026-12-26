@@ -9,7 +9,7 @@ type Outcome = { ok: true; user?: SessionUser; token?: string } | { ok: false; e
 const DEFAULT_READER: Account = {
   id: 'local-reader',
   username: 'Reader',
-  email: 'reader@mangaverse.local',
+  email: 'reader@inkora.local',
   salt: '',
   passwordHash: '',
   role: 'admin',

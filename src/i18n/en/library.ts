@@ -72,7 +72,7 @@ export const enLibrary = {
   'home.sections.latestDesc': 'Explore all illustrated original stories in the catalog.',
   'card.progress': 'Ch. {c} of {total}',
   'home.sections.recentlyAdded': 'Recently Added',
-  'home.sections.recentlyAddedDesc': 'New arrivals on MangaVerse.',
+  'home.sections.recentlyAddedDesc': 'New arrivals on Inkora.',
   'home.sections.popularManhwa': 'Popular Manhwa',
   'home.sections.popularManhwaDesc': 'Vertical-scroll stories everyone is binging.',
   'home.sections.mostViewed': 'Most Viewed',

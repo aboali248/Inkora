@@ -1,7 +1,7 @@
 // Translations: admin
 export const enAdmin = {
   'admin.title': 'Admin Dashboard',
-  'admin.subtitle': 'Manage the MangaVerse catalog, members and homepage.',
+  'admin.subtitle': 'Manage the Inkora catalog, members and homepage.',
   'admin.nav.dashboard': 'Overview',
   'admin.nav.manga': 'Manga',
   'admin.nav.chapters': 'Chapters',

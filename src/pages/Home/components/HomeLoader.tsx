@@ -162,7 +162,7 @@ export function HomeLoader({ preloadSrcs = [], storyCount, chapterCount }: HomeL
             aria-hidden
             className="animate-orbit-pulse absolute inset-5 rounded-full bg-gradient-to-tr from-primary/35 via-accent/25 to-transparent blur-xl"
           />
-          {/* Crisp transparent MangaVerse logo */}
+          {/* Crisp transparent Inkora logo */}
           <img
             src="/logo.webp"
             alt={t('brand.name')}

@@ -4,7 +4,7 @@ export const enAccount = {
   'auth.login.subtitle': 'Sign in to sync your library and profile.',
   'auth.login.submit': 'Log in',
   'auth.login.forgot': 'Forgot password?',
-  'auth.login.noAccount': 'New to MangaVerse?',
+  'auth.login.noAccount': 'New to Inkora?',
   'auth.login.createOne': 'Create an account',
   'auth.login.invalid': 'Email or password is incorrect.',
   'auth.login.banned': 'This account has been suspended. Contact support.',
