@@ -1,73 +1,170 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Pause, X } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Pause } from 'lucide-react';
 import type { Chapter, Manga } from '@/types/manga';
 import type { AutoScrollSpeed } from '@/types/reader';
 import { useLang } from '@/contexts/LanguageContext';
 import { useCatalog } from '@/contexts/CatalogContext';
 import { useHistory } from '@/contexts/HistoryContext';
 import { adjacentChapters } from '@/services/catalogService';
-import { STORY_BUBBLES } from '@/services/seed/storyBubbles';
-import { formatNumber } from '@/utils/format';
+import { getStoryBubbles, type StoryBubble } from '@/services/seed/storyBubbles';
+import { getBubbleVoice, hasPageVoice } from '@/services/seed/storyVoices';
 import { cn } from '@/utils/cn';
 import { useReaderSettings } from './hooks/useReaderSettings';
 import { useReaderProgress } from './hooks/useReaderProgress';
 import { useReaderKeyboard } from './hooks/useReaderKeyboard';
 import { useFullscreen } from './hooks/useFullscreen';
 import { useSwipe } from './hooks/useSwipe';
+import { useBubbleVoice, bubbleVoiceKey } from './hooks/useBubbleVoice';
 import { nextIndex, prevIndex } from './utils/pageMath';
 import { VerticalView } from './components/VerticalView';
 import { PagedView } from './components/PagedView';
 import { ReaderTopBar, ShowControlsButton } from './components/ReaderTopBar';
-import { ReaderBottomBar } from './components/ReaderBottomBar';
+import { ReaderBottomBar, type BottomFocusBarState } from './components/ReaderBottomBar';
 import { ChapterMenu } from './components/ChapterMenu';
 import { SettingsPanel } from './controls/SettingsPanel';
 import { EndOfChapter } from './controls/EndOfChapter';
 
 type Panel = 'chapters' | 'settings' | null;
 
-const INTERACTIVE = 'button,a,input,select,textarea,[role="dialog"],[role="radio"],[role="button"]';
+const INTERACTIVE = 'button,a,input,select,textarea,header,footer,[role="dialog"],[role="radio"],[role="button"],[role="slider"],[data-focus-bar="true"]';
 const SCROLL_PX_PER_SEC: Record<Exclude<AutoScrollSpeed, 'off'>, number> = {
   slow: 32,
   medium: 64,
   fast: 112,
 };
+const STORY_BEAT_MS = 420;
+const UNVOICED_BEAT_MS = 2800;
 
 export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter }) {
-  const { t, lang, dir } = useLang();
+  const { t, lang } = useLang();
   const navigate = useNavigate();
+  const location = useLocation();
   const { chapters } = useCatalog();
   const { getItem } = useHistory();
   const { settings, update } = useReaderSettings();
   const { active: fullscreen, toggle: toggleFullscreen } = useFullscreen();
+  const voice = useBubbleVoice();
+
+  const autoPlayFromPrev = Boolean((location.state as { autoPlayStory?: boolean } | null)?.autoPlayStory);
   const total = chapter.pages.length;
   const paged = settings.mode !== 'vertical';
   const rtl = settings.direction === 'rtl';
+
+  const mangaChapters = useMemo(
+    () => chapters.filter((c) => c.mangaId === manga.id).sort((a, b) => a.number - b.number),
+    [chapters, manga.id],
+  );
+
   const { prev: prevChapter, next: nextChapter } = useMemo(() => {
     const adj = adjacentChapters(chapters, chapter.id);
     return { prev: adj.prev, next: adj.next };
   }, [chapters, chapter.id]);
 
+  // Continuous story-wide bubble numbering across every chapter & page of this manga.
+  const { pageBubbleOffsets, storyTotalBubbles } = useMemo(() => {
+    let running = 0;
+    let offsets: number[] = [];
+    for (const ch of mangaChapters) {
+      if (ch.id === chapter.id) {
+        offsets = ch.pages.map((src) => {
+          const start = running;
+          running += getStoryBubbles(src)?.length ?? 0;
+          return start;
+        });
+      } else {
+        for (const src of ch.pages) {
+          running += getStoryBubbles(src)?.length ?? 0;
+        }
+      }
+    }
+    if (offsets.length === 0) {
+      let local = 0;
+      offsets = chapter.pages.map((src) => {
+        const start = local;
+        local += getStoryBubbles(src)?.length ?? 0;
+        return start;
+      });
+      running = local;
+    }
+    return { pageBubbleOffsets: offsets, storyTotalBubbles: running };
+  }, [mangaChapters, chapter.id, chapter.pages]);
+
+  const hasVoice = useMemo(() => chapter.pages.some((src) => hasPageVoice(src, lang)), [chapter.pages, lang]);
+
   const saved = getItem(manga.id);
-  const resumePage = saved && saved.chapterId === chapter.id ? Math.min(Math.max(saved.page, 0), Math.max(total - 1, 0)) : 0;
+  const resumePage = autoPlayFromPrev
+    ? 0
+    : saved && saved.chapterId === chapter.id
+      ? Math.min(Math.max(saved.page, 0), Math.max(total - 1, 0))
+      : 0;
+
   const [index, setIndex] = useState(resumePage);
   const [focusStep, setFocusStep] = useState(0);
+  const [focusPaused, setFocusPaused] = useState(false);
+  const [storyPlaying, setStoryPlaying] = useState(() => autoPlayFromPrev && hasVoice);
+  const [storyPaused, setStoryPaused] = useState(false);
+  const [timerProgress, setTimerProgress] = useState(0);
   const [jump, setJump] = useState({ index: resumePage, nonce: 0 });
   const [ended, setEnded] = useState(false);
   const [controlsOn, setControlsOn] = useState(true);
   const [panel, setPanel] = useState<Panel>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const pendingFocusStepRef = useRef<number | null>(null);
+  const waitingForVoiceRef = useRef(false);
+  const storyAdvanceTimerRef = useRef<number | null>(null);
   const dark = settings.dark;
+
+  const clearStoryAdvanceTimer = useCallback(() => {
+    if (storyAdvanceTimerRef.current !== null) {
+      window.clearTimeout(storyAdvanceTimerRef.current);
+      storyAdvanceTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearStoryAdvanceTimer, [clearStoryAdvanceTimer]);
+
+  // If continuing full-story playback from the previous chapter, ensure focus + voice are ON.
+  useEffect(() => {
+    if (autoPlayFromPrev && hasVoice) {
+      if (!settings.focusMode || !settings.voiceEnabled) {
+        update({ focusMode: true, voiceEnabled: true });
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useReaderProgress({ mangaId: manga.id, chapterId: chapter.id, index, total });
 
-  // Reset active bubble step when moving to another page.
+  // Reset or apply target bubble step when moving to another page.
   useEffect(() => {
-    setFocusStep(0);
+    const pending = pendingFocusStepRef.current;
+    pendingFocusStepRef.current = null;
+    setFocusStep(pending !== null ? pending : 0);
   }, [index]);
 
+  // Stop audio when switching chapters or muting voices.
+  useEffect(() => {
+    voice.stop();
+    clearStoryAdvanceTimer();
+  }, [chapter.id, voice.stop, clearStoryAdvanceTimer]);
+
+  useEffect(() => {
+    if (!settings.voiceEnabled) {
+      voice.stop();
+      clearStoryAdvanceTimer();
+      setStoryPlaying(false);
+      setStoryPaused(false);
+    }
+  }, [settings.voiceEnabled, voice.stop, clearStoryAdvanceTimer]);
+
   const currentPageSrc = chapter.pages[index] ?? '';
-  const currentBubbleCount = STORY_BUBBLES[currentPageSrc]?.length ?? 0;
+  const currentBubbles = getStoryBubbles(currentPageSrc) ?? [];
+  const currentBubbleCount = currentBubbles.length;
+  const activeBubble = currentBubbles[focusStep];
+  const activeVoiceMeta = currentPageSrc ? getBubbleVoice(currentPageSrc, focusStep) : null;
+  const activeHasClip = Boolean(activeVoiceMeta?.audio[lang]);
+  const globalFocusNumber = (pageBubbleOffsets[index] ?? 0) + focusStep + 1;
 
   const seek = useCallback(
     (target: number) => {
@@ -92,23 +189,175 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
   }, [ended, index, settings.mode, seek]);
 
   const stepFocusNext = useCallback(() => {
+    clearStoryAdvanceTimer();
+    waitingForVoiceRef.current = false;
     if (currentBubbleCount === 0) return next();
     if (focusStep < currentBubbleCount - 1) {
       setFocusStep((s) => s + 1);
     } else if (index < total - 1) {
+      pendingFocusStepRef.current = 0;
       seek(index + 1);
     } else {
       setEnded(true);
     }
-  }, [currentBubbleCount, focusStep, index, total, next, seek]);
+  }, [clearStoryAdvanceTimer, currentBubbleCount, focusStep, index, total, next, seek]);
 
   const stepFocusPrev = useCallback(() => {
+    clearStoryAdvanceTimer();
+    waitingForVoiceRef.current = false;
     if (focusStep > 0) {
       setFocusStep((s) => s - 1);
     } else if (index > 0) {
+      const prevSrc = chapter.pages[index - 1] ?? '';
+      const prevCount = getStoryBubbles(prevSrc)?.length ?? 1;
+      pendingFocusStepRef.current = Math.max(0, prevCount - 1);
       seek(index - 1);
     }
-  }, [focusStep, index, seek]);
+  }, [clearStoryAdvanceTimer, focusStep, index, chapter.pages, seek]);
+
+  const advanceStoryAfterVoice = useCallback(
+    (delayMs = STORY_BEAT_MS) => {
+      clearStoryAdvanceTimer();
+      storyAdvanceTimerRef.current = window.setTimeout(() => {
+        storyAdvanceTimerRef.current = null;
+        if (focusStep < currentBubbleCount - 1) {
+          setFocusStep((s) => s + 1);
+        } else if (index < total - 1) {
+          pendingFocusStepRef.current = 0;
+          seek(index + 1);
+        } else if (nextChapter && nextChapter.pages.some((p) => hasPageVoice(p, lang))) {
+          navigate(`/read/${nextChapter.id}`, { state: { autoPlayStory: true } });
+        } else {
+          setStoryPlaying(false);
+          setStoryPaused(false);
+          setEnded(true);
+        }
+      }, delayMs);
+    },
+    [clearStoryAdvanceTimer, focusStep, currentBubbleCount, index, total, seek, nextChapter, lang, navigate],
+  );
+
+  const stepFocusNextRef = useRef(stepFocusNext);
+  stepFocusNextRef.current = stepFocusNext;
+  const advanceStoryRef = useRef(advanceStoryAfterVoice);
+  advanceStoryRef.current = advanceStoryAfterVoice;
+  const storyPlayingRef = useRef(storyPlaying);
+  storyPlayingRef.current = storyPlaying;
+  const storyPausedRef = useRef(storyPaused);
+  storyPausedRef.current = storyPaused;
+
+  // Preload the next bubble's MP3 while the current bubble speaks so transitions are instant.
+  useEffect(() => {
+    if (!hasVoice || (!storyPlaying && !settings.focusMode) || !settings.voiceEnabled) return;
+    if (focusStep + 1 < currentBubbleCount && currentPageSrc) {
+      voice.preload(currentPageSrc, focusStep + 1, lang);
+    } else if (index + 1 < total) {
+      const nextSrc = chapter.pages[index + 1];
+      if (nextSrc) voice.preload(nextSrc, 0, lang);
+    } else if (nextChapter?.pages[0]) {
+      voice.preload(nextChapter.pages[0], 0, lang);
+    }
+  }, [hasVoice, storyPlaying, settings.focusMode, settings.voiceEnabled, currentPageSrc, focusStep, currentBubbleCount, index, total, chapter.pages, nextChapter, lang, voice.preload]);
+
+  // Play generated studio MP3 automatically in Story Mode or Focus Mode.
+  useEffect(() => {
+    const shouldAutoPlay = storyPlaying
+      ? !storyPaused && settings.voiceEnabled && hasVoice && !ended
+      : settings.focusMode && settings.voiceEnabled && hasVoice && !ended;
+
+    if (!shouldAutoPlay || !activeBubble || !currentPageSrc) return;
+
+    clearStoryAdvanceTimer();
+    waitingForVoiceRef.current = false;
+
+    if (voice.resumeIfSame(currentPageSrc, focusStep, lang)) return;
+
+    const started = voice.play(currentPageSrc, focusStep, lang, () => {
+      if (storyPlayingRef.current && !storyPausedRef.current) {
+        advanceStoryRef.current(STORY_BEAT_MS);
+      } else if (waitingForVoiceRef.current) {
+        waitingForVoiceRef.current = false;
+        stepFocusNextRef.current();
+      }
+    });
+
+    // If Story Mode lands on a bubble without a generated clip in this language, hold briefly to read then advance cleanly.
+    if (!started && storyPlayingRef.current && !storyPausedRef.current) {
+      advanceStoryRef.current(UNVOICED_BEAT_MS);
+    }
+  }, [
+    storyPlaying,
+    storyPaused,
+    settings.focusMode,
+    settings.voiceEnabled,
+    hasVoice,
+    ended,
+    currentPageSrc,
+    focusStep,
+    lang,
+    activeBubble,
+    voice.play,
+    voice.resumeIfSame,
+    clearStoryAdvanceTimer,
+  ]);
+
+  // Reset timer progress when exiting Focus Mode (if not in Story Mode).
+  useEffect(() => {
+    if (!settings.focusMode && !storyPlaying) {
+      waitingForVoiceRef.current = false;
+      setTimerProgress(0);
+    }
+  }, [settings.focusMode, storyPlaying]);
+
+  // Step-by-step Auto-Advance timer (5s / 8s / 10s) — active when Focus Mode has an interval and Story Mode is not driving playback.
+  useEffect(() => {
+    if (
+      storyPlaying ||
+      !settings.focusMode ||
+      settings.focusInterval === 0 ||
+      focusPaused ||
+      panel !== null ||
+      ended ||
+      currentBubbleCount === 0
+    ) {
+      setTimerProgress(0);
+      return;
+    }
+    const durationMs = settings.focusInterval * 1000;
+    const startAt = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const elapsed = now - startAt;
+      const pct = Math.min(1, elapsed / durationMs);
+      setTimerProgress(pct);
+      if (pct >= 1) {
+        if (voice.isSpeakingRef.current && settings.voiceEnabled && hasVoice) {
+          waitingForVoiceRef.current = true;
+        } else {
+          stepFocusNextRef.current();
+        }
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [
+    storyPlaying,
+    settings.focusMode,
+    settings.focusInterval,
+    settings.voiceEnabled,
+    hasVoice,
+    focusPaused,
+    panel,
+    ended,
+    index,
+    focusStep,
+    currentBubbleCount,
+    voice.isSpeakingRef,
+  ]);
 
   // Smooth Auto-Scroll for Vertical reading mode.
   useEffect(() => {
@@ -149,6 +398,54 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
     };
   }, [settings.mode, settings.autoScroll, panel, update]);
 
+  const startOrToggleStoryPlay = useCallback(() => {
+    if (!hasVoice) return;
+    if (!storyPlaying) {
+      clearStoryAdvanceTimer();
+      setEnded(false);
+      setStoryPaused(false);
+      setStoryPlaying(true);
+      setControlsOn(true);
+      update({ focusMode: true, voiceEnabled: true, autoScroll: 'off' });
+      return;
+    }
+    if (storyPaused) {
+      setStoryPaused(false);
+    } else {
+      clearStoryAdvanceTimer();
+      setStoryPaused(true);
+      voice.pause();
+    }
+  }, [hasVoice, storyPlaying, storyPaused, clearStoryAdvanceTimer, update, voice]);
+
+  const stopStoryPlay = useCallback(() => {
+    clearStoryAdvanceTimer();
+    voice.stop();
+    setStoryPlaying(false);
+    setStoryPaused(false);
+  }, [clearStoryAdvanceTimer, voice]);
+
+  const handlePlayBubbleVoice = useCallback(
+    (pageSrc: string, bubbleIdx: number, _bubble: StoryBubble) => {
+      if (storyPlaying) {
+        const pageIdx = chapter.pages.indexOf(pageSrc);
+        if (pageIdx !== -1) {
+          clearStoryAdvanceTimer();
+          setStoryPaused(false);
+          if (pageIdx !== index) {
+            pendingFocusStepRef.current = bubbleIdx;
+            setIndex(pageIdx);
+          } else {
+            setFocusStep(bubbleIdx);
+          }
+          return;
+        }
+      }
+      voice.toggle(pageSrc, bubbleIdx, lang);
+    },
+    [storyPlaying, chapter.pages, clearStoryAdvanceTimer, index, lang, voice],
+  );
+
   const goChapter = useCallback(
     (c: Chapter | null) => {
       if (c) navigate(`/read/${c.id}`);
@@ -156,18 +453,20 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
     [navigate],
   );
 
+  const focusActive = settings.focusMode || storyPlaying;
+
   const actions = useMemo(
     () => ({
-      next: settings.focusMode && settings.showBubbles ? stepFocusNext : next,
-      prev: settings.focusMode && settings.showBubbles ? stepFocusPrev : prev,
+      next: focusActive ? stepFocusNext : next,
+      prev: focusActive ? stepFocusPrev : prev,
       toggleControls: () => setControlsOn((v) => !v),
       toggleFullscreen,
       first: () => seek(0),
       last: () => seek(total - 1),
     }),
-    [settings.focusMode, settings.showBubbles, stepFocusNext, stepFocusPrev, next, prev, toggleFullscreen, seek, total],
+    [focusActive, stepFocusNext, stepFocusPrev, next, prev, toggleFullscreen, seek, total],
   );
-  useReaderKeyboard(actions, paged || (settings.focusMode && settings.showBubbles), rtl);
+  useReaderKeyboard(actions, paged || focusActive, rtl);
 
   const swipe = useSwipe((dir_) => {
     if (!paged) return;
@@ -189,10 +488,44 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
   };
 
   const label = (n: number) => `${t('common.page')} ${n} ${t('common.of')} ${total}`;
-  const PrevIcon = dir === 'rtl' ? ChevronRight : ChevronLeft;
-  const NextIcon = dir === 'rtl' ? ChevronLeft : ChevronRight;
-  const showFocusBar = settings.focusMode && settings.showBubbles && currentBubbleCount > 0 && !ended;
+  const showFocusDock = focusActive && currentBubbleCount > 0 && !ended;
   const autoScrolling = settings.mode === 'vertical' && settings.autoScroll !== 'off';
+  const activeIsSpeaking = currentPageSrc ? voice.playingKey === bubbleVoiceKey(currentPageSrc, focusStep) && !voice.isPaused : false;
+  const barProgressPct = storyPlaying ? Math.round(voice.progress * 100) : Math.round(timerProgress * 100);
+  const showBarProgress = storyPlaying || settings.focusInterval > 0;
+
+  const focusBar: BottomFocusBarState | null = showFocusDock
+    ? {
+        currentNumber: globalFocusNumber,
+        totalBubbles: storyTotalBubbles,
+        hasVoice,
+        voiceEnabled: settings.voiceEnabled,
+        storyPlaying,
+        storyPaused,
+        activeSpeaker: activeVoiceMeta?.speaker ?? null,
+        activeHasClip,
+        activeIsSpeaking,
+        focusInterval: settings.focusInterval,
+        focusPaused,
+        progressPct: barProgressPct,
+        showProgress: showBarProgress,
+        onPrevBubble: stepFocusPrev,
+        onNextBubble: stepFocusNext,
+        onToggleStoryPlay: startOrToggleStoryPlay,
+        onReplaySpeaker: () => {
+          if (activeBubble && currentPageSrc) handlePlayBubbleVoice(currentPageSrc, focusStep, activeBubble);
+        },
+        onSelectInterval: (sec) => {
+          setFocusPaused(false);
+          update({ focusInterval: sec });
+        },
+        onToggleFocusPause: () => setFocusPaused((p) => !p),
+        onClose: () => {
+          stopStoryPlay();
+          update({ focusMode: false });
+        },
+      }
+    : null;
 
   return (
     <div className={cn('fixed inset-0 z-[60] overflow-hidden select-none', dark ? 'bg-[#050407] text-white' : 'bg-[#E4E0EC] text-[#1B1726]')} lang={lang}>
@@ -214,6 +547,7 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         {settings.mode === 'vertical' ? (
           <VerticalView
             pages={chapter.pages}
+            pageBubbleOffsets={pageBubbleOffsets}
             fit={settings.fit}
             initialIndex={resumePage}
             currentIndex={index}
@@ -221,17 +555,24 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
             onIndexChange={setIndex}
             scrollRef={scrollRef}
             label={(n) => `${t('common.page')} ${n}`}
-            showBubbles={settings.showBubbles}
             bubbleSize={settings.bubbleSize}
-            focusMode={settings.focusMode}
+            focusMode={focusActive}
             focusStep={focusStep}
             onSelectBubble={(pageIdx, bIdx) => {
-              if (pageIdx !== index) setIndex(pageIdx);
-              setFocusStep(bIdx);
+              clearStoryAdvanceTimer();
+              if (storyPlaying) setStoryPaused(false);
+              if (pageIdx !== index) {
+                pendingFocusStepRef.current = bIdx;
+                setIndex(pageIdx);
+              } else {
+                setFocusStep(bIdx);
+              }
             }}
+            playingVoiceKey={voice.isPaused ? null : voice.playingKey}
+            onPlayVoice={handlePlayBubbleVoice}
             zoom={settings.zoom}
           >
-            <div className="w-full max-w-3xl px-4">
+            <div className="w-full max-w-3xl px-4 pt-6">
               <EndOfChapter manga={manga} chapter={chapter} next={nextChapter} onNext={() => goChapter(nextChapter)} onBack={() => undefined} />
             </div>
           </VerticalView>
@@ -239,16 +580,22 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
           <>
             <PagedView
               pages={chapter.pages}
+              pageBubbleOffsets={pageBubbleOffsets}
               index={index}
               mode={settings.mode}
               fit={settings.fit}
               direction={settings.direction}
               label={label}
-              showBubbles={settings.showBubbles}
               bubbleSize={settings.bubbleSize}
-              focusMode={settings.focusMode}
+              focusMode={focusActive}
               focusStep={focusStep}
-              onSelectBubble={(bIdx) => setFocusStep(bIdx)}
+              onSelectBubble={(bIdx) => {
+                clearStoryAdvanceTimer();
+                if (storyPlaying) setStoryPaused(false);
+                setFocusStep(bIdx);
+              }}
+              playingVoiceKey={voice.isPaused ? null : voice.playingKey}
+              onPlayVoice={handlePlayBubbleVoice}
               zoom={settings.zoom}
             />
             {ended && (
@@ -266,51 +613,20 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         visible={controlsOn}
         dark={dark}
         fullscreen={fullscreen}
+        hasVoice={hasVoice}
+        storyPlaying={storyPlaying}
+        storyPaused={storyPaused}
         panel={panel}
         settings={settings}
-        onUpdate={update}
+        onUpdate={(patch) => {
+          if (patch.focusMode === false && storyPlaying) stopStoryPlay();
+          update(patch);
+        }}
+        onToggleStoryPlay={startOrToggleStoryPlay}
         onPanel={(p) => setPanel((cur) => (cur === p ? null : p))}
         onFullscreen={toggleFullscreen}
         onHide={() => setControlsOn(false)}
       />
-
-      {showFocusBar && (
-        <div
-          className={cn(
-            'absolute start-1/2 z-[66] flex -translate-x-1/2 items-center gap-2 rounded-full px-3 py-1.5 shadow-2xl backdrop-blur-xl transition-all duration-300',
-            controlsOn ? 'bottom-[5.25rem]' : 'bottom-16',
-            dark ? 'bg-[#16141d]/90 text-white ring-1 ring-primary/50' : 'bg-white/95 text-black ring-1 ring-primary/40',
-          )}
-        >
-          <button
-            type="button"
-            onClick={stepFocusPrev}
-            aria-label={t('reader.focusPrev')}
-            className="grid size-8 place-items-center rounded-full transition hover:bg-primary/20"
-          >
-            <PrevIcon className="size-4" aria-hidden />
-          </button>
-          <span className="min-w-16 text-center text-xs font-extrabold tabular-nums">
-            {formatNumber(focusStep + 1, lang)} / {formatNumber(currentBubbleCount, lang)}
-          </span>
-          <button
-            type="button"
-            onClick={stepFocusNext}
-            aria-label={t('reader.focusNext')}
-            className="grid size-8 place-items-center rounded-full bg-primary text-white transition hover:bg-primary/90"
-          >
-            <NextIcon className="size-4" aria-hidden />
-          </button>
-          <button
-            type="button"
-            onClick={() => update({ focusMode: false })}
-            aria-label={t('a11y.close')}
-            className="ms-1 grid size-7 place-items-center rounded-full opacity-70 transition hover:bg-current/10 hover:opacity-100"
-          >
-            <X className="size-3.5" aria-hidden />
-          </button>
-        </div>
-      )}
 
       {autoScrolling && !controlsOn && (
         <button
@@ -332,12 +648,15 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         prevChapter={prevChapter}
         nextChapter={nextChapter}
         onSeek={(i) => seek(i)}
+        focusBar={focusBar}
       />
       {!controlsOn && <ShowControlsButton dark={dark} onShow={() => setControlsOn(true)} />}
       {panel === 'chapters' && (
-        <ChapterMenu chapters={chapters.filter((c) => c.mangaId === manga.id)} currentId={chapter.id} dark={dark} onClose={() => setPanel(null)} />
+        <ChapterMenu chapters={mangaChapters} currentId={chapter.id} dark={dark} onClose={() => setPanel(null)} />
       )}
-      {panel === 'settings' && <SettingsPanel settings={settings} onChange={update} onClose={() => setPanel(null)} dark={dark} />}
+      {panel === 'settings' && (
+        <SettingsPanel settings={settings} hasVoice={hasVoice} onChange={update} onClose={() => setPanel(null)} dark={dark} />
+      )}
     </div>
   );
 }

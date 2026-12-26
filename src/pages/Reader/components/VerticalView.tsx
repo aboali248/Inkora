@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { PageImage } from './PageImage';
 import type { BubbleSize, ReaderFit } from '@/types/reader';
+import type { StoryBubble } from '@/services/seed/storyBubbles';
+import { cn } from '@/utils/cn';
 
 interface VerticalViewProps {
   pages: string[];
+  pageBubbleOffsets: number[];
   fit: ReaderFit;
   initialIndex: number;
   currentIndex: number;
@@ -11,17 +14,19 @@ interface VerticalViewProps {
   onIndexChange: (index: number) => void;
   scrollRef: React.RefObject<HTMLDivElement | null>;
   label: (n: number) => string;
-  showBubbles: boolean;
   bubbleSize: BubbleSize;
   focusMode: boolean;
   focusStep: number;
   onSelectBubble: (pageIdx: number, bubbleIdx: number) => void;
+  playingVoiceKey: string | null;
+  onPlayVoice: (pageSrc: string, bubbleIdx: number, bubble: StoryBubble) => void;
   zoom: number;
   children?: React.ReactNode;
 }
 
 export function VerticalView({
   pages,
+  pageBubbleOffsets,
   fit,
   initialIndex,
   currentIndex,
@@ -29,11 +34,12 @@ export function VerticalView({
   onIndexChange,
   scrollRef,
   label,
-  showBubbles,
   bubbleSize,
   focusMode,
   focusStep,
   onSelectBubble,
+  playingVoiceKey,
+  onPlayVoice,
   zoom,
   children,
 }: VerticalViewProps) {
@@ -52,6 +58,22 @@ export function VerticalView({
     itemRefs.current[jump.index]?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [jump]);
 
+  // In step-by-step focus mode, gently center the active bubble in the viewport.
+  useEffect(() => {
+    if (!focusMode) return;
+    const container = itemRefs.current[currentIndex];
+    if (!container) return;
+    const activeBubble = container.querySelector<HTMLElement>('[data-focus-active="true"]');
+    if (activeBubble) {
+      activeBubble.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } else {
+      container.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+  }, [focusMode, currentIndex, focusStep]);
+
+  const focusModeRef = useRef(focusMode);
+  focusModeRef.current = focusMode;
+
   useEffect(() => {
     const root = scrollRef.current;
     const obs = new IntersectionObserver(
@@ -61,7 +83,9 @@ export function VerticalView({
           if (e.isIntersecting) visible.current.add(idx);
           else visible.current.delete(idx);
         }
-        if (visible.current.size > 0) onChangeRef.current(Math.min(...visible.current));
+        if (!focusModeRef.current && visible.current.size > 0) {
+          onChangeRef.current(Math.min(...visible.current));
+        }
       },
       { root, rootMargin: '-35% 0px -55% 0px' },
     );
@@ -73,7 +97,7 @@ export function VerticalView({
   const maxWidthPx = Math.round(768 * (zoom / 100));
 
   return (
-    <div className="flex flex-col items-center gap-1 pb-24 pt-16">
+    <div className="flex flex-col items-center gap-0 pb-24 pt-14">
       {pages.map((src, i) => (
         <div
           key={`${i}-${src}`}
@@ -82,7 +106,11 @@ export function VerticalView({
             itemRefs.current[i] = el;
           }}
           style={fit === 'width' || zoomed ? { width: zoomed ? `${zoom}%` : '100%', maxWidth: `${maxWidthPx}px` } : undefined}
-          className="mx-auto transition-[width,max-width] duration-200"
+          className={cn(
+            'mx-auto leading-none transition-[width,max-width] duration-200',
+            // Gentle 28-32px overlap paired with PageImage's S-curve alpha mask blends adjacent pages into one continuous canvas.
+            i > 0 && '-mt-7 sm:-mt-8',
+          )}
         >
           <PageImage
             src={src}
@@ -91,10 +119,14 @@ export function VerticalView({
             eager={i <= initialIndex + 1}
             className="w-full"
             maxHeightClass="max-h-[100dvh]"
-            showBubbles={showBubbles}
             bubbleSize={bubbleSize}
+            bubbleStartOrder={pageBubbleOffsets[i] ?? 0}
             focusActiveIndex={focusMode && i === currentIndex ? focusStep : null}
             onSelectBubble={(bIdx) => onSelectBubble(i, bIdx)}
+            playingVoiceKey={playingVoiceKey}
+            onPlayVoice={(bIdx, bubble) => onPlayVoice(src, bIdx, bubble)}
+            fadeTop={i > 0}
+            fadeBottom={i < pages.length - 1}
           />
         </div>
       ))}

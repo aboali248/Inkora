@@ -2,7 +2,7 @@ import type { StoryBubble } from './types';
 
 export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Signal of the Uncharted Pose (5 Pages) ──
-  '/pages/one-piece-golden-compass/01.jpg': [
+  '/stories/one-piece-golden-compass/images/01.webp': [
     {
       kind: 'narration',
       x: 3,
@@ -15,10 +15,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
+      x: 4,
       y: 16,
-      maxW: 42,
-      tail: 'bottom-left',
+      maxW: 41,
+      tail: 'bottom-right',
       text: {
         en: 'Hold everything! My Log Pose just locked onto a signal straight above the clouds—no island should exist there!',
         ar: 'توقّفوا جميعاً! لقد التقطت بوصلتي إشارةً غامضة تشير نحو السحب مباشرةً، ولا وجود لجزيرةٍ هناك في أي خريطة!',
@@ -26,10 +26,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 16,
+      right: 4,
+      y: 17,
       maxW: 42,
-      tail: 'bottom-right',
+      tail: 'bottom-left',
       text: {
         en: 'Shishishi! An island hidden from the whole world? That means real adventure—full speed ahead, Nami!',
         ar: 'شيشيشي! جزيرةٌ مخفية عن العالم كلّه؟ تلك هي المغامرة الحقيقية—إلى الأمام بأقصى سرعة يا نامي!',
@@ -37,7 +37,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
+      right: 2,
       bottom: 3,
       maxW: 42,
       tail: 'top-right',
@@ -48,7 +48,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/10.jpg': [
+  '/stories/one-piece-golden-compass/images/10.webp': [
     {
       kind: 'narration',
       x: 3,
@@ -61,9 +61,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 17,
-      maxW: 42,
+      right: 4,
+      y: 15,
+      maxW: 43,
       tail: 'bottom-left',
       text: {
         en: 'Hard to starboard, Luffy! Ride the warm updraft right through the eye of the golden mist!',
@@ -73,8 +73,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 22,
-      maxW: 38,
+      y: 24,
+      maxW: 36,
       tail: 'bottom-left',
       text: {
         en: 'Mainmast ropes are locked tight! Keep the sails angled or the wind will flip us!',
@@ -83,9 +83,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      bottom: 3,
-      maxW: 42,
+      right: 2,
+      bottom: 2,
+      maxW: 40,
       tail: 'top-right',
       text: {
         en: 'Waaah! Hold on tight, everyone—the ocean is glowing like liquid stars!',
@@ -94,12 +94,12 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/02.jpg': [
+  '/stories/one-piece-golden-compass/images/02.webp': [
     {
       kind: 'narration',
       x: 3,
-      y: 3,
-      maxW: 44,
+      y: 2,
+      maxW: 46,
       text: {
         en: 'Golden sea-mist parts like a curtain, unveiling a towering spire of spun sunlight.',
         ar: 'انقشع الضباب الذهبي كالستار، كاشفاً عن منارةٍ شاهقة تتلألأ بضوء الشمس.',
@@ -107,21 +107,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 3,
-      maxW: 36,
-      tail: 'bottom-right',
-      text: {
-        en: 'A golden lighthouse floating above waterfalls… could that really be a legendary treasure?!',
-        ar: 'منارةٌ ذهبية تطفو فوق الشلالات… أيمكن أن تكون تلك كنزاً أسطورياً حقيقياً؟!',
-      },
-    },
-    {
-      kind: 'speech',
       x: 3,
-      y: 63,
+      y: 57,
       maxW: 39,
-      tail: 'bottom-left',
+      tail: 'bottom-right',
       text: {
         en: 'Whoa! It shines brighter than pure gold! Drop anchor—I want to climb all the way to the top!',
         ar: 'مدهش! بريقها أشدُّ سطوعاً من الذهب الخالص! ألقوا المرساة، أريد الصعود حتى القمة!',
@@ -130,8 +119,19 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 3,
-      bottom: 3,
+      y: 57,
       maxW: 41,
+      tail: 'bottom-left',
+      text: {
+        en: 'A golden lighthouse floating above waterfalls… could that really be a legendary treasure?!',
+        ar: 'منارةٌ ذهبية تطفو فوق الشلالات… أيمكن أن تكون تلك كنزاً أسطورياً حقيقياً؟!',
+      },
+    },
+    {
+      kind: 'speech',
+      x: 24,
+      bottom: 2,
+      maxW: 46,
       tail: 'top-left',
       text: {
         en: 'Stay sharp. Anything that radiant in the Grand Line draws ruthless hunters.',
@@ -140,12 +140,12 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/11.jpg': [
+  '/stories/one-piece-golden-compass/images/11.webp': [
     {
       kind: 'narration',
       x: 3,
-      y: 3,
-      maxW: 52,
+      y: 2,
+      maxW: 50,
       text: {
         en: 'In the harbor village, rows of brass lanterns hang silently over empty cobblestone streets.',
         ar: 'في قرية الميناء، تدلّت صفوف الفوانيس النحاسية في صمتٍ فوق أزقّةٍ مرصوفةٍ خالية.',
@@ -153,10 +153,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 23,
+      x: 15,
+      y: 28,
       maxW: 38,
-      tail: 'bottom-left',
+      tail: 'bottom-right',
       text: {
         en: 'Look! Every single lantern in town is unlit—and those kids are hiding behind the shutters.',
         ar: 'انظروا! كلُّ فانوسٍ في البلدة مطفأ، وهؤلاء الأطفال يختبئون خلف النوافذ الخشبية.',
@@ -164,9 +164,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 24,
-      maxW: 38,
+      right: 2,
+      y: 31,
+      maxW: 37,
       tail: 'bottom-right',
       text: {
         en: 'Something frightened this whole island. Even the marketplace stalls were abandoned in a hurry.',
@@ -175,8 +175,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      bottom: 3,
+      x: 2,
+      bottom: 2,
       maxW: 44,
       tail: 'top-left',
       text: {
@@ -186,7 +186,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/03.jpg': [
+  '/stories/one-piece-golden-compass/images/03.webp': [
     {
       kind: 'narration',
       right: 3,
@@ -199,9 +199,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 16,
-      maxW: 40,
+      x: 2,
+      y: 15,
+      maxW: 38,
       tail: 'bottom-left',
       text: {
         en: 'Old man, why are you guarding that glowing star-key? Are those pirates on the black ship after it?',
@@ -210,8 +210,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      bottom: 14,
+      right: 2,
+      bottom: 18,
       maxW: 44,
       tail: 'top-right',
       text: {
@@ -221,7 +221,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
+      x: 2,
       bottom: 2,
       maxW: 44,
       tail: 'top-left',
@@ -233,12 +233,12 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: Plot of the Iron Fleet (5 Pages) ──
-  '/pages/one-piece-golden-compass/12.jpg': [
+  '/stories/one-piece-golden-compass/images/12.webp': [
     {
       kind: 'narration',
       x: 3,
-      y: 3,
-      maxW: 56,
+      y: 2,
+      maxW: 54,
       text: {
         en: 'Beneath the harbor shrine, Keeper Orin unrolls a glowing star-tapestry tracing thirty years of silence.',
         ar: 'تحت مذبح الميناء، بسط الحارس «أورين» خريطة النجوم المضيئة ليروي سرَّ ثلاثين عاماً من الظلام.',
@@ -247,9 +247,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 16,
+      y: 14,
       maxW: 44,
-      tail: 'bottom-left',
+      tail: 'bottom-right',
       text: {
         en: 'Iron-Gauntlet Kurogane shattered our outer harbor lamps so passing ships would drift into his ambush!',
         ar: 'حطّم القبطان «كوروغاني» مصابيح الميناء الخارجية كي تنجرف السفن العابرة نحو كمائنه!',
@@ -257,10 +257,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 16,
-      maxW: 40,
-      tail: 'bottom-left',
+      x: 22,
+      bottom: 2,
+      maxW: 46,
+      tail: 'top-right',
       text: {
         en: 'Wait—look at the eastern gorge! There is a forgotten rope bridge that bypasses his main blockade!',
         ar: 'انتظروا—انظروا إلى الوادي الشرقي! هناك جسرُ حبالٍ منسيّ يتجاوز حصاره الرئيسي!',
@@ -268,10 +268,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      bottom: 3,
-      maxW: 46,
-      tail: 'top-left',
+      right: 14,
+      y: 16,
+      maxW: 36,
+      tail: 'bottom-right',
       text: {
         en: 'A shortcut straight to the lighthouse?! Let us grab that prism and relight the sky before sunset!',
         ar: 'طريقٌ مختصر نحو المنارة مباشرةً؟! لنحمل المنشور ونُعيد إشعال السماء قبل الغروب!',
@@ -279,12 +279,12 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/13.jpg': [
+  '/stories/one-piece-golden-compass/images/13.webp': [
     {
       kind: 'narration',
       x: 3,
-      y: 3,
-      maxW: 52,
+      y: 2,
+      maxW: 50,
       text: {
         en: 'Halfway across the misty canyon bridge, Kurogane’s scouts spring an ambush from the bamboo cliffs.',
         ar: 'في منتصف جسر الوادي الضبابي، نصب كشّافة كوروغاني كميناً مفاجئاً من فوق منحدرات الخيزران.',
@@ -292,10 +292,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 13,
+      right: 4,
+      y: 4,
       maxW: 40,
-      tail: 'bottom-left',
+      tail: 'bottom-right',
       text: {
         en: 'Shishishi! Iron capture nets? Nice try—thanks for handing me a giant jump rope!',
         ar: 'شيشيشي! شباكُ أسرٍ حديدية؟ محاولةٌ ظريفة—شكراً على هذا الحبل العملاق!',
@@ -304,8 +304,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 19,
-      maxW: 36,
+      y: 16,
+      maxW: 37,
       tail: 'bottom-left',
       text: {
         en: 'Keep moving forward, everyone! Do not let the canyon wind tip the planks!',
@@ -314,10 +314,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
+      x: 3,
       bottom: 3,
-      maxW: 42,
-      tail: 'top-left',
+      maxW: 44,
+      tail: 'top-right',
       text: {
         en: 'Stay right behind me, Mr. Keeper! I will protect the star-key with everything I have!',
         ar: 'ابقَ خلفي مباشرةً أيها الحارس! سأحمي المفتاح النجمي بكل ما أوتيتُ من قوّة!',
@@ -325,11 +325,11 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/04.jpg': [
+  '/stories/one-piece-golden-compass/images/04.webp': [
     {
       kind: 'narration',
       x: 3,
-      y: 3,
+      y: 2,
       maxW: 52,
       text: {
         en: 'Beyond the canyon, the grand cliff stairs lead to the spire—where Captain Kurogane himself awaits.',
@@ -338,9 +338,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
+      x: 16,
       y: 15,
-      maxW: 45,
+      maxW: 43,
       tail: 'bottom-right',
       text: {
         en: 'Hand over the Golden Prism, Straw Hat! Whoever commands that beacon rules every sea lane!',
@@ -350,9 +350,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 31,
-      maxW: 39,
-      tail: 'bottom-left',
+      y: 32,
+      maxW: 37,
+      tail: 'bottom-right',
       text: {
         en: 'No way! A lighthouse belongs to every free sailor on the sea—never to a tyrant like you!',
         ar: 'مستحيل! المنارة ملكٌ لكل بحّارٍ حرّ في المحيط، وليست لطاغيةٍ مثلك أبداً!',
@@ -360,8 +360,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      bottom: 3,
+      x: 34,
+      bottom: 2,
       maxW: 44,
       tail: 'top-left',
       text: {
@@ -371,12 +371,12 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/05.jpg': [
+  '/stories/one-piece-golden-compass/images/05.webp': [
     {
       kind: 'narration',
       x: 3,
-      y: 3,
-      maxW: 50,
+      y: 2,
+      maxW: 48,
       text: {
         en: 'Iron barrages rain from the black warship—only to meet emerald wind and golden thunder.',
         ar: 'انهالت الكرات الحديدية من السفينة السوداء، فواجهتها رياح الزمرد ورعود السماء الذهبية.',
@@ -384,20 +384,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 16,
-      maxW: 42,
-      tail: 'bottom-left',
-      text: {
-        en: 'Dragon Twister! Sending every last iron sphere right back to the clouds!',
-        ar: 'إعصار التنين! سأُعيد كل كرةٍ حديدية إلى السماء من حيث أتت!',
-      },
-    },
-    {
-      kind: 'speech',
-      x: 3,
-      y: 30,
-      maxW: 36,
+      x: 6,
+      y: 15,
+      maxW: 38,
       tail: 'bottom-right',
       text: {
         en: 'Thunderbolt Tempo! Let us light up their iron fleet, Chopper!',
@@ -406,9 +395,20 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      bottom: 3,
-      maxW: 39,
+      x: 2,
+      y: 29,
+      maxW: 33,
+      tail: 'bottom-right',
+      text: {
+        en: 'Dragon Twister! Sending every last iron sphere right back to the clouds!',
+        ar: 'إعصار التنين! سأُعيد كل كرةٍ حديدية إلى السماء من حيث أتت!',
+      },
+    },
+    {
+      kind: 'speech',
+      right: 2,
+      y: 63,
+      maxW: 38,
       tail: 'top-right',
       text: {
         en: 'Amazing, Zoro! Nami! Their barricade cracked wide open—the spiral stairs are clear!',
@@ -417,12 +417,12 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/14.jpg': [
+  '/stories/one-piece-golden-compass/images/14.webp': [
     {
       kind: 'narration',
       x: 3,
       y: 2,
-      maxW: 48,
+      maxW: 46,
       text: {
         en: 'As reinforcements surge up the lower landing, the Straw Hats split up beneath the sunlit spire.',
         ar: 'ومع تدفّق تعزيزات العدو نحو الشرفة السفلية، انقسم طاقم قبعة القش تحت البرج المشمس.',
@@ -431,9 +431,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 15,
-      maxW: 45,
-      tail: 'bottom-left',
+      y: 29,
+      maxW: 38,
+      tail: 'bottom-right',
       text: {
         en: 'Not one of these rookies gets past my blades. Race to the dome and beat Kurogane to the prism!',
         ar: 'لن يتجاوز واحدٌ من هؤلاء سيفي. اسبقوا كوروغاني إلى القبة واحموا المنشور!',
@@ -441,9 +441,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 33,
-      maxW: 43,
+      x: 20,
+      y: 14,
+      maxW: 40,
       tail: 'bottom-right',
       text: {
         en: 'Counting on you, Zoro! Hold on tight, Chopper—we are taking the fast route to the top!',
@@ -452,10 +452,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      bottom: 3,
-      maxW: 42,
-      tail: 'top-right',
+      right: 2,
+      y: 24,
+      maxW: 34,
+      tail: 'bottom-left',
       text: {
         en: 'Look out above! Kurogane already leaped straight onto the upper lighthouse terrace!',
         ar: 'انتبهوا بالأعلى! لقد قفز كوروغاني بالفعل إلى شرفة المنارة العليا!',
@@ -464,12 +464,12 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: Battle for the Golden Beacon (5 Pages) ──
-  '/pages/one-piece-golden-compass/15.jpg': [
+  '/stories/one-piece-golden-compass/images/15.webp': [
     {
       kind: 'narration',
       x: 3,
       y: 2,
-      maxW: 50,
+      maxW: 48,
       text: {
         en: 'At the upper terrace archway, Captain Kurogane slams the iron gate lever—sealing the courtyard in sparks.',
         ar: 'عند بوابة الشرفة العليا، ضرب القبطان «كوروغاني» رافعة البوابة الحديدية ليُغلق الساحة وسط الشرر.',
@@ -480,7 +480,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
       right: 3,
       y: 13,
       maxW: 40,
-      tail: 'bottom-right',
+      tail: 'bottom-left',
       text: {
         en: 'Bwahaha! Trapped like rats! Now hand over the Golden Prism before I crush this gate!',
         ar: 'بواهاها! وقعتم في الفخ! سلّموني المنشور الذهبي الآن قبل أن أُسحق هذه البوابة!',
@@ -489,8 +489,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 35,
-      maxW: 36,
+      y: 38,
+      maxW: 35,
       tail: 'bottom-right',
       text: {
         en: 'Gust Sword! Clearing the dust—Luffy, clear the bars!',
@@ -499,9 +499,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
+      x: 16,
       bottom: 2,
-      maxW: 44,
+      maxW: 46,
       tail: 'top-right',
       text: {
         en: 'I have the prism tucked safe inside my pack! We will never hand it over!',
@@ -510,7 +510,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/16.jpg': [
+  '/stories/one-piece-golden-compass/images/16.webp': [
     {
       kind: 'narration',
       x: 3,
@@ -524,8 +524,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 16,
-      maxW: 42,
+      y: 18,
+      maxW: 41,
       tail: 'bottom-left',
       text: {
         en: 'Sorry I am late, Captain. The lower stairs are clear—Keeper Orin and Chopper are safe with me.',
@@ -534,8 +534,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 21,
+      right: 2,
+      y: 27,
       maxW: 36,
       tail: 'bottom-right',
       text: {
@@ -545,9 +545,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 16,
+      x: 20,
       bottom: 2,
-      maxW: 68,
+      maxW: 60,
       tail: 'top-left',
       text: {
         en: 'Shishishi! Nobody lays a finger on my crew or this island’s light! Now it is my turn, Iron-Fist!',
@@ -556,11 +556,11 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/06.jpg': [
+  '/stories/one-piece-golden-compass/images/06.webp': [
     {
       kind: 'narration',
       x: 3,
-      y: 3,
+      y: 2,
       maxW: 38,
       text: {
         en: 'Beneath the blazing sunset spire, the two captains collide.',
@@ -570,7 +570,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 3,
-      y: 3,
+      y: 16,
       maxW: 38,
       tail: 'bottom-right',
       text: {
@@ -581,7 +581,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 17,
+      y: 19,
       maxW: 36,
       tail: 'bottom-right',
       text: {
@@ -601,12 +601,12 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/17.jpg': [
+  '/stories/one-piece-golden-compass/images/17.webp': [
     {
       kind: 'narration',
       right: 3,
       y: 2,
-      maxW: 54,
+      maxW: 56,
       text: {
         en: 'As twilight paints the bay in violet and gold, Kurogane’s iron warship turns tail and flees into the mist.',
         ar: 'ومع تلون الخليج بالبنفسجي والذهب عند الغسق، استدارت سفينة كوروغاني الحديدية هاربةً نحو الضباب.',
@@ -614,9 +614,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 20,
-      y: 16,
-      maxW: 38,
+      x: 18,
+      y: 21,
+      maxW: 37,
       tail: 'bottom-left',
       text: {
         en: 'Heh. All that iron armor and they still sailed faster running away than charging in.',
@@ -625,9 +625,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 17,
-      maxW: 38,
+      right: 10,
+      y: 26,
+      maxW: 35,
       tail: 'bottom-left',
       text: {
         en: 'The sea breeze just turned crystal clear! Come on, Keeper Orin—let us wake the beacon!',
@@ -638,7 +638,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
       kind: 'speech',
       x: 3,
       bottom: 2,
-      maxW: 48,
+      maxW: 46,
       tail: 'top-left',
       text: {
         en: 'Shishishi! Hurry up, Chopper—I want to see the whole ocean light up before dinner!',
@@ -647,11 +647,11 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/07.jpg': [
+  '/stories/one-piece-golden-compass/images/07.webp': [
     {
       kind: 'narration',
       x: 3,
-      y: 3,
+      y: 2,
       maxW: 40,
       text: {
         en: 'Inside the starry crystal dome, the ancient mechanism awaits its heart.',
@@ -661,7 +661,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 3,
-      y: 3,
+      y: 16,
       maxW: 36,
       tail: 'bottom-left',
       text: {
@@ -671,9 +671,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 17,
-      maxW: 36,
+      x: 2,
+      y: 27,
+      maxW: 35,
       tail: 'bottom-left',
       text: {
         en: 'Look at the sea! Every lost ship out there just turned toward the light!',
@@ -682,8 +682,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      bottom: 3,
+      right: 2,
+      bottom: 2,
       maxW: 46,
       tail: 'top-right',
       text: {
@@ -694,7 +694,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: Dawn Light & the Star Chart (5 Pages) ──
-  '/pages/one-piece-golden-compass/18.jpg': [
+  '/stories/one-piece-golden-compass/images/18.webp': [
     {
       kind: 'narration',
       x: 3,
@@ -707,9 +707,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 16,
-      maxW: 42,
+      x: 2,
+      y: 26,
+      maxW: 40,
       tail: 'bottom-left',
       text: {
         en: 'We did it!! Look at all those ships waving their lanterns—this island is shining like a star!',
@@ -718,10 +718,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 31,
-      maxW: 38,
-      tail: 'bottom-right',
+      x: 26,
+      y: 45,
+      maxW: 35,
+      tail: 'bottom-left',
       text: {
         en: 'Every sailor in that harbor will remember this light for the rest of their lives.',
         ar: 'كلُّ بحّارٍ في هذا الميناء سيتذكّر هذا النور ما بقي حيّاً.',
@@ -729,7 +729,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
+      right: 2,
       bottom: 2,
       maxW: 44,
       tail: 'top-right',
@@ -740,11 +740,11 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/08.jpg': [
+  '/stories/one-piece-golden-compass/images/08.webp': [
     {
       kind: 'narration',
       x: 3,
-      y: 3,
+      y: 2,
       maxW: 54,
       text: {
         en: 'Beneath glowing paper lanterns and the awakened beacon, the island erupts into a midnight banquet.',
@@ -753,9 +753,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 16,
-      maxW: 40,
+      x: 26,
+      y: 14,
+      maxW: 35,
       tail: 'bottom-right',
       text: {
         en: 'MEAT!! This roasted feast tastes even better after a good fight!',
@@ -764,10 +764,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
+      x: 2,
       y: 29,
-      maxW: 40,
-      tail: 'bottom-left',
+      maxW: 35,
+      tail: 'bottom-right',
       text: {
         en: 'And look—the keeper gifted us an ancient chart of hidden star-islands!',
         ar: 'وانظروا! أهدانا الحارس خريطةً عتيقة لجزر النجوم المجهولة!',
@@ -775,10 +775,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      bottom: 3,
-      maxW: 40,
-      tail: 'top-right',
+      right: 2,
+      y: 22,
+      maxW: 35,
+      tail: 'bottom-left',
       text: {
         en: 'Cheers to the Golden Lantern—and to our next adventure!',
         ar: 'نخب الفانوس الذهبي… ونخب مغامرتنا القادمة في عرض البحر!',
@@ -786,12 +786,12 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/19.jpg': [
+  '/stories/one-piece-golden-compass/images/19.webp': [
     {
       kind: 'narration',
       x: 3,
       y: 2,
-      maxW: 56,
+      maxW: 54,
       text: {
         en: 'Later by the quiet beach embers, Keeper Orin holds his brass flame above the parchment—awakening invisible ink.',
         ar: 'لاحقاً قرب جمر الشاطئ الهادئ، قرّب الحارس أورين مصباحه من الرقّ العتيق فأضاء حبرٌ خفيّ.',
@@ -799,10 +799,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 16,
-      maxW: 38,
-      tail: 'bottom-left',
+      x: 2,
+      y: 17,
+      maxW: 36,
+      tail: 'bottom-right',
       text: {
         en: 'Hidden golden constellations?! Those are secret currents linking the uncharted Star-Islands!',
         ar: 'كوكباتٌ ذهبية مخفية؟! إنها تيّاراتٌ سرّية تربط بين جزر النجوم المجهولة!',
@@ -810,9 +810,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 20,
-      y: 16,
-      maxW: 35,
+      right: 17,
+      y: 17,
+      maxW: 36,
       tail: 'bottom-right',
       text: {
         en: 'Then that farthest shining star right there is our next stop! Let us chart it, Nami!',
@@ -821,9 +821,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
+      x: 10,
       bottom: 2,
-      maxW: 50,
+      maxW: 52,
       tail: 'top-left',
       text: {
         en: 'May that chart guide your crew wherever the wind calls—just as you returned light to our home.',
@@ -832,7 +832,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/20.jpg': [
+  '/stories/one-piece-golden-compass/images/20.webp': [
     {
       kind: 'narration',
       x: 3,
@@ -845,9 +845,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 16,
-      maxW: 40,
+      x: 14,
+      y: 15,
+      maxW: 38,
       tail: 'bottom-right',
       text: {
         en: 'Whoa, look at all these tropical fruits! Thanks, everyone—we will eat every single bite!',
@@ -856,10 +856,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 32,
-      maxW: 36,
-      tail: 'bottom-left',
+      x: 2,
+      y: 41,
+      maxW: 37,
+      tail: 'bottom-right',
       text: {
         en: 'Aw, you kids made me a flower garland?! Hehehe—stop it, you are making me blush!',
         ar: 'أهديتموني طوقاً من الزهور؟! هيهيهي—توقّفوا، إنكم تُخجلونني حقاً!',
@@ -870,7 +870,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
       right: 3,
       bottom: 2,
       maxW: 44,
-      tail: 'top-right',
+      tail: 'top-left',
       text: {
         en: 'The star-chart is sealed safe in brass! Thank you for everything, Keeper Orin!',
         ar: 'خريطة النجوم محفوظةٌ بأمان داخل الأنبوب النحاسي! شكراً على كل شيء أيها الحارس أورين!',
@@ -878,11 +878,11 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
   ],
 
-  '/pages/one-piece-golden-compass/09.jpg': [
+  '/stories/one-piece-golden-compass/images/09.webp': [
     {
       kind: 'narration',
       right: 3,
-      y: 3,
+      y: 2,
       maxW: 48,
       text: {
         en: 'At sunrise, the Thousand Sunny unfurls her sails as the Golden Lighthouse gleams across the wake.',
@@ -892,9 +892,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 3,
-      y: 18,
+      y: 17,
       maxW: 40,
-      tail: 'top-left',
+      tail: 'bottom-left',
       text: {
         en: 'Keep that lantern burning bright! We will come back to visit someday!',
         ar: 'أبقوا ذلك الفانوس مشتعلاً دائماً! سنعود لزيارتكم يوماً ما بالتأكيد!',
@@ -903,9 +903,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 13,
-      maxW: 36,
-      tail: 'bottom-left',
+      y: 20,
+      maxW: 32,
+      tail: 'bottom-right',
       text: {
         en: 'The Log Pose already locked onto the next island. Ready, Captain?',
         ar: 'لقد التقطت البوصلة الجزيرة التالية بالفعل. هل أنت مستعدٌ أيها القبطان؟',

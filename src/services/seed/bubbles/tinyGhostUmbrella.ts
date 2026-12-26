@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Expanded 2-chapter script for Umbrella for a Stray Ghost (9 unique pages, 5–6 Fus'ha sentences per page). */
 export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: The Paper Helmet (الخوذة الورقية) ───────────────────────────
-  '/pages/tiny-ghost-umbrella/01.jpg': [
+  '/stories/tiny-ghost-umbrella/images/01.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'Nour hated June downpours—until two glowing eyes peeked out from beneath the wet hydrangeas.',
@@ -30,7 +30,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'حسناً… ادخل تحت مظلتي قبل أن تذوب في المطر أيها المحارب الصغير.',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/02.jpg': [
+  '/stories/tiny-ghost-umbrella/images/02.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Perched proudly atop Nour’s shoulder, the tiny phantom pointed his wooden sword up the rainy street.',
@@ -57,7 +57,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'فطيرتان من فضلكِ… نعم، أنا أحدث حذائي فحسب، شكراً جزيلاً!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/03.jpg': [
+  '/stories/tiny-ghost-umbrella/images/03.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Up the misty cedar slope, warm amber shrine lanterns glowed through the raindrops.',
@@ -84,7 +84,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع رقص اليراعات الذهبية حول المعبد الصغير، خفّ المطر حتى غدا همساً.',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/04.jpg': [
+  '/stories/tiny-ghost-umbrella/images/04.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Moments later, the clouds parted—and a bright rainbow arched over the sunlit shrine hill.',
@@ -113,7 +113,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: Festival of Paper Lanterns (مهرجان الفوانيس الورقية) ───────
-  '/pages/tiny-ghost-umbrella/05.jpg': [
+  '/stories/tiny-ghost-umbrella/images/05.webp': [
     narr(
       { right: 2, y: 2, maxW: 44 },
       'One warm rainy evening weeks later, the tiny golden origami charm on Nour’s umbrella suddenly began to glow!',
@@ -145,7 +145,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'أطفأ المطر جميع فوانيس موكب القمر الليلة… ومن دون أضواء لن يستطيع الأشباح الصغار السير!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/06.jpg': [
+  '/stories/tiny-ghost-umbrella/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Atop the cedar hill, dozens of tiny blue spirits darted around dark, rain-soaked bamboo stands.',
@@ -177,7 +177,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'الليلة سنطوي فوانيس لوتسٍ ورقية مقاومة للماء… تضيء بجمالٍ وسط المطر!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/07.jpg': [
+  '/stories/tiny-ghost-umbrella/images/07.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Sheltered under the wooden shrine eaves, Nour taught twenty giggling spirits how to fold lotus petals.',
@@ -209,7 +209,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'ولم تستطع قطرة مطرٍ واحدة أن تُطفئ بريق فوانيسهم الدافئ.',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/08.jpg': [
+  '/stories/tiny-ghost-umbrella/images/08.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'As the silver full moon broke through the clouds, the grand Moon Parade began beneath a glowing archway!',
@@ -241,7 +241,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'اتفقنا أيها الساموراي الصغير! وسأحضر معي ضِعف أوراق الأوريغامي الملونة!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/09.jpg': [
+  '/stories/tiny-ghost-umbrella/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Hundreds of golden and rose paper lanterns drifted gently over the sleeping town beneath the moon.',
@@ -270,7 +270,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The First Snowdrop Spirit (زائر الثلج الأول) ────────────────
-  '/pages/tiny-ghost-umbrella/10.jpg': [
+  '/stories/tiny-ghost-umbrella/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'When the year’s first gentle snowfall dusted the hillside lane, Nour’s golden origami charms chimed warmly.',
@@ -302,7 +302,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'لا تحزن يا زائر الثلج الصغير… ادخل تحت مظلتي وسنوصلك مباشرةً إلى قمة التل!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/11.jpg': [
+  '/stories/tiny-ghost-umbrella/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'Up the snowy lantern-lit shrine steps marched the trio, with the cozy snow-bunny perched atop Nour’s yellow hood.',
@@ -334,7 +334,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'إمساكٌ رائع يا كوتارو! اهبطا مباشرةً نحو مظلتي الشفافة… سألتقطكما معاً!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/12.jpg': [
+  '/stories/tiny-ghost-umbrella/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'Boing! Both tiny spirits bounced softly off Nour’s clear umbrella in a giggling shower of sparkling snowflakes!',
@@ -361,7 +361,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'انظروا إلى الأعلى جميعاً… أغنية ثلجه المضيئة تنادي غيمته الأم للعودة إلى تلّنا!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/13.jpg': [
+  '/stories/tiny-ghost-umbrella/images/13.webp': [
     narr(
       { right: 2, y: 2, maxW: 42 },
       'While waiting for the silver snow-cloud, the whole shrine courtyard bloomed with tiny glowing snow-lanterns and snowmen!',
@@ -393,7 +393,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'ترك لكِ تعليقة ندفة الثلج الذهبية هذه لمظلتكِ يا قائدة نور… ثلاثة فصولٍ من السحر معاً!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/14.jpg': [
+  '/stories/tiny-ghost-umbrella/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Beneath floating warm lanterns and gentle starlit snow, Nour headed happily down the lantern steps toward home.',
@@ -422,7 +422,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Cherry-Blossom Rain (مطر أزهار الكرز) ──────────────────
-  '/pages/tiny-ghost-umbrella/15.jpg': [
+  '/stories/tiny-ghost-umbrella/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'When spring sun-showers awakened the cherry trees, Nour hurried up the petal-strewn steps to meet Kotaro.',
@@ -449,7 +449,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'انظر إليه وهو يدور يا كوتارو… إنه يصنع مطراً مبهجاً من أزهار الكرز!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/16.jpg': [
+  '/stories/tiny-ghost-umbrella/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'Beneath a sunlit tunnel of pink cherry branches, Nour led a merry parade of shrine spirits carrying blossom lanterns.',
@@ -481,7 +481,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'أربع تعليقاتٍ ذهبية لأربعة فصولٍ لا تُنسى تحت مظلةٍ شفافةٍ واحدة!',
     ),
   ],
-  '/pages/tiny-ghost-umbrella/17.jpg': [
+  '/stories/tiny-ghost-umbrella/images/17.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Beneath violet spring twilight, glowing paper lanterns drifted skyward amid swirling pink cherry petals.',

@@ -45,7 +45,7 @@ export function HomeLoader({ preloadSrcs = [], storyCount, chapterCount }: HomeL
     };
 
     // Warm up the brand logo and primary hero artwork in parallel.
-    const urls = Array.from(new Set(['/logo.png', ...preloadRef.current.filter(Boolean)]));
+    const urls = Array.from(new Set(['/logo.webp', ...preloadRef.current.filter(Boolean)]));
     Promise.all(
       urls.map(
         (src) =>
@@ -164,7 +164,7 @@ export function HomeLoader({ preloadSrcs = [], storyCount, chapterCount }: HomeL
           />
           {/* Crisp transparent MangaVerse logo */}
           <img
-            src="/logo.png"
+            src="/logo.webp"
             alt={t('brand.name')}
             width={112}
             height={112}

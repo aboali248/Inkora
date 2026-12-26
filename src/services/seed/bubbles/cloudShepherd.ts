@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Illustrated story script for The Cloud Shepherd (15 unique pages across 4 chapters, 5–6 Fus'ha sentences per page). */
 export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: The Runaway Rain-Cloud (الغيمة الهاربة) ────────────────────
-  '/pages/cloud-shepherd/01.jpg': [
+  '/stories/cloud-shepherd/images/01.webp': [
     narr(
       { x: 3, y: 2, maxW: 40 },
       'High above the golden morning clouds, Sami tended a drifting flock of fluffy cloud-sheep across the floating sky-meadows.',
@@ -30,7 +30,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'اصعد إلى قارب الريح يا نيمبو! لنُعِد غيمتنا الهاربة قبل أن تثير الفوضى!',
     ),
   ],
-  '/pages/cloud-shepherd/02.jpg': [
+  '/stories/cloud-shepherd/images/02.webp': [
     narr(
       { x: 7, y: 7, maxW: 40 },
       'Sami and Nimbo glided swiftly down through towering pink cumulus canyons after the laughing gray lamb.',
@@ -57,7 +57,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'بهدوءٍ الآن… يا شريط النسيم، التقطه برفق!',
     ),
   ],
-  '/pages/cloud-shepherd/03.jpg': [
+  '/stories/cloud-shepherd/images/03.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Instead of scolding the trembling gray lamb, Sami smiled warmly and pointed down at the cracked village fields.',
@@ -89,7 +89,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت قوس قزحٍ زاهٍ، عاد الوادي العطش يزهر بالأخضر والذهب.',
     ),
   ],
-  '/pages/cloud-shepherd/04.jpg': [
+  '/stories/cloud-shepherd/images/04.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'At sunset, a glowing rainbow bridged the newly blooming sunflower valley all the way up to the sky-pastures.',
@@ -118,7 +118,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Eastern Orchard Breeze (نسيم البساتين الشرقية) ──────────
-  '/pages/cloud-shepherd/05.jpg': [
+  '/stories/cloud-shepherd/images/05.webp': [
     narr(
       { x: 2, y: 2, maxW: 32 },
       'True to his promise, Sami sailed east across azure clouds with Nimbo and the sunflower-crowned rain-lamb.',
@@ -150,7 +150,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'يا لحسن الحظ، راعي الغيوم الشاب! أرجوك تعال لترى ما سدّ بوابة الريح عندنا!',
     ),
   ],
-  '/pages/cloud-shepherd/06.jpg': [
+  '/stories/cloud-shepherd/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Up on the cliff bridge, an enormous golden-horned cumulus ram lay fast asleep right across the stone wind-gate.',
@@ -177,7 +177,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'لن يحرّك الدفعُ كبش سماءٍ بهذا الدفء… لكن لحن مرعى مبهج قد يفعل!',
     ),
   ],
-  '/pages/cloud-shepherd/07.jpg': [
+  '/stories/cloud-shepherd/images/07.webp': [
     narr(
       { x: 34, y: 5, maxW: 28 },
       'Sami swung his brass-bell crook in wide golden arcs while Nimbo and the little gray lamb danced in a ring.',
@@ -211,7 +211,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Night of the Starlight Flock (ليلة قطيع النجوم) ─────────
-  '/pages/cloud-shepherd/08.jpg': [
+  '/stories/cloud-shepherd/images/08.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'At lavender twilight, Sami drifted home toward the glowing windmills with Nimbo, the gray lamb, and their towering golden-horned friend.',
@@ -243,7 +243,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'أخفض الكبش العملاق كتفيه الدافئين وخطا بشجاعةٍ نحو ريح الليل.',
     ),
   ],
-  '/pages/cloud-shepherd/09.jpg': [
+  '/stories/cloud-shepherd/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Soaring atop the giant cloud-ram, Sami lifted his brass-bell crook and wove bright golden melody-ribbons through the dark clouds.',
@@ -270,7 +270,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'وبقيادة سامي والكبش ذي القرنين الذهبيين، أبحر هلالٌ مضيء من الخراف الصغيرة بسلامٍ نحو أضواء الطواحين الدافئة.',
     ),
   ],
-  '/pages/cloud-shepherd/10.jpg': [
+  '/stories/cloud-shepherd/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 48 },
       'Beneath starry aurora ribbons, every cloud-lamb curled safely beside their giant golden guardian.',
@@ -299,7 +299,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Cloud-Harbor Regatta (سباق مرفأ الغيوم) ────────────────
-  '/pages/cloud-shepherd/11.jpg': [
+  '/stories/cloud-shepherd/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'One bright morning, a patchwork messenger balloon drifted past the windmills and dropped a golden sealed sky-kite.',
@@ -331,7 +331,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'وعبر أقواس الغيم الفيروزية المشرقة، أبحر قارب سامي نحو أبراج المرفأ المزيّنة بالرايات.',
     ),
   ],
-  '/pages/cloud-shepherd/12.jpg': [
+  '/stories/cloud-shepherd/images/12.webp': [
     narr(
       { x: 2, y: 26, maxW: 34 },
       'Sunlit timber docks floated above the clouds, bustling with skiffs and cheering sky-sailors.',
@@ -363,7 +363,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'وبدقةٍ عميقة من جرس الانطلاق النحاسي، بدأ سباق مرفأ الغيوم الكبير.',
     ),
   ],
-  '/pages/cloud-shepherd/13.jpg': [
+  '/stories/cloud-shepherd/images/13.webp': [
     narr(
       { x: 24, y: 2, maxW: 44 },
       'Through towering lavender-and-white cumulus canyons, sky-skiffs and Sami’s wind-raft raced neck and neck.',
@@ -390,7 +390,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'لا يهمّ المركز الأول… تمسّك جيداً!! يا شريط اللحن الذهبي، اندفع نحو جناحه الآن!!',
     ),
   ],
-  '/pages/cloud-shepherd/14.jpg': [
+  '/stories/cloud-shepherd/images/14.webp': [
     narr(
       { x: 6, y: 4, maxW: 32 },
       'Sami’s glowing golden notes wrapped softly around the whirl-cloud, unwinding its fury into harmless sparkling mist.',
@@ -422,7 +422,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'فتساقطت الألحان الذهبية والبتلات الوردية احتفاءً بفوزٍ مشترك.',
     ),
   ],
-  '/pages/cloud-shepherd/15.jpg': [
+  '/stories/cloud-shepherd/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 48 },
       'At golden sunset, sky-lanterns rose over Cloud-Harbor as the captain crowned the gentle ram.',

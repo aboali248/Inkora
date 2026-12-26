@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Expanded 2-chapter script for Song of the Snow Wolf (9 unique pages, 5–6 Fus'ha sentences per page). */
 export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Melody of the Aurora (لحن الشفق القطبي) ────────────────────
-  '/pages/winter-wolf-flute/01.jpg': [
+  '/stories/winter-wolf-flute/images/01.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'For three bitter weeks, an unnatural blizzard buried the highland village beneath silence.',
@@ -30,7 +30,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'ها هو هناك… مهلاً، لماذا يعرج بدلاً من أن ينقضّ عليّ؟!',
     ),
   ],
-  '/pages/winter-wolf-flute/02.jpg': [
+  '/stories/winter-wolf-flute/images/02.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'A thunderous crack split the glacier right beneath Badr’s snowshoes!',
@@ -57,7 +57,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'مهلاً… ثلاثة جراءٍ صغيرة وفخٌّ حديدي؟! لم تكن تؤذي القرية… بل كنت تحميهم!',
     ),
   ],
-  '/pages/winter-wolf-flute/03.jpg': [
+  '/stories/winter-wolf-flute/images/03.webp': [
     speech(
       { x: 2, y: 2, maxW: 44, tail: 'bottom-right' },
       'Hold steady, giant… one more pull and this rusted iron breaks!',
@@ -84,7 +84,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'انظر… أضواء الشفق تمزّق غيوم العاصفة تماماً!',
     ),
   ],
-  '/pages/winter-wolf-flute/04.jpg': [
+  '/stories/winter-wolf-flute/images/04.webp': [
     narr(
       { right: 2, y: 2, maxW: 44 },
       'By sunrise, warm gold spilled across the pine valley—and every chimney woke with smoke.',
@@ -113,7 +113,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Spring of the Twin Guardians (ربيع الحارسين) ───────────
-  '/pages/winter-wolf-flute/05.jpg': [
+  '/stories/winter-wolf-flute/images/05.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'When early spring thaw hit the highlands, deep cracks began splitting the great glacier dam above the village.',
@@ -145,7 +145,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'لقد احتفظت بوشاحي القرمزي طوال الشتاء… أرني الآن موضع تصدّع الجليد!',
     ),
   ],
-  '/pages/winter-wolf-flute/06.jpg': [
+  '/stories/winter-wolf-flute/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Pressed against the narrow gorge bulged an entire emerald reservoir of spring meltwater.',
@@ -177,7 +177,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'هاها… حتى الجراء الثلاثة تسحب الأغصان معنا! واصلوا الشد أيها الأبطال!',
     ),
   ],
-  '/pages/winter-wolf-flute/07.jpg': [
+  '/stories/winter-wolf-flute/images/07.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'With an earth-shaking thunderclap, the blue glacier wall finally shattered!',
@@ -209,7 +209,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'فامتزج صوت الناي الخشبي بعواء الذئب الفضي وسط رذاذ الشمس المشرق.',
     ),
   ],
-  '/pages/winter-wolf-flute/08.jpg': [
+  '/stories/winter-wolf-flute/images/08.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Beneath a vivid spring rainbow, the entire village rushed onto the bridge cheering in tearful relief.',
@@ -236,7 +236,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'وبين أزهار الزعفران البنفسجية والذهبية قفزت الجراء الثلاثة بمرح تحت سماء الربيع.',
     ),
   ],
-  '/pages/winter-wolf-flute/09.jpg': [
+  '/stories/winter-wolf-flute/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'As emerald northern lights ribboned across the spring twilight, peace settled over ridge and valley alike.',
@@ -265,7 +265,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Festival of the Northern Lights (مهرجان الشفق القطبي) ──
-  '/pages/winter-wolf-flute/10.jpg': [
+  '/stories/winter-wolf-flute/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'When winter returned to the highlands, the village hung warm golden lanterns along the bridge for Guardian’s Night.',
@@ -297,7 +297,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند أشجار الصنوبر العليا، كان الذئب الفضي وجراؤه الثلاثة قد أحاطوا بالطفلة ليحموها من الريح.',
     ),
   ],
-  '/pages/winter-wolf-flute/11.jpg': [
+  '/stories/winter-wolf-flute/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'Through gently falling snow came Badr’s lantern—finding little Lina laughing safely beside the Silver Wolf.',
@@ -329,7 +329,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'لينا!! تحت قوس الذئب المنقوش… لقد أعادها حارس الجبل إلينا سالمة!',
     ),
   ],
-  '/pages/winter-wolf-flute/12.jpg': [
+  '/stories/winter-wolf-flute/images/12.webp': [
     narr(
       { x: 7, y: 6, maxW: 40 },
       'On the lantern-lit bridge, tearful parents embraced their child while villagers bowed deeply to the Silver Wolf.',
@@ -361,7 +361,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'انظروا إلى السماء جميعاً… الجبل كله يردُّ على أغنيتهما بأضواء الشفق!',
     ),
   ],
-  '/pages/winter-wolf-flute/13.jpg': [
+  '/stories/winter-wolf-flute/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Beneath floating sky-lanterns and dancing emerald aurora, the whole highland village celebrated together.',
@@ -393,7 +393,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت سماء الشفق، عقد الذئب العملاق وعازف الناي عهداً صامتاً لكل الفصول القادمة.',
     ),
   ],
-  '/pages/winter-wolf-flute/14.jpg': [
+  '/stories/winter-wolf-flute/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'At rosy golden dawn, emerald northern lights melted gently into bright morning across the snow-crowned peaks.',
@@ -422,7 +422,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Thaw of the Emerald Valley (ذوبان الوادي الزمردي) ──────
-  '/pages/winter-wolf-flute/15.jpg': [
+  '/stories/winter-wolf-flute/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'When spring thaw sent waterfalls roaring down emerald cliffs, Badr and the Silver Wolf heard urgent cries from the creek.',
@@ -449,7 +449,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'اعبر بالحبل إلى الضفة يا أخي… لنعيد تثبيت جذع الجسر في مكانه!',
     ),
   ],
-  '/pages/winter-wolf-flute/16.jpg': [
+  '/stories/winter-wolf-flute/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'With villagers hauling the rope and the Silver Wolf steadying the timber, everyone stepped safely onto spring grass!',
@@ -481,7 +481,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'سواء في صقيع الشتاء أم ربيع الوادي… أغنية الجبل تحرس كل بيتٍ في القرية.',
     ),
   ],
-  '/pages/winter-wolf-flute/17.jpg': [
+  '/stories/winter-wolf-flute/images/17.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'High above the blooming pine valley, shimmering curtains of emerald and gold aurora crowned the spring twilight.',

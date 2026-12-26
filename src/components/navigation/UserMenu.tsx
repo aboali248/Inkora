@@ -44,27 +44,36 @@ export function UserMenu() {
         <Avatar name={user.username} src={user.avatar} size="sm" />
       </button>
       {open && (
-        <div role="menu" className="absolute end-0 top-full z-[60] mt-2 w-60 origin-top-end rounded-2xl glass p-2 shadow-2xl animate-pop-in">
-          <div className="flex items-center gap-3 rounded-xl p-3">
+        <div
+          role="menu"
+          className="glass absolute end-0 top-full z-[60] mt-2 w-48 origin-top-end overflow-hidden rounded-xl p-1.5 shadow-2xl animate-pop-in"
+        >
+          <div className="flex items-center gap-2.5 rounded-lg px-2 py-2">
             <Avatar name={user.username} src={user.avatar} size="sm" />
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold">{user.username}</p>
-              <p className="truncate text-xs text-muted">{user.role === 'admin' ? t('profile.role.admin') : t('profile.role.member')}</p>
+              <p className="truncate text-xs font-bold leading-tight">{user.username}</p>
+              <p className="mt-0.5 truncate text-[10.5px] text-muted">
+                {user.role === 'admin' ? t('profile.role.admin') : t('profile.role.member')}
+              </p>
             </div>
           </div>
           <div className="my-1 h-px bg-line" />
-          {items.map(({ to, label, icon: Icon }) => (
-            <Link
-              key={to}
-              to={to}
-              role="menuitem"
-              onClick={() => setOpen(false)}
-              className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-fg hover:bg-fg/5 hover:text-primary')}
-            >
-              <Icon className="size-4" aria-hidden />
-              {label}
-            </Link>
-          ))}
+          <div className="space-y-0.5">
+            {items.map(({ to, label, icon: Icon }) => (
+              <Link
+                key={to}
+                to={to}
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className={cn(
+                  'flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-fg transition hover:bg-fg/6 hover:text-primary',
+                )}
+              >
+                <Icon className="size-3.5 shrink-0 opacity-80" aria-hidden />
+                {label}
+              </Link>
+            ))}
+          </div>
         </div>
       )}
     </div>

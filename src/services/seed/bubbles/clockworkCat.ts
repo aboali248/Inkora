@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Expanded 2-chapter script for The Clockwork Cat (9 unique pages, 5–6 Fus'ha sentences per page). */
 export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: The Clockwork Cat (قطة التروس) ─────────────────────────────
-  '/pages/clockwork-cat/01.jpg': [
+  '/stories/clockwork-cat/images/01.webp': [
     narr(
       { x: 2, y: 2, maxW: 48 },
       'Every Tuesday, another prize vanished from Sunbell Square—first the mayor’s watch, then the glass bell, now the train whistle.',
@@ -35,7 +35,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'انظروا إلى حافة السطح… وميضٌ معدني يركض مسرعاً فوق القرميد!',
     ),
   ],
-  '/pages/clockwork-cat/02.jpg': [
+  '/stories/clockwork-cat/images/02.webp': [
     speech(
       { x: 2, y: 2, maxW: 42, tail: 'bottom-right' },
       'Hey! Hold it, you tin-plated furball—drop that whistle!',
@@ -62,7 +62,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'برج الساعة القديم الصامت؟! مهلاً… ماذا تخبّئ في الأعلى؟',
     ),
   ],
-  '/pages/clockwork-cat/03.jpg': [
+  '/stories/clockwork-cat/images/03.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Inside the dusty belfry, Sora froze—she wasn’t hoarding loot at all.',
@@ -89,7 +89,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'اهدئي يا رفيقتي… دعيني أدير مفتاحكِ مجدداً، لنُسمع اللحن للمدينة بأسرها!',
     ),
   ],
-  '/pages/clockwork-cat/04.jpg': [
+  '/stories/clockwork-cat/images/04.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'At high noon, the forgotten chimes burst across Sunbell Square in ribbons of gold.',
@@ -118,7 +118,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Night the City Stopped (الليلة التي توقّفت فيها المدينة) ─
-  '/pages/clockwork-cat/05.jpg': [
+  '/stories/clockwork-cat/images/05.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'One twilight a month later, every clock, streetlamp, and chime in Sunbell Square stopped at the exact same heartbeat.',
@@ -150,7 +150,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'بخارٌ دافئ يتصاعد من تحت الساحة… ثمة محركٌ خفي يُشغّل المدينة بأكملها!',
     ),
   ],
-  '/pages/clockwork-cat/06.jpg': [
+  '/stories/clockwork-cat/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Descending a spiral iron staircase beneath the cobbles, Sora stepped into a cathedral of sleeping bronze gears.',
@@ -182,7 +182,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'لم تكن الفئران الميكانيكية تخرب الدولاب… بل كانت ترشد سورا إلى نبعٍ قريب.',
     ),
   ],
-  '/pages/clockwork-cat/07.jpg': [
+  '/stories/clockwork-cat/images/07.webp': [
     speech(
       { x: 2, y: 2, maxW: 36, tail: 'bottom-right' },
       'Hang tight, Mika! One quick oil pass on the upper bearings first!',
@@ -214,7 +214,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'وما إن ارتوت الجذور من النبع، حتى تدفق النور الذهبي مجدداً في قلب التروس.',
     ),
   ],
-  '/pages/clockwork-cat/08.jpg': [
+  '/stories/clockwork-cat/images/08.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'With a thunderous warm chime, every colossal wheel in the underground vault roared back into motion!',
@@ -246,7 +246,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'بمرسومٍ من العمدة، يُعيّن سورا والآنسة ميكا رسمياً حارسين لوقت ساحة الجرس!',
     ),
   ],
-  '/pages/clockwork-cat/09.jpg': [
+  '/stories/clockwork-cat/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'By golden sunrise, white doves wheeled happily around a tower that never missed a beat.',
@@ -275,7 +275,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Sun-Bell Festival (مهرجان الساعة الشمسية) ──────────────
-  '/pages/clockwork-cat/10.jpg': [
+  '/stories/clockwork-cat/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Minutes before the Sun-Bell Festival, a sharp sea gust knocked the tower’s golden Sun-Prism tumbling down the roofs!',
@@ -307,7 +307,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'اهدأ يا صديقنا النحاسي الصغير… بادلنا تلك البلورة بقطرةٍ طازجة من زيت التروس!',
     ),
   ],
-  '/pages/clockwork-cat/11.jpg': [
+  '/stories/clockwork-cat/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Charmed by Mika’s gentle purr, the little mechanical magpie fluttered down and dropped the prism right into Sora’s scarf.',
@@ -334,7 +334,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'فتسابق صانع الساعات والقطة والطائر النحاسي معاً نحو قمة البرج قبل دقّات الظهيرة.',
     ),
   ],
-  '/pages/clockwork-cat/12.jpg': [
+  '/stories/clockwork-cat/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'At the exact stroke of twelve, the restored Sun-Prism erupted in golden beams and rainbow rings across Sunbell Square!',
@@ -366,7 +366,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'أعيدي الرقصة يا آنسة ميكا! ارقصي مع الفئران النحاسية الصغيرة مرةً أخرى!',
     ),
   ],
-  '/pages/clockwork-cat/13.jpg': [
+  '/stories/clockwork-cat/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'As amber-rose sunset painted the bay, peace settled gently over terracotta roofs and shimmering sea.',
@@ -395,7 +395,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Harbor Lighthouse Automaton (منارة الميناء الميكانيكية) ──
-  '/pages/clockwork-cat/14.jpg': [
+  '/stories/clockwork-cat/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Beyond Sunbell Square stood the white Harbor Lighthouse—whose ancient revolving lantern had fallen silent before dusk.',
@@ -422,7 +422,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'تحفةٌ خفية أخرى من صنع المعلم غورو… وقد نام نابضه الرئيسي أربعين عاماً كاملة!',
     ),
   ],
-  '/pages/clockwork-cat/15.jpg': [
+  '/stories/clockwork-cat/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 30 },
       'At the sunlit bench, Sora brushed sea-salt from every joint while Mika fetched oil.',
@@ -454,7 +454,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع إمساك يديه المصقولتين بالعجلة، بدأت العدسة البلورية الكبرى تدور وتتوهّج بالذهب.',
     ),
   ],
-  '/pages/clockwork-cat/16.jpg': [
+  '/stories/clockwork-cat/images/16.webp': [
     narr(
       { x: 30, y: 2, maxW: 42 },
       'As twilight settled over the bay, a sweeping golden beam burst across the waves to greet Sunbell Tower!',
@@ -486,7 +486,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'وهكذا نبضت ساعة البرج ومنارة الميناء معاً في إيقاعٍ واحدٍ سعيد.',
     ),
   ],
-  '/pages/clockwork-cat/17.jpg': [
+  '/stories/clockwork-cat/images/17.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'From the flower-lined terrace, Sora watched Sunbell Clocktower and the Harbor Lighthouse share the golden dusk.',

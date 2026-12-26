@@ -1,8 +1,8 @@
 /**
- * Downscales an image to fit `maxSide` and re-encodes it as JPEG so uploads
- * stay small enough for browser storage. Non-image files throw.
+ * Downscales an image to fit `maxSide` and re-encodes it as WebP so uploads
+ * stay crisp and compact for browser storage. Non-image files throw.
  */
-export async function compressImage(file: File, maxSide = 1400, quality = 0.82): Promise<string> {
+export async function compressImage(file: File, maxSide = 1400, quality = 0.84): Promise<string> {
   if (!file.type.startsWith('image/')) throw new Error('Not an image');
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
@@ -13,5 +13,5 @@ export async function compressImage(file: File, maxSide = 1400, quality = 0.82):
   if (!ctx) throw new Error('Canvas unavailable');
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  return canvas.toDataURL('image/jpeg', quality);
+  return canvas.toDataURL('image/webp', quality);
 }

@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Complete 4-chapter unified steampunk script for Iron Petal (17 unique pages). */
 export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: The Forbidden Gear (الترس المحظور) ─────────────────────────
-  '/pages/iron-petal/01.jpg': [
+  '/stories/iron-petal/images/01.webp': [
     narr(
       { x: 3, y: 23, maxW: 44 },
       'High above the smog-choked canals, every gear in Aether City belonged to the Guild—except one.',
@@ -25,7 +25,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'وقبل أن يبرد المصباح، وصل حرس النقابة إلى باب الورشة.',
     ),
   ],
-  '/pages/iron-petal/08.jpg': [
+  '/stories/iron-petal/images/08.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'As Guild guards burst through the timber doors, Lina vaulted straight onto the brass rafters above.',
@@ -52,7 +52,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'لقد قفزت من النافذة نحو القنوات… أطلقوا إنذار المناطيد فوراً!',
     ),
   ],
-  '/pages/iron-petal/03.jpg': [
+  '/stories/iron-petal/images/03.webp': [
     narr(
       { x: 3, y: 22, maxW: 44 },
       'Escaping through the cellar tunnels, she remembered the night Master Gideon gave her the heart-gear.',
@@ -74,7 +74,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'اطمئن أيها المعلم… مع شروق الشمس، سترفع المدينة كلها رأسها نحو السماء.',
     ),
   ],
-  '/pages/iron-petal/09.jpg': [
+  '/stories/iron-petal/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 32 },
       'Emerging onto the soaring brass viaduct, Lina beheld the Grand Clocktower rising through morning mist.',
@@ -103,7 +103,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: Sparks Over the Square (شررٌ فوق الساحة) ───────────────────
-  '/pages/iron-petal/02.jpg': [
+  '/stories/iron-petal/images/02.webp': [
     narr(
       { x: 3, y: 2, maxW: 36 },
       'By noon, Guild riflemen sealed every cobblestone lane beneath the clocktower.',
@@ -120,7 +120,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'عيني! لقد أعمت الدورية كلها! إنها تفرّ فوق الأسطح!',
     ),
   ],
-  '/pages/iron-petal/10.jpg': [
+  '/stories/iron-petal/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Across gleaming copper domes raced Lina while sunlight tore through rising clouds of steam.',
@@ -147,7 +147,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'بأقصى سرعة أيها القبطان!! اعترضوا تلك الفتاة قبل أن تبلغ واجهة الساعة!',
     ),
   ],
-  '/pages/iron-petal/04.jpg': [
+  '/stories/iron-petal/images/04.webp': [
     narr(
       { x: 2, bottom: 2, maxW: 21 },
       'Below the square, the city’s heart ticked louder.',
@@ -169,7 +169,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'فات الأوان… إنني أرى القمة.',
     ),
   ],
-  '/pages/iron-petal/05.jpg': [
+  '/stories/iron-petal/images/05.webp': [
     narr(
       { x: 2, y: 2, maxW: 31 },
       'While the airships circled the bridges, Lina climbed straight up the clockface.',
@@ -193,7 +193,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Sky-Gates Open (فتح بوابات السماء) ─────────────────────
-  '/pages/iron-petal/07.jpg': [
+  '/stories/iron-petal/images/07.webp': [
     speech(
       { x: 2, y: 24, maxW: 38, tail: 'top-left' },
       'Steady, Lina… the master gear is turning! Give them back their sky!',
@@ -210,7 +210,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'وسط الزجاج المتناثر والتروس الذهبية الهادرة، اندفعت لينا مباشرةً نحو قلب البرج.',
     ),
   ],
-  '/pages/iron-petal/11.jpg': [
+  '/stories/iron-petal/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Inside the sunlit cathedral of bronze wheels, Lina sprang from spinning cog to cog toward the high crown.',
@@ -237,7 +237,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'تباً… لقد أفلتت من الخطين معاً! لن نصل إلى المحور في الوقت المناسب!',
     ),
   ],
-  '/pages/iron-petal/06.jpg': [
+  '/stories/iron-petal/images/06.webp': [
     speech(
       { right: 3, y: 24, maxW: 44, tail: 'top-left' },
       'Right into the master spindle… lock in, Iron Petal!',
@@ -259,7 +259,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'تطايرت البتلات الذهبية فوق المدينة المستيقظة… في أول صباحٍ لمدينة الأثير وهي حرة.',
     ),
   ],
-  '/pages/iron-petal/12.jpg': [
+  '/stories/iron-petal/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 34 },
       'Above the cleared golden horizon, civilian gliders and bright balloons sailed through the open Sky-Gates.',
@@ -283,7 +283,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Clockmaker's Garden (حديقة صانعة الساعات) ─────────────
-  '/pages/iron-petal/13.jpg': [
+  '/stories/iron-petal/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Weeks after the Sky-Gates opened, bright gliders filled Aether City’s sky—while a vine-choked glass dome slept beside the lower canal.',
@@ -315,7 +315,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'شجرةٌ نحاسية ميكانيكية شامخة… يا معلم غيديون، ماذا كان والدي يبني هنا؟!',
     ),
   ],
-  '/pages/iron-petal/14.jpg': [
+  '/stories/iron-petal/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Beneath the curving iron dome stood a silent bronze willow hung with closed crystal bud-lanterns.',
@@ -347,7 +347,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'من يرغب في مساعدتنا على إيقاظ حديقة السماء المنسية في مدينة الأثير؟!',
     ),
   ],
-  '/pages/iron-petal/15.jpg': [
+  '/stories/iron-petal/images/15.webp': [
     narr(
       { right: 2, y: 2, maxW: 42 },
       'All morning, neighbors planted fresh rose saplings while Lina polished the great copper sun-mirrors overhead.',
@@ -379,7 +379,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'هذه من أجلك يا أبي… تفتّحي يا بتلة الحديد!',
     ),
   ],
-  '/pages/iron-petal/16.jpg': [
+  '/stories/iron-petal/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'With a resonant chime, the golden lotus locked home—awakening every crystal lantern and marble fountain at once!',
@@ -411,7 +411,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'وعلى امتداد القنوات الحجرية، أزهرت الأغصان والضحكات تحت سماءٍ زرقاء صافية.',
     ),
   ],
-  '/pages/iron-petal/17.jpg': [
+  '/stories/iron-petal/images/17.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'Weeks later, living pink roses entwined the glowing brass willow beneath Aether City’s open sky-dome.',

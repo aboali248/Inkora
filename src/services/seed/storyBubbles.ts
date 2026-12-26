@@ -43,3 +43,33 @@ export const STORY_BUBBLES: Record<string, StoryBubble[]> = {
   ...CLOUD_SHEPHERD_BUBBLES,
   ...JADE_DRAGON_APOTHECARY_BUBBLES,
 };
+
+const LEGACY_PAGE_ALIASES: Record<string, string> = {
+  '/pages/page-01.jpg': '/stories/moonlit-blade/images/01.webp',
+  '/pages/page-02.jpg': '/stories/ashen-crown/images/00.webp',
+  '/pages/page-03.jpg': '/stories/neon-requiem/images/01.webp',
+};
+
+/** Normalizes any legacy `/pages/...` or `.jpg` page URL to its canonical `/stories/<slug>/images/<n>.webp` key. */
+export function normalizeStoryPageSrc(src: string): string {
+  if (!src) return src;
+  const alias = LEGACY_PAGE_ALIASES[src];
+  if (alias) return alias;
+  let next = src;
+  if (next.startsWith('/pages/')) {
+    const rest = next.slice('/pages/'.length);
+    const slash = rest.indexOf('/');
+    if (slash > 0) {
+      next = `/stories/${rest.slice(0, slash)}/images/${rest.slice(slash + 1)}`;
+    }
+  }
+  if (next.endsWith('.jpg') || next.endsWith('.jpeg') || next.endsWith('.png')) {
+    next = next.replace(/\.(?:jpe?g|png)$/i, '.webp');
+  }
+  return next;
+}
+
+/** Looks up story bubbles by canonical or legacy page URL so bubbles never disappear across migrations or HMR. */
+export function getStoryBubbles(src: string): StoryBubble[] | undefined {
+  return STORY_BUBBLES[src] ?? STORY_BUBBLES[normalizeStoryPageSrc(src)];
+}

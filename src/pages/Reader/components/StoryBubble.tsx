@@ -1,8 +1,10 @@
 import type { CSSProperties } from 'react';
+import { Volume2 } from 'lucide-react';
 import { useLang } from '@/contexts/LanguageContext';
 import { cn } from '@/utils/cn';
 import type { BubbleSize } from '@/types/reader';
 import type { BubbleTail, StoryBubble as StoryBubbleData } from '@/services/seed/storyBubbles';
+import type { SpeakerProfile } from '@/services/seed/storyVoices';
 
 const BUBBLE_SCALE: Record<BubbleSize, number> = {
   sm: 0.86,
@@ -28,11 +30,15 @@ function SpeechTail({ tail }: { tail: Exclude<BubbleTail, 'none'> }) {
 }
 
 interface StoryBubbleProps extends StoryBubbleData {
-  /** 1-based reading order number displayed in a circular badge above the bubble. */
+  /** 1-based continuous story-wide reading order number. */
   order: number;
   bubbleSize?: BubbleSize;
   focusState?: 'normal' | 'active' | 'dim';
   onSelect?: () => void;
+  /** Optional character voice profile (e.g. One Piece voice cast). */
+  speaker?: SpeakerProfile | null;
+  isSpeaking?: boolean;
+  onPlayVoice?: () => void;
 }
 
 /** One piece of story text placed over a page image using physical page percentages. */
@@ -49,14 +55,18 @@ export function StoryBubble({
   bubbleSize = 'md',
   focusState = 'normal',
   onSelect,
+  speaker = null,
+  isSpeaking = false,
+  onPlayVoice,
 }: StoryBubbleProps) {
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   const speech = kind === 'speech';
   const dir = lang === 'ar' ? 'rtl' : 'ltr';
   const scale = BUBBLE_SCALE[bubbleSize];
 
   const anchorX = right !== undefined ? right : (x ?? 3);
   const clampedMaxW = Math.min(maxW, Math.max(18, 98 - anchorX));
+  const accent = speaker?.color;
 
   const style: CSSProperties = {
     ...(right !== undefined ? { right: `${right}%` } : { left: `${x ?? 3}%` }),
@@ -66,6 +76,9 @@ export function StoryBubble({
     padding: speech
       ? 'clamp(5px, calc(var(--page-w, 640px) * 0.01), 9px) clamp(9px, calc(var(--page-w, 640px) * 0.018), 15px)'
       : 'clamp(4px, calc(var(--page-w, 640px) * 0.0085), 8px) clamp(8px, calc(var(--page-w, 640px) * 0.015), 13px)',
+    ...(isSpeaking && accent
+      ? { boxShadow: `0 0 0 3px ${accent}, 0 8px 26px ${accent}66` }
+      : undefined),
   };
 
   const badgePosClass =
@@ -75,19 +88,26 @@ export function StoryBubble({
         ? 'left-2.5'
         : 'left-1/2 -translate-x-1/2';
 
-  const badgeStyle: CSSProperties = {
-    width: 'clamp(18px, calc(var(--page-w, 640px) * 0.034), 26px)',
-    height: 'clamp(18px, calc(var(--page-w, 640px) * 0.034), 26px)',
-    fontSize: 'clamp(10px, calc(var(--page-w, 640px) * 0.019), 14px)',
-    top: 'calc(clamp(18px, calc(var(--page-w, 640px) * 0.034), 26px) * -0.56)',
+  const headerPillStyle: CSSProperties = {
+    height: 'clamp(18px, calc(var(--page-w, 640px) * 0.034), 25px)',
+    top: 'calc(clamp(18px, calc(var(--page-w, 640px) * 0.034), 25px) * -0.58)',
+  };
+
+  const badgeNumStyle: CSSProperties = {
+    minWidth: 'clamp(18px, calc(var(--page-w, 640px) * 0.034), 25px)',
+    height: '100%',
+    fontSize: 'clamp(9.5px, calc(var(--page-w, 640px) * 0.018), 13px)',
+    ...(accent ? { backgroundColor: accent } : undefined),
   };
 
   const interactive = focusState !== 'normal' && Boolean(onSelect);
+  const canSpeak = Boolean(speaker && onPlayVoice);
 
   return (
     <div
       dir={dir}
       style={style}
+      data-focus-active={focusState === 'active' ? 'true' : undefined}
       role={interactive ? 'button' : undefined}
       tabIndex={interactive ? 0 : undefined}
       onClick={
@@ -115,22 +135,61 @@ export function StoryBubble({
         speech
           ? 'rounded-[1.6rem] border-2 border-[#15121D] bg-white text-center text-[#14111C] shadow-[0_4px_14px_rgba(0,0,0,0.4)]'
           : 'rounded-md border border-white/25 border-s-[3px] border-s-primary bg-[#0C0B14]/92 text-white/95 shadow-[0_4px_16px_rgba(0,0,0,0.5)] backdrop-blur-sm',
-        focusState === 'active' && 'z-30 scale-[1.03] ring-4 ring-primary shadow-[0_8px_28px_rgba(124,58,237,0.6)]',
-        focusState === 'dim' && 'z-10 opacity-20 hover:opacity-75',
+        focusState === 'normal' && !isSpeaking && 'z-20',
+        focusState === 'active' && !isSpeaking && 'z-30 scale-[1.03] ring-4 ring-primary shadow-[0_8px_28px_rgba(124,58,237,0.6)]',
+        isSpeaking && 'z-30 scale-[1.03]',
+        focusState === 'dim' && !isSpeaking && 'z-10 opacity-20 hover:opacity-75',
       )}
     >
-      <span
+      {/* Top floating badge cluster: global story order + optional character voice trigger */}
+      <div
         dir="ltr"
-        style={badgeStyle}
-        aria-label={`Sentence ${order}`}
-        className={cn(
-          'absolute z-20 inline-flex items-center justify-center rounded-full bg-primary font-extrabold leading-none text-white shadow-[0_2px_6px_rgba(0,0,0,0.48)]',
-          speech ? 'border-2 border-[#15121D]' : 'border-[1.5px] border-white/85',
-          badgePosClass,
-        )}
+        style={headerPillStyle}
+        className={cn('absolute z-20 inline-flex items-center gap-1', badgePosClass)}
       >
-        {order}
-      </span>
+        <span
+          style={badgeNumStyle}
+          aria-label={`Sentence ${order}`}
+          className={cn(
+            'inline-flex items-center justify-center rounded-full bg-primary px-1.5 font-extrabold leading-none tabular-nums text-white shadow-[0_2px_6px_rgba(0,0,0,0.48)]',
+            speech ? 'border-2 border-[#15121D]' : 'border-[1.5px] border-white/85',
+          )}
+        >
+          {order}
+        </span>
+
+        {canSpeak && speaker && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onPlayVoice?.();
+            }}
+            aria-label={`${isSpeaking ? t('reader.voiceStop') : t('reader.voicePlay')} — ${speaker.name[lang]}`}
+            title={`${speaker.name[lang]} · ${isSpeaking ? t('reader.voiceStop') : t('reader.voicePlay')}`}
+            style={{
+              backgroundColor: isSpeaking ? speaker.color : 'rgba(14, 12, 22, 0.9)',
+              borderColor: isSpeaking ? '#ffffff' : speaker.color,
+              fontSize: 'clamp(8.5px, calc(var(--page-w, 640px) * 0.015), 11px)',
+            }}
+            className={cn(
+              'pointer-events-auto inline-flex h-full cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border-[1.5px] px-1.5 font-bold leading-none text-white shadow-[0_2px_8px_rgba(0,0,0,0.5)] transition hover:scale-105 active:scale-95',
+            )}
+          >
+            {isSpeaking ? (
+              <span className="inline-flex h-2.5 items-end gap-[1.5px]" aria-hidden>
+                <span className="voice-bar" style={{ animationDelay: '0ms' }} />
+                <span className="voice-bar" style={{ animationDelay: '180ms' }} />
+                <span className="voice-bar" style={{ animationDelay: '360ms' }} />
+              </span>
+            ) : (
+              <Volume2 className="size-[11px] shrink-0" aria-hidden />
+            )}
+            <span className="hidden sm:inline">{speaker.name[lang]}</span>
+          </button>
+        )}
+      </div>
+
       <span className="relative z-10 block">{text[lang]}</span>
       {speech && tail !== 'none' && <SpeechTail tail={tail} />}
     </div>

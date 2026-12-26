@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Expanded 2-chapter script for Platform Zero (9 unique pages, 5–6 Fus'ha sentences per page). */
 export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Platform Zero (رصيف الصفر) ─────────────────────────────────
-  '/pages/last-train-zero/01.jpg': [
+  '/stories/last-train-zero/images/01.webp': [
     narr(
       { right: 2, y: 2, maxW: 42 },
       'Zain always caught the 11:58 train—too drained to stay awake past three stops.',
@@ -30,7 +30,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'رصيف الصفر… وتلك الساعة متوقفةٌ عند منتصف الليل لا تتحرك.',
     ),
   ],
-  '/pages/last-train-zero/02.jpg': [
+  '/stories/last-train-zero/images/02.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Quiet ghosts drifted aboard a silver express without once looking back.',
@@ -57,7 +57,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'اصعد، وسيُمحى الألم إلى الأبد… ومعه الإنسان الذي في تلك الذكرى.',
     ),
   ],
-  '/pages/last-train-zero/03.jpg': [
+  '/stories/last-train-zero/images/03.webp': [
     narr(
       { x: 2, y: 2, maxW: 34 },
       'In the window glass shone the rainy night he never called back—five years ago.',
@@ -84,7 +84,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'أعاد زين التذكرة الفضية وركض صاعداً نحو أول خيطٍ ذهبي للفجر.',
     ),
   ],
-  '/pages/last-train-zero/04.jpg': [
+  '/stories/last-train-zero/images/04.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Behind him, Platform Zero shattered into silver mist and morning light.',
@@ -113,7 +113,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Morning Return Ticket (تذكرة العودة الصباحية) ──────────
-  '/pages/last-train-zero/05.jpg': [
+  '/stories/last-train-zero/images/05.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Morning light poured through their old corner café as five silent years melted over two steaming cups.',
@@ -145,7 +145,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'قطار منتصف الليل يناديها هي أيضاً… الليلة سأركب قطار 11:58 إلى جواركِ يا نادية.',
     ),
   ],
-  '/pages/last-train-zero/06.jpg': [
+  '/stories/last-train-zero/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Beneath the midnight rain on the overpass, Nadia finally spoke the weight she had hidden alone.',
@@ -177,7 +177,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'حسناً إذن… فلتنظر أختك إلى ما في النافذة قبل أن تحسم قرارها.',
     ),
   ],
-  '/pages/last-train-zero/07.jpg': [
+  '/stories/last-train-zero/images/07.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'In the silver window glowed neither hospital nor rain—only their father smiling from a sunlit seaside pier.',
@@ -209,7 +209,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'لقد اكتملت مهمتنا إذن… رحلةً سعيدة عائدةً إلى الصباح لكما معاً.',
     ),
   ],
-  '/pages/last-train-zero/08.jpg': [
+  '/stories/last-train-zero/images/08.webp': [
     speech(
       { x: 2, y: 2, maxW: 36, tail: 'bottom-right' },
       'Thank you for keeping his memory safe for me… I’m ready to let midnight pass.',
@@ -241,7 +241,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'يداً بيد، خرج الأخ وأخته من الضباب الأخضر نحو ذهب الصباح المشرق.',
     ),
   ],
-  '/pages/last-train-zero/09.jpg': [
+  '/stories/last-train-zero/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'They caught the very first morning train to the coast—reaching their father’s old wooden pier as dawn broke.',
@@ -270,7 +270,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Last Passenger of Midnight (المسافر الأخير عند منتصف الليل) ─
-  '/pages/last-train-zero/10.jpg': [
+  '/stories/last-train-zero/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 34 },
       'On a rainy autumn evening, Zain and Nadia shared warm chestnuts beneath one bright umbrella.',
@@ -302,7 +302,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'إنه يحمل ندماً يظن أن لا أحد يفهمه… لنجلس إلى جواره قبل أن تفتح أبواب القطار.',
     ),
   ],
-  '/pages/last-train-zero/11.jpg': [
+  '/stories/last-train-zero/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'As the silver Phantom Express slid silently along the misty rails, Zain and Nadia knelt gently beside the startled musician.',
@@ -329,7 +329,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'أغلقت صندوق كماني تلك الليلة… إن صعدت هذا القطار فسأنسى أخيراً مرارة فشلي.',
     ),
   ],
-  '/pages/last-train-zero/12.jpg': [
+  '/stories/last-train-zero/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Softly, Nadia unlatched the dusty brass clasps—revealing polished maple wood still waiting to sing.',
@@ -361,7 +361,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'ومن كفّه المفتوحة تلاشت التذكرة الفضية إلى فراشاتٍ ذهبية ومضى القطار نحو النجوم.',
     ),
   ],
-  '/pages/last-train-zero/13.jpg': [
+  '/stories/last-train-zero/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Beneath crisp autumn stars, hurried commuters paused in wonder to applaud the radiant music filling the platform.',
@@ -393,7 +393,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'قلبٌ آخر عاد بسلامٍ إلى نور النهار… إلى لقاءٍ عند منتصف ليلٍ آخر.',
     ),
   ],
-  '/pages/last-train-zero/14.jpg': [
+  '/stories/last-train-zero/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Next morning, rose-gold sunlight shimmered across the river as bright commuter trains glided toward the city.',
@@ -422,7 +422,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Station of New Beginnings (محطة البدايات الجديدة) ───────
-  '/pages/last-train-zero/15.jpg': [
+  '/stories/last-train-zero/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'On Friday evening, warm amber sconces illuminated the intimate recital hall as the Maestro stepped into the spotlight.',
@@ -449,7 +449,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'مهلاً يا زين… انظر إلى حجرها… تلك تذكرةٌ فضية متوهّجة إلى رصيف الصفر!',
     ),
   ],
-  '/pages/last-train-zero/16.jpg': [
+  '/stories/last-train-zero/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Down at the moonlit riverside platform, emerald mist curled along the rails as the Midnight Express glided near.',
@@ -481,7 +481,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'فتلاشت تذكرتها الفضية إلى أوراق قيقبٍ ذهبية بينما أدّت المحصّلة التحية من القطار المغادر.',
     ),
   ],
-  '/pages/last-train-zero/17.jpg': [
+  '/stories/last-train-zero/images/17.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'By rose-gold dawn, autumn maples glowed beside the river as bright morning trains sped across the sunlit bridge.',

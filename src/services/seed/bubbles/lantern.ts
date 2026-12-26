@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Complete 3-chapter unified Korean romance script for Lantern Alley (14 unique pages). */
 export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Under One Umbrella (تحت مظلةٍ واحدة) ────────────────────────
-  '/pages/lantern-alley/01.jpg': [
+  '/stories/lantern-alley/images/01.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'Chodong Alley always smelled like wet cedar whenever the evening rain rolled in.',
@@ -25,7 +25,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'غريبان تحت مظلةٍ واحدة… وفجأةً لم يشأ أيٌّ منهما أن يتوقف المطر.',
     ),
   ],
-  '/pages/lantern-alley/10.jpg': [
+  '/stories/lantern-alley/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'To thank her for the umbrella, Seojun invited Jiyeon inside his warm cedar ramen stall.',
@@ -52,7 +52,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'كلما تجمّعت الغيوم في السماء، سيبقى لكِ مقعدٌ دافئ ينتظركِ هنا.',
     ),
   ],
-  '/pages/lantern-alley/07.jpg': [
+  '/stories/lantern-alley/images/07.webp': [
     speech(
       { x: 3, y: 39, maxW: 44, tail: 'top-right' },
       'Oh no… I think I left my spare scarf at the ramen stall again.',
@@ -69,7 +69,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'عذرٌ لطيف لأبقي الحساء ساخناً وقتاً أطول هذه الليلة.',
     ),
   ],
-  '/pages/lantern-alley/02.jpg': [
+  '/stories/lantern-alley/images/02.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'By November, stopping at Seojun’s late-night ramen stall became Jiyeon’s favorite habit.',
@@ -91,7 +91,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وبعد الإغلاق، كانا يختاران دوماً الطريق الأطول تحت وهج الفوانيس الدافئ.',
     ),
   ],
-  '/pages/lantern-alley/11.jpg': [
+  '/stories/lantern-alley/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'On crisp golden afternoons, they wandered the ginkgo-lined riverside path before opening the stall.',
@@ -120,7 +120,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Long Rain (المطر الطويل) ───────────────────────────────
-  '/pages/lantern-alley/04.jpg': [
+  '/stories/lantern-alley/images/04.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'Then came the night she packed her bags for a transfer overseas—and tried to slip away quietly.',
@@ -142,7 +142,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'أقرب من المطر نفسه، وعدته أن تكتب إليه في اليوم الذي تستطيع فيه العودة.',
     ),
   ],
-  '/pages/lantern-alley/08.jpg': [
+  '/stories/lantern-alley/images/08.webp': [
     narr(
       { x: 2, y: 8, maxW: 28 },
       'Across the sea, she pressed dried spring petals between every page.',
@@ -159,7 +159,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي صباحٍ مشرق، وصلت رسالةٌ مختومة وتذكرة عودة إلى بابها.',
     ),
   ],
-  '/pages/lantern-alley/12.jpg': [
+  '/stories/lantern-alley/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'At twilight one year later, Jiyeon stepped onto the quiet hometown train platform clutching his sealed letter.',
@@ -191,7 +191,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الثامنة تماماً أضاء الفانوس الأحمر فوق الحجارة المبللة… تماماً كما وعدها.',
     ),
   ],
-  '/pages/lantern-alley/03.jpg': [
+  '/stories/lantern-alley/images/03.webp': [
     narr(
       { x: 3, y: 2, maxW: 44 },
       'A whole year later, the lanterns along the quiet twilight bridge flickered on at eight sharp.',
@@ -210,7 +210,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Paper Lantern Road (طريق الفوانيس) ─────────────────────
-  '/pages/lantern-alley/06.jpg': [
+  '/stories/lantern-alley/images/06.webp': [
     speech(
       { x: 3, y: 2, maxW: 34, tail: 'bottom-right' },
       'Jiyeon!! Don’t slip on the wet stones—I’ve got you!',
@@ -227,7 +227,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'مطرُ مساءٍ بارد، وأصابع دافئة متشابكة… وعامٌ من الغياب تلاشى في لحظة.',
     ),
   ],
-  '/pages/lantern-alley/13.jpg': [
+  '/stories/lantern-alley/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'The next bright spring morning, both of them dressed the wooden eaves with freshly painted blossom lanterns.',
@@ -254,7 +254,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'نخب الحساء الدافئ ومطر الربيع… وألّا نعدّ فصول الغياب مجدداً أبداً.',
     ),
   ],
-  '/pages/lantern-alley/05.jpg': [
+  '/stories/lantern-alley/images/05.webp': [
     narr(
       { x: 3, y: 44, maxW: 40 },
       'Spring returned softly to Chodong Alley—and the rain felt warm for once.',
@@ -276,7 +276,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند النهر، أضاءت الفوانيس… لاثنين عادا أخيراً إلى وطنهما.',
     ),
   ],
-  '/pages/lantern-alley/09.jpg': [
+  '/stories/lantern-alley/images/09.webp': [
     narr(
       { right: 3, y: 2, maxW: 44 },
       'Under blooming cherry trees and paper lanterns, Chodong Alley glowed like gold after the rain.',
@@ -293,7 +293,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وداخل العربة الدافئة استقرّ كوبان متماثلان… وأزهار غسقٍ لن تنتظر وحيدةً بعد اليوم.',
     ),
   ],
-  '/pages/lantern-alley/14.jpg': [
+  '/stories/lantern-alley/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 34 },
       'In full cherry-blossom spring, hundreds of paper lanterns lit the bridge like liquid gold.',
@@ -322,7 +322,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Summer Lantern Festival (مهرجان فوانيس الصيف) ──────────
-  '/pages/lantern-alley/15.jpg': [
+  '/stories/lantern-alley/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'By midsummer twilight, lush willow fronds framed Chodong Canal as Jiyeon painted fireflies onto their grand festival lantern.',
@@ -354,7 +354,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'أمسكتُ به! لن ندع حتى ريح الصيف تسرق أمنيتنا الليلة!',
     ),
   ],
-  '/pages/lantern-alley/16.jpg': [
+  '/stories/lantern-alley/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 28 },
       'At the quiet wooden pier, they lowered their painted firefly lantern onto the dusk water.',
@@ -386,7 +386,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'سيوجون… هذه أجمل هديةٍ تلقيتها في حياتي!',
     ),
   ],
-  '/pages/lantern-alley/17.jpg': [
+  '/stories/lantern-alley/images/17.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Long after the last firework faded, golden fireflies guided them home down quiet, lantern-lit Chodong Alley.',

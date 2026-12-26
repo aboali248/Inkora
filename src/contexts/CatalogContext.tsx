@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { CatalogState, HomeSection, Report, ReportStatus } from '@/types/catalog';
 import type { Chapter, Genre, Manga } from '@/types/manga';
 import { loadJson, saveJson } from '@/services/storage';
@@ -37,6 +37,16 @@ function loadCatalog(): CatalogState {
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<CatalogState>(loadCatalog);
   const stateRef = useRef(state);
+
+  // Auto-refresh in-memory catalog when CATALOG_VERSION bumps (e.g. during live HMR updates).
+  useEffect(() => {
+    if (state.version !== CATALOG_VERSION) {
+      const fresh = createSeedCatalog();
+      saveJson('catalog', fresh);
+      stateRef.current = fresh;
+      setState(fresh);
+    }
+  }, [state.version]);
 
   /** Applies a change only after storage accepted it, so UI never drifts from disk. */
   const commit = useCallback((change: (prev: CatalogState) => CatalogState): CommitResult => {

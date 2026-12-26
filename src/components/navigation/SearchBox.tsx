@@ -99,43 +99,43 @@ export function SearchBox({ className, onDone, autoFocus, inputId = 'site-search
       </form>
 
       {open && (
-        <div id={`${inputId}-list`} className="absolute inset-x-0 top-full z-[70] mt-2 overflow-hidden rounded-2xl glass shadow-2xl animate-pop-in">
+        <div id={`${inputId}-list`} className="glass absolute inset-x-0 top-full z-[70] mt-1.5 overflow-hidden rounded-xl shadow-2xl animate-pop-in">
           {!trimmed ? (
-            <div className="max-h-[70dvh] space-y-5 overflow-y-auto p-4">
+            <div className="max-h-[55dvh] space-y-3.5 overflow-y-auto p-3">
               {recent.items.length > 0 && (
                 <div>
-                  <div className="mb-2 flex items-center justify-between">
-                    <p className="text-xs font-bold uppercase tracking-wider text-muted">{t('search.recent')}</p>
-                    <button type="button" onClick={recent.clear} className="text-xs font-semibold text-primary hover:underline">{t('search.clear')}</button>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-muted">{t('search.recent')}</p>
+                    <button type="button" onClick={recent.clear} className="text-[11px] font-semibold text-primary hover:underline">{t('search.clear')}</button>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {recent.items.map((term) => (
-                      <button key={term} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => go(term)} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-fg/5 px-3 py-1.5 text-xs font-medium hover:border-primary/50">
-                        <Clock className="size-3.5 text-muted" aria-hidden />{term}
+                      <button key={term} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => go(term)} className="inline-flex items-center gap-1 rounded-full border border-line bg-fg/5 px-2.5 py-1 text-[11px] font-medium hover:border-primary/50">
+                        <Clock className="size-3 text-muted" aria-hidden />{term}
                       </button>
                     ))}
                   </div>
                 </div>
               )}
               <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">{t('search.popular')}</p>
-                <div className="flex flex-wrap gap-2">
+                <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-wider text-muted">{t('search.popular')}</p>
+                <div className="flex flex-wrap gap-1.5">
                   {popular.map((m) => (
-                    <button key={m.id} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => openManga(m.slug, pick(m.title, lang))} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-fg/5 px-3 py-1.5 text-xs font-medium hover:border-primary/50">
-                      <TrendingUp className="size-3.5 text-accent" aria-hidden />{pick(m.title, lang)}
+                    <button key={m.id} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => openManga(m.slug, pick(m.title, lang))} className="inline-flex items-center gap-1 rounded-full border border-line bg-fg/5 px-2.5 py-1 text-[11px] font-medium hover:border-primary/50">
+                      <TrendingUp className="size-3 text-accent" aria-hidden />{pick(m.title, lang)}
                     </button>
                   ))}
                 </div>
               </div>
             </div>
           ) : suggestions.length === 0 ? (
-            <div className="p-5 text-center">
-              <p className="text-sm font-semibold">{t('search.noResults', { q: trimmed })}</p>
-              <p className="mt-1 text-xs text-muted">{t('search.noResultsHint')}</p>
+            <div className="p-4 text-center">
+              <p className="text-xs font-semibold">{t('search.noResults', { q: trimmed })}</p>
+              <p className="mt-1 text-[11px] text-muted">{t('search.noResultsHint')}</p>
             </div>
           ) : (
-            <div className="p-2">
-              <ul role="listbox" aria-label={t('search.suggestions')}>
+            <div className="p-1.5">
+              <ul role="listbox" aria-label={t('search.suggestions')} className="space-y-0.5">
                 {suggestions.map((m, i) => (
                   <li key={m.id} role="option" aria-selected={i === active}>
                     <button
@@ -143,17 +143,17 @@ export function SearchBox({ className, onDone, autoFocus, inputId = 'site-search
                       onMouseDown={(e) => e.preventDefault()}
                       onMouseEnter={() => setActive(i)}
                       onClick={() => openManga(m.slug, pick(m.title, lang))}
-                      className={cn('flex w-full items-center gap-3 rounded-xl p-2 text-start transition', i === active ? 'bg-primary/12' : 'hover:bg-fg/5')}
+                      className={cn('flex w-full items-center gap-2.5 rounded-lg p-1.5 text-start transition', i === active ? 'bg-primary/12' : 'hover:bg-fg/5')}
                     >
-                      <CoverImage src={m.cover} alt="" className="aspect-[2/3] w-10 shrink-0 rounded-lg" />
+                      <CoverImage src={m.cover} alt="" className="aspect-[2/3] w-8 shrink-0 rounded-md" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold">{pick(m.title, lang)}</span>
+                        <span className="block truncate text-xs font-semibold">{pick(m.title, lang)}</span>
                       </span>
                     </button>
                   </li>
                 ))}
               </ul>
-              <Link to={`/search?q=${encodeURIComponent(trimmed)}`} onMouseDown={(e) => e.preventDefault()} onClick={() => { setFocused(false); onDone?.(); }} className="mt-1 block rounded-xl p-3 text-center text-sm font-semibold text-primary hover:bg-primary/10">
+              <Link to={`/search?q=${encodeURIComponent(trimmed)}`} onMouseDown={(e) => e.preventDefault()} onClick={() => { setFocused(false); onDone?.(); }} className="mt-1 block rounded-lg py-2 text-center text-xs font-semibold text-primary hover:bg-primary/10">
                 {t('search.viewAll')}
               </Link>
             </div>

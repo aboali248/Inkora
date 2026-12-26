@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Illustrated story script for The Jade Dragon Apothecary (15 unique pages across 4 chapters, 5–6 Fus'ha sentences per page). */
 export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Tea of the Moon-Orchid (شاي سحلبية القمر) ──────────────────
-  '/pages/jade-dragon-apothecary/01.jpg': [
+  '/stories/jade-dragon-apothecary/images/01.webp': [
     narr(
       { x: 3, y: 2, maxW: 38 },
       'High on the misty jade cliffs, young apothecary Mei-Lin brewed quiet cures beside her miniature emerald dragon Qing.',
@@ -35,7 +35,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وحدهما بتلتان من سحلبية القمر تُعيدان الصوت الدافئ… استعد بومضاتك يا تشينغ!',
     ),
   ],
-  '/pages/jade-dragon-apothecary/02.jpg': [
+  '/stories/jade-dragon-apothecary/images/02.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Under a silver full moon, Mei-Lin climbed the mossy bamboo steps while tiny Qing lit the mist with golden sparks.',
@@ -67,7 +67,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'انظر كيف ينحني تشينغ بأدبٍ شديد بيديه الصغيرتين أيضاً!',
     ),
   ],
-  '/pages/jade-dragon-apothecary/03.jpg': [
+  '/stories/jade-dragon-apothecary/images/03.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Touched by their respect, the gentle stone-turtle smiled and parted the silver mist around the flower.',
@@ -99,7 +99,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'فانساب البخار الفضي العطر في الغرفة وعادت الابتسامة الدافئة إلى وجه الراوي.',
     ),
   ],
-  '/pages/jade-dragon-apothecary/04.jpg': [
+  '/stories/jade-dragon-apothecary/images/04.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'By golden-teal sunrise, plum blossoms drifted over the courtyard as the storyteller’s clear voice rang out again.',
@@ -128,7 +128,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Sleeping Bell of the Bamboo Bridge (جرس جسر الخيزران النائم) ──
-  '/pages/jade-dragon-apothecary/05.jpg': [
+  '/stories/jade-dragon-apothecary/images/05.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'A few mornings later, a breathless young lantern-maker hurried into Mei-Lin’s sunlit cliffside apothecary.',
@@ -160,7 +160,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'لنحزم الأوسمانثوس الحلو والقرفة! سندفّئ من يختبئ داخل ذلك الجرس!',
     ),
   ],
-  '/pages/jade-dragon-apothecary/06.jpg': [
+  '/stories/jade-dragon-apothecary/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Guided by Mei-Lin’s brass lantern and Qing’s golden sparks, they stepped out across the misty Bamboo Bridge.',
@@ -187,7 +187,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'لا تخف أيها الروح الصغير… لقد أحضرتُ لك أنا وتشينغ شراباً دافئاً مريحاً!',
     ),
   ],
-  '/pages/jade-dragon-apothecary/07.jpg': [
+  '/stories/jade-dragon-apothecary/images/07.webp': [
     narr(
       { x: 40, y: 5, maxW: 30 },
       'Over her portable brazier warmed by Qing’s soft emerald flame, Mei-Lin poured fragrant cinnamon-osmanthus tea.',
@@ -221,7 +221,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: Festival of the Jade Lanterns (مهرجان فوانيس اليشم — الجزء الأول) ──
-  '/pages/jade-dragon-apothecary/08.jpg': [
+  '/stories/jade-dragon-apothecary/images/08.webp': [
     narr(
       { x: 4, y: 2, maxW: 36 },
       'At dusk, the mountain courtyard glowed beneath blooming plum trees for the annual Jade Lantern Festival.',
@@ -253,7 +253,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وإلى جوار ثعلب الضباب المبتهج، تأهّب تشينغ بشراره الزمردي لإشعال سماء المهرجان.',
     ),
   ],
-  '/pages/jade-dragon-apothecary/09.jpg': [
+  '/stories/jade-dragon-apothecary/images/09.webp': [
     narr(
       { right: 4, y: 3, maxW: 32 },
       'Mei-Lin sprinkled shimmering Moon-Orchid dust and golden osmanthus onto the lantern’s brass hearth.',
@@ -285,7 +285,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وبينما تراقصت بتلات البرقوق الوردية حول الحشد المبتهج، قفز ثعلب الضباب الصغير فرحاً في الليل.',
     ),
   ],
-  '/pages/jade-dragon-apothecary/10.jpg': [
+  '/stories/jade-dragon-apothecary/images/10.webp': [
     narr(
       { x: 4, y: 2, maxW: 42 },
       'From her cliffside balcony, Mei-Lin watched jade and amber lanterns rise across the valley.',
@@ -314,7 +314,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Spring of the Emerald Lotus (نبع اللوتس الزمردي) ───────
-  '/pages/jade-dragon-apothecary/11.jpg': [
+  '/stories/jade-dragon-apothecary/images/11.webp': [
     narr(
       { x: 3, y: 3, maxW: 46 },
       'One misty morning, the stream feeding the tea-gardens slowed to a thin trickle.',
@@ -346,7 +346,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'اقفز لسلّتك… هيا إلى كهف اللوتس!',
     ),
   ],
-  '/pages/jade-dragon-apothecary/12.jpg': [
+  '/stories/jade-dragon-apothecary/images/12.webp': [
     narr(
       { x: 4, y: 3, maxW: 44 },
       'Crossing an ancient wisteria-draped stone bridge, Mei-Lin followed Qing’s emerald fireflies toward the veiled waterfall.',
@@ -378,7 +378,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وبنظرةٍ هادئة مليئة بالأمل من أعماق البركة الصافية، رحّبت السمكة الذهبية بمي لين.',
     ),
   ],
-  '/pages/jade-dragon-apothecary/13.jpg': [
+  '/stories/jade-dragon-apothecary/images/13.webp': [
     narr(
       { x: 5, y: 4, maxW: 40 },
       'Kneeling beside the turquoise pool, Mei-Lin measured golden osmanthus, warm ginger, and two drops of Moon-Orchid shimmer.',
@@ -410,7 +410,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع لمسة الإكسير الدافئ وضوء التنين، لانت الجذور الفضية وانفرجت كخيوط الحرير.',
     ),
   ],
-  '/pages/jade-dragon-apothecary/14.jpg': [
+  '/stories/jade-dragon-apothecary/images/14.webp': [
     narr(
       { x: 5, y: 4, maxW: 36 },
       'Petal by luminous petal, the giant Emerald Lotus opened wide, sending a spiral of radiant droplets through the cavern skylight.',
@@ -442,7 +442,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'واغترف القرويون المبتهجون من ماء النبع العذب المتجدّد.',
     ),
   ],
-  '/pages/jade-dragon-apothecary/15.jpg': [
+  '/stories/jade-dragon-apothecary/images/15.webp': [
     narr(
       { x: 4, y: 2, maxW: 44 },
       'Above the rushing waterfalls, Mei-Lin poured fragrant Emerald Lotus tea on her balcony.',

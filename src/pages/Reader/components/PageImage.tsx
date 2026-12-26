@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ImageOff } from 'lucide-react';
+import { useLang } from '@/contexts/LanguageContext';
 import { cn } from '@/utils/cn';
 import type { BubbleSize, ReaderFit } from '@/types/reader';
-import { STORY_BUBBLES, type StoryBubble as StoryBubbleData } from '@/services/seed/storyBubbles';
+import { getStoryBubbles, type StoryBubble as StoryBubbleData } from '@/services/seed/storyBubbles';
+import { getBubbleVoice } from '@/services/seed/storyVoices';
+import { bubbleVoiceKey } from '../hooks/useBubbleVoice';
 import { StoryBubble } from './StoryBubble';
 
 type WatermarkSlotId = 'br' | 'bl' | 'tr' | 'tl' | 'bc' | 'tc' | 'mr' | 'ml' | 'ur' | 'ul';
@@ -54,6 +57,37 @@ function pickWatermarkClass(bubbles?: StoryBubbleData[]): string {
   return best.className;
 }
 
+/** Builds a smooth S-curve alpha mask for seamless vertical cross-fading between adjacent pages. */
+function buildSeamMask(fadeTop: boolean, fadeBottom: boolean): CSSProperties | undefined {
+  if (!fadeTop && !fadeBottom) return undefined;
+  const stops: string[] = [];
+  if (fadeTop) {
+    stops.push(
+      'transparent 0px',
+      'rgba(0,0,0,0.12) 6px',
+      'rgba(0,0,0,0.42) 14px',
+      'rgba(0,0,0,0.78) 22px',
+      '#000 32px',
+    );
+  } else {
+    stops.push('#000 0%');
+  }
+  if (fadeBottom) {
+    stops.push(
+      '#000 calc(100% - 8px)',
+      'rgba(0,0,0,0.55) calc(100% - 2px)',
+      'transparent 100%',
+    );
+  } else {
+    stops.push('#000 100%');
+  }
+  const gradient = `linear-gradient(to bottom, ${stops.join(', ')})`;
+  return {
+    maskImage: gradient,
+    WebkitMaskImage: gradient,
+  };
+}
+
 interface PageImageProps {
   src: string;
   label: string;
@@ -61,10 +95,17 @@ interface PageImageProps {
   eager?: boolean;
   className?: string;
   maxHeightClass?: string;
-  showBubbles?: boolean;
   bubbleSize?: BubbleSize;
+  /** 0-based count of all bubbles across earlier chapters & pages in this story. */
+  bubbleStartOrder?: number;
   focusActiveIndex?: number | null;
   onSelectBubble?: (idx: number) => void;
+  playingVoiceKey?: string | null;
+  onPlayVoice?: (bubbleIdx: number, bubble: StoryBubbleData) => void;
+  /** Softly feather the top edge so this page cross-fades cleanly into the previous page. */
+  fadeTop?: boolean;
+  /** Softly feather the bottom hairline edge so the next page blends with zero seam. */
+  fadeBottom?: boolean;
 }
 
 export function PageImage({
@@ -74,14 +115,31 @@ export function PageImage({
   eager,
   className,
   maxHeightClass = 'max-h-[calc(100dvh-1rem)]',
-  showBubbles = true,
   bubbleSize = 'md',
+  bubbleStartOrder = 0,
   focusActiveIndex = null,
   onSelectBubble,
+  playingVoiceKey = null,
+  onPlayVoice,
+  fadeTop = false,
+  fadeBottom = false,
 }: PageImageProps) {
+  const { lang } = useLang();
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [pageWidth, setPageWidth] = useState<number>(640);
   const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (!el) return;
+    if (el.complete && el.naturalWidth > 0) {
+      const w = el.getBoundingClientRect().width;
+      if (w > 0) setPageWidth(Math.round(w));
+      setState('ready');
+    } else {
+      setState('loading');
+    }
+  }, [src]);
 
   useEffect(() => {
     const el = imgRef.current;
@@ -95,27 +153,27 @@ export function PageImage({
     const obs = new ResizeObserver(sync);
     obs.observe(el);
     return () => obs.disconnect();
-  }, [state, fit]);
+  }, [state, fit, src]);
 
   const sizing = fit === 'width' ? 'w-full h-auto' : `h-auto w-auto ${maxHeightClass} max-w-full`;
   const wrapperStyle = { '--page-w': `${pageWidth}px` } as CSSProperties;
-  const pageBubbles = STORY_BUBBLES[src];
-  const bubbles = showBubbles ? pageBubbles : undefined;
-  const watermarkClass = useMemo(() => pickWatermarkClass(pageBubbles), [pageBubbles]);
+  const seamMask = useMemo(() => buildSeamMask(fadeTop, fadeBottom), [fadeTop, fadeBottom]);
+  const bubbles = getStoryBubbles(src);
+  const watermarkClass = useMemo(() => pickWatermarkClass(bubbles), [bubbles]);
   const watermarkSize: CSSProperties = {
     width: 'clamp(44px, calc(var(--page-w, 640px) * 0.115), 84px)',
     height: 'clamp(44px, calc(var(--page-w, 640px) * 0.115), 84px)',
   };
 
   return (
-    <div className={cn('relative flex items-center justify-center', state === 'loading' && 'min-h-[70vh] min-w-[60vw]', className)}>
-      {state === 'loading' && <div className="skeleton absolute inset-0 rounded-md opacity-60" aria-hidden />}
+    <div className={cn('relative flex items-center justify-center leading-none', state === 'loading' && 'min-h-[70vh] min-w-[60vw]', className)}>
+      {state === 'loading' && <div className="skeleton absolute inset-0 opacity-60" aria-hidden />}
       {state === 'error' ? (
         <div role="img" aria-label={label} className="grid min-h-[50vh] w-full place-items-center text-white/50">
           <ImageOff className="size-10" aria-hidden />
         </div>
       ) : (
-        <div style={wrapperStyle} className={cn('relative', fit === 'width' ? 'w-full' : 'max-w-full')}>
+        <div style={wrapperStyle} className={cn('relative leading-none', fit === 'width' ? 'w-full' : 'max-w-full')}>
           <img
             ref={imgRef}
             src={src}
@@ -123,13 +181,14 @@ export function PageImage({
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             draggable={false}
+            style={seamMask}
             onLoad={() => {
               const w = imgRef.current?.getBoundingClientRect().width ?? 0;
               if (w > 0) setPageWidth(Math.round(w));
               setState('ready');
             }}
             onError={() => setState('error')}
-            className={cn('block select-none transition-opacity duration-300', sizing, state === 'ready' ? 'opacity-100' : 'opacity-0')}
+            className={cn('relative z-0 block select-none transition-opacity duration-300', sizing, state === 'ready' ? 'opacity-100' : 'opacity-0')}
           />
           {state === 'ready' && (
             <div
@@ -141,7 +200,7 @@ export function PageImage({
               )}
             >
               <img
-                src="/logo.png"
+                src="/logo.webp"
                 alt=""
                 draggable={false}
                 className="h-full w-full object-contain drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)]"
@@ -152,13 +211,19 @@ export function PageImage({
             bubbles?.map((bubble, i) => {
               const focusState =
                 focusActiveIndex === null ? 'normal' : i === focusActiveIndex ? 'active' : 'dim';
+              const voiceMeta = getBubbleVoice(src, i);
+              const hasClip = Boolean(voiceMeta?.audio[lang]);
+              const isSpeaking = playingVoiceKey === bubbleVoiceKey(src, i);
               return (
                 <StoryBubble
                   key={i}
-                  order={i + 1}
+                  order={bubbleStartOrder + i + 1}
                   bubbleSize={bubbleSize}
                   focusState={focusState}
                   onSelect={focusActiveIndex !== null && onSelectBubble ? () => onSelectBubble(i) : undefined}
+                  speaker={hasClip ? voiceMeta?.speaker ?? null : null}
+                  isSpeaking={isSpeaking}
+                  onPlayVoice={hasClip && onPlayVoice ? () => onPlayVoice(i, bubble) : undefined}
                   {...bubble}
                 />
               );

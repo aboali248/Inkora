@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Expanded 2-chapter script for The Reef Postman (9 unique pages, 5–6 Fus'ha sentences per page). */
 export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Fifty Years Beneath the Waves (خمسون عاماً تحت الأمواج) ────
-  '/pages/coral-postman/01.jpg': [
+  '/stories/coral-postman/images/01.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'Every morning beneath the Coral Sea, Marwan glided between sunken lantern-towns delivering bottled mail.',
@@ -30,7 +30,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'مرسلةٌ إلى حارس المنارة العجوز على السطح… سأوصلها إليه قبل الغروب!',
     ),
   ],
-  '/pages/coral-postman/02.jpg': [
+  '/stories/coral-postman/images/02.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Winter currents churned through the abyssal trench—too fierce for any diver alone.',
@@ -57,7 +57,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'شكراً لك أيها الصديق العملاق! انطلق بنا نحو ضوء الشمس!',
     ),
   ],
-  '/pages/coral-postman/03.jpg': [
+  '/stories/coral-postman/images/03.webp': [
     narr(
       { x: 2, y: 2, maxW: 40 },
       'Bursting into golden twilight spray, Marwan broke the surface beside the cliff harbor.',
@@ -84,7 +84,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'نصف قرنٍ في قاع البحر ولم يبتلّ الحبر… أتساعدني في قرع الجرس مرةً أخرى؟',
     ),
   ],
-  '/pages/coral-postman/04.jpg': [
+  '/stories/coral-postman/images/04.webp': [
     narr(
       { right: 2, y: 2, maxW: 46 },
       'Together they rang the great harbor bell—and far on the horizon, the blue whale leapt in answer.',
@@ -113,7 +113,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Sunken Music Box (صندوق الموسيقى الغارق) ───────────────
-  '/pages/coral-postman/05.jpg': [
+  '/stories/coral-postman/images/05.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'The next afternoon in the sunlit coral canyon, a little golden sea-turtle flagged Marwan down.',
@@ -145,7 +145,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'ينقصه فقط مفتاح فرس البحر البلوري… ربما انجرَف إلى متاهة الأعشاب البحرية!',
     ),
   ],
-  '/pages/coral-postman/06.jpg': [
+  '/stories/coral-postman/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Beneath floating amber jellyfish-lanterns, Marwan dove deep into the towering emerald Kelp Labyrinth.',
@@ -172,7 +172,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'ما رأيك في صفقةٍ عادلة؟ جرس سفينةٍ نحاسي يرنّ حقاً مقابل ذلك المفتاح البلوري!',
     ),
   ],
-  '/pages/coral-postman/07.jpg': [
+  '/stories/coral-postman/images/07.webp': [
     narr(
       { x: 2, y: 2, maxW: 24 },
       'Delighted by the bell’s chime, the octopus traded the crystal key.',
@@ -204,7 +204,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'فارتفعت شرائط النغم الذهبية حلزونياً عبر المياه الفيروزية.',
     ),
   ],
-  '/pages/coral-postman/08.jpg': [
+  '/stories/coral-postman/images/08.webp': [
     narr(
       { right: 2, y: 2, maxW: 46 },
       'At rosy sunset beside the harbor bell, the Keeper wound the crystal key—and warm golden notes floated out across the bay.',
@@ -231,7 +231,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'وخلف صخور الميناء، قفز حوت النجوم وصغيره معاً وسط رذاذ الغروب الذهبي.',
     ),
   ],
-  '/pages/coral-postman/09.jpg': [
+  '/stories/coral-postman/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'That starry night, Marwan returned beneath the waves with a fresh satchel of glowing blue letters.',
@@ -260,7 +260,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Lighthouse of the Deep (منارة الأعماق) ──────────────────
-  '/pages/coral-postman/10.jpg': [
+  '/stories/coral-postman/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'One stormy night, thick abyssal fog drifted over Pearl Town—and its grand Pearl-Dome Beacon went dark.',
@@ -292,7 +292,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'خذ عدستي المنشورية الاحتياطية يا مروان… البحر والسماء يتقاسمان نوراً واحداً الليلة!',
     ),
   ],
-  '/pages/coral-postman/11.jpg': [
+  '/stories/coral-postman/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Down the bioluminescent coral chasm dove Marwan—shielded from trench currents by the colossal Starlight Whale.',
@@ -319,7 +319,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'أُحكم قفلها!! انتبهوا جميعاً… منارة اللؤلؤ تستيقظ من جديد!!',
     ),
   ],
-  '/pages/coral-postman/12.jpg': [
+  '/stories/coral-postman/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 32 },
       'A sunburst of gold and turquoise erupted from the restored dome!',
@@ -346,7 +346,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت النجوم تقاطع قوسان من ذهب: نور المنارة ونور الأعماق.',
     ),
   ],
-  '/pages/coral-postman/13.jpg': [
+  '/stories/coral-postman/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 34 },
       'Pearl Town erupted into a joyful Lantern Festival of glowing jellyfish and manta rays!',
@@ -373,7 +373,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'ضع شارة نجم المرجان هذه بفخرٍ يا مروان… حارس كل وعدٍ تحت الأمواج.',
     ),
   ],
-  '/pages/coral-postman/14.jpg': [
+  '/stories/coral-postman/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 34 },
       'At golden sunrise, cliff lighthouse and sunken sea shone as one.',
@@ -402,7 +402,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Garden of Singing Shells (حديقة الأصداف المغنّية) ───────
-  '/pages/coral-postman/15.jpg': [
+  '/stories/coral-postman/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Through sunlit turquoise currents swam Marwan and his golden turtle, following ribbons of pearlescent musical bubbles.',
@@ -429,7 +429,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'شدّ معنا أيها الأخطبوط الصديق… خيطٌ أخير وستعود الحديقة كلها إلى الغناء!',
     ),
   ],
-  '/pages/coral-postman/16.jpg': [
+  '/stories/coral-postman/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Freed from the kelp, the Singing Shells filled the sea with golden-violet melodies as mother and calf glided through!',
@@ -466,7 +466,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'بوضوح النجوم يا بنيّ… لم يبدُ البحر يوماً بهذا القرب من القلب.',
     ),
   ],
-  '/pages/coral-postman/17.jpg': [
+  '/stories/coral-postman/images/17.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'Where golden sunrise met turquoise sea, cliff lighthouse and singing ocean moved in perfect harmony.',

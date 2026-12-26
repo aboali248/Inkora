@@ -18,7 +18,7 @@ export function Logo({ compact = false, responsive = false }: LogoProps) {
       aria-label={t('brand.name')}
     >
       <img
-        src="/logo.png"
+        src="/logo.webp"
         alt=""
         aria-hidden
         decoding="async"

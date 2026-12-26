@@ -3,7 +3,7 @@ import { narr, speech, type StoryBubble } from './types';
 /** Expanded 2-chapter script for The Midnight Baker (8 unique pages, 5–6 Fus'ha sentences per page). */
 export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
   // ── Chapter 1: Bread of Memories (خبز الذكريات) ───────────────────────────
-  '/pages/midnight-baker/01.jpg': [
+  '/stories/midnight-baker/images/01.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Rain pattered across the sleeping rooftops as the great tower clock approached midnight.',
@@ -35,7 +35,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'اجلس قرب النار؛ فقد خُبز هذا الرغيف بالعسل لأجل لحنٍ ضائع.',
     ),
   ],
-  '/pages/midnight-baker/02.jpg': [
+  '/stories/midnight-baker/images/02.webp': [
     narr(
       { right: 2, y: 2, maxW: 36 },
       'The moment the warm crust split, shimmering golden steam rose humming into the air.',
@@ -67,7 +67,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'افتح صندوق كمانك إذن يا بنيّ… فالحارة النائمة تحتاج الليلة إلى لحنٍ دافئ.',
     ),
   ],
-  '/pages/midnight-baker/03.jpg': [
+  '/stories/midnight-baker/images/03.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Outside the glowing doorstep, Sami’s bow drew a river of golden notes into the starry mist.',
@@ -96,7 +96,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 2: The Night the Oven Went Cold (الليلة التي برد فيها الفرن) ──
-  '/pages/midnight-baker/04.jpg': [
+  '/stories/midnight-baker/images/04.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'The very next midnight, Sami hurried back down the alley—and stopped cold at the dark doorway.',
@@ -128,7 +128,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'خبز إكليل الجبل الذي كانت تصنعه زوجتي كلارا… لقد باعدت أربعون عاماً بيني وبين طعمه.',
     ),
   ],
-  '/pages/midnight-baker/05.jpg': [
+  '/stories/midnight-baker/images/05.webp': [
     speech(
       { x: 2, y: 2, maxW: 38, tail: 'bottom-right' },
       'Not tonight! Roll up your sleeves—let’s wake this old hearth together!',
@@ -160,7 +160,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع تسرّب الشرار الذهبي إلى الدقيق، ملأت الغرفة رائحة أعشاب الصيف المنسية.',
     ),
   ],
-  '/pages/midnight-baker/06.jpg': [
+  '/stories/midnight-baker/images/06.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Side by side, master and apprentice braided fresh rosemary into the shining dough.',
@@ -187,7 +187,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'كلارا… ها أنتِ تضحكين في المرج تماماً كما في صباح لقائنا الأول.',
     ),
   ],
-  '/pages/midnight-baker/07.jpg': [
+  '/stories/midnight-baker/images/07.webp': [
     speech(
       { x: 2, y: 2, maxW: 28, tail: 'bottom-left' },
       'Forty years of silence… and her laughter sounds clearer than ever.',
@@ -219,7 +219,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'فتآلف الغرباء كجيرانٍ تحت سقفٍ خشبي دافئ واحد.',
     ),
   ],
-  '/pages/midnight-baker/08.jpg': [
+  '/stories/midnight-baker/images/08.webp': [
     narr(
       { x: 2, y: 2, maxW: 46 },
       'Every night thereafter, when the tower struck twelve, violin light and warm steam rose together to the stars.',
@@ -248,7 +248,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 3: The Winter Solstice Loaf (رغيف ليلة الشتاء) ────────────────
-  '/pages/midnight-baker/09.jpg': [
+  '/stories/midnight-baker/images/09.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'On Winter Solstice Eve, a fierce blizzard froze the hilltop watermill solid and plunged every hearth into cold.',
@@ -280,7 +280,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'لدينا دقيقٌ يكفي لرغيف شتاءٍ عظيم واحد… وفي كمانتي ما يكفي من ألحان الصيف للبلدة كلها!',
     ),
   ],
-  '/pages/midnight-baker/10.jpg': [
+  '/stories/midnight-baker/images/10.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'As neighbors gathered inside from the frost, Sami’s bow wove glowing golden ribbons straight into the rising dough.',
@@ -312,7 +312,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'انظري عبر النافذة يا أمي! المخبز بأكمله يتلألأ كشمس الصباح!',
     ),
   ],
-  '/pages/midnight-baker/11.jpg': [
+  '/stories/midnight-baker/images/11.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'When the iron hearth swung wide, radiant golden steam burst out carrying a shower of warm star-sparks!',
@@ -344,7 +344,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'فخرجت العائلات بفوانيسها واحدةً تلو الأخرى لتلبّي نداء النور.',
     ),
   ],
-  '/pages/midnight-baker/12.jpg': [
+  '/stories/midnight-baker/images/12.webp': [
     narr(
       { x: 2, y: 2, maxW: 42 },
       'Beneath glowing string lanterns and gentle snowfall, the snowy lane turned into the warmest table in the kingdom.',
@@ -376,7 +376,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الموقد المتوهّج، انتقلت شرارة النغم إلى أيادٍ صغيرة جديدة.',
     ),
   ],
-  '/pages/midnight-baker/13.jpg': [
+  '/stories/midnight-baker/images/13.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'When the blizzard finally cleared, every window across the snowy hillside glowed peacefully beneath the stars.',
@@ -405,7 +405,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
   ],
 
   // ── Chapter 4: The Spring Harvest Loaf (رغيف موسم الربيع) ─────────────────
-  '/pages/midnight-baker/14.jpg': [
+  '/stories/midnight-baker/images/14.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'When the first spring thaw arrived, a fallen oak trunk jammed the hilltop waterwheel—leaving every village sack empty.',
@@ -437,7 +437,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'أثقل من أن يحرّكه رجلٌ واحد… ما لم تتكاتف أيدي القرية كلها!',
     ),
   ],
-  '/pages/midnight-baker/15.jpg': [
+  '/stories/midnight-baker/images/15.webp': [
     narr(
       { x: 2, y: 2, maxW: 38 },
       'Beneath a glowing string of golden lanterns, baker, miller, violinist, and neighbors hauled together in rhythm!',
@@ -469,7 +469,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'اضفري العجين الذهبي برفقٍ هكذا يا صغيرتي… وانظري كيف يتوهّج بالنغم!',
     ),
   ],
-  '/pages/midnight-baker/16.jpg': [
+  '/stories/midnight-baker/images/16.webp': [
     narr(
       { x: 2, y: 2, maxW: 36 },
       'When the Spring Harvest Loaf left the embers, ribbons of honey-chamomile light drifted right out the open window.',
@@ -501,7 +501,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'جاء دوركِ على الأوتار يا تلميذتنا الصغيرة… اعزفي لحن الربيع للجميع!',
     ),
   ],
-  '/pages/midnight-baker/17.jpg': [
+  '/stories/midnight-baker/images/17.webp': [
     narr(
       { x: 2, y: 2, maxW: 44 },
       'Beneath blooming white jasmine and a river of starlit music, master, apprentice, and newest violinist welcomed the spring.',
