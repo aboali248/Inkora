@@ -199,9 +199,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 2,
-      y: 15,
-      maxW: 38,
+      x: 5,
+      y: 16,
+      maxW: 35,
       tail: 'bottom-left',
       text: {
         en: 'Old man, why are you guarding that glowing star-key? Are those pirates on the black ship after it?',
@@ -257,7 +257,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 22,
+      x: 28,
       bottom: 2,
       maxW: 46,
       tail: 'top-right',
@@ -268,9 +268,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 14,
+      x: 49,
       y: 16,
-      maxW: 36,
+      maxW: 31,
       tail: 'bottom-right',
       text: {
         en: 'A shortcut straight to the lighthouse?! Let us grab that prism and relight the sky before sunset!',
@@ -614,9 +614,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 18,
-      y: 21,
-      maxW: 37,
+      x: 24,
+      y: 17,
+      maxW: 34,
       tail: 'bottom-left',
       text: {
         en: 'Heh. All that iron armor and they still sailed faster running away than charging in.',
@@ -660,9 +660,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 16,
-      maxW: 36,
+      x: 50,
+      y: 17,
+      maxW: 38,
       tail: 'bottom-left',
       text: {
         en: 'Steady, Luffy—almost there! Placing the Golden Prism in… now!',
@@ -707,9 +707,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 2,
-      y: 26,
-      maxW: 40,
+      x: 7,
+      y: 28,
+      maxW: 38,
       tail: 'bottom-left',
       text: {
         en: 'We did it!! Look at all those ships waving their lanterns—this island is shining like a star!',
@@ -718,9 +718,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 26,
-      y: 45,
-      maxW: 35,
+      x: 29,
+      y: 46,
+      maxW: 34,
       tail: 'bottom-left',
       text: {
         en: 'Every sailor in that harbor will remember this light for the rest of their lives.',
@@ -800,8 +800,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 2,
-      y: 17,
-      maxW: 36,
+      y: 21,
+      maxW: 28,
       tail: 'bottom-right',
       text: {
         en: 'Hidden golden constellations?! Those are secret currents linking the uncharted Star-Islands!',
@@ -810,9 +810,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 17,
-      y: 17,
-      maxW: 36,
+      x: 52,
+      y: 16,
+      maxW: 32,
       tail: 'bottom-right',
       text: {
         en: 'Then that farthest shining star right there is our next stop! Let us chart it, Nami!',
@@ -821,9 +821,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 10,
+      x: 26,
       bottom: 2,
-      maxW: 52,
+      maxW: 48,
       tail: 'top-left',
       text: {
         en: 'May that chart guide your crew wherever the wind calls—just as you returned light to our home.',
@@ -891,9 +891,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 17,
-      maxW: 40,
+      x: 54,
+      y: 16,
+      maxW: 38,
       tail: 'bottom-left',
       text: {
         en: 'Keep that lantern burning bright! We will come back to visit someday!',

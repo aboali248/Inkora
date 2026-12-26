@@ -22,10 +22,11 @@ import { PagedView } from './components/PagedView';
 import { ReaderTopBar, ShowControlsButton } from './components/ReaderTopBar';
 import { ReaderBottomBar, type BottomFocusBarState } from './components/ReaderBottomBar';
 import { ChapterMenu } from './components/ChapterMenu';
+import { QuickToolsMenu } from './controls/QuickToolsMenu';
 import { SettingsPanel } from './controls/SettingsPanel';
 import { EndOfChapter } from './controls/EndOfChapter';
 
-type Panel = 'chapters' | 'settings' | null;
+type Panel = 'chapters' | 'tools' | 'settings' | null;
 
 const INTERACTIVE = 'button,a,input,select,textarea,header,footer,[role="dialog"],[role="radio"],[role="button"],[role="slider"],[data-focus-bar="true"]';
 const SCROLL_PX_PER_SEC: Record<Exclude<AutoScrollSpeed, 'off'>, number> = {
@@ -499,7 +500,6 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         currentNumber: globalFocusNumber,
         totalBubbles: storyTotalBubbles,
         hasVoice,
-        voiceEnabled: settings.voiceEnabled,
         storyPlaying,
         storyPaused,
         activeSpeaker: activeVoiceMeta?.speaker ?? null,
@@ -511,15 +511,14 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         showProgress: showBarProgress,
         onPrevBubble: stepFocusPrev,
         onNextBubble: stepFocusNext,
-        onToggleStoryPlay: startOrToggleStoryPlay,
+        onTogglePlay: () => {
+          if (storyPlaying) startOrToggleStoryPlay();
+          else if (settings.focusInterval > 0) setFocusPaused((p) => !p);
+          else if (hasVoice) startOrToggleStoryPlay();
+        },
         onReplaySpeaker: () => {
           if (activeBubble && currentPageSrc) handlePlayBubbleVoice(currentPageSrc, focusStep, activeBubble);
         },
-        onSelectInterval: (sec) => {
-          setFocusPaused(false);
-          update({ focusInterval: sec });
-        },
-        onToggleFocusPause: () => setFocusPaused((p) => !p),
         onClose: () => {
           stopStoryPlay();
           update({ focusMode: false });
@@ -612,20 +611,13 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         chapter={chapter}
         visible={controlsOn}
         dark={dark}
-        fullscreen={fullscreen}
         hasVoice={hasVoice}
         storyPlaying={storyPlaying}
         storyPaused={storyPaused}
         panel={panel}
         settings={settings}
-        onUpdate={(patch) => {
-          if (patch.focusMode === false && storyPlaying) stopStoryPlay();
-          update(patch);
-        }}
         onToggleStoryPlay={startOrToggleStoryPlay}
         onPanel={(p) => setPanel((cur) => (cur === p ? null : p))}
-        onFullscreen={toggleFullscreen}
-        onHide={() => setControlsOn(false)}
       />
 
       {autoScrolling && !controlsOn && (
@@ -653,6 +645,22 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
       {!controlsOn && <ShowControlsButton dark={dark} onShow={() => setControlsOn(true)} />}
       {panel === 'chapters' && (
         <ChapterMenu chapters={mangaChapters} currentId={chapter.id} dark={dark} onClose={() => setPanel(null)} />
+      )}
+      {panel === 'tools' && (
+        <QuickToolsMenu
+          settings={settings}
+          hasVoice={hasVoice}
+          fullscreen={fullscreen}
+          dark={dark}
+          onUpdate={(patch) => {
+            if (patch.focusMode === false && storyPlaying) stopStoryPlay();
+            if (patch.focusInterval !== undefined) setFocusPaused(false);
+            update(patch);
+          }}
+          onFullscreen={toggleFullscreen}
+          onHide={() => setControlsOn(false)}
+          onClose={() => setPanel(null)}
+        />
       )}
       {panel === 'settings' && (
         <SettingsPanel settings={settings} hasVoice={hasVoice} onChange={update} onClose={() => setPanel(null)} dark={dark} />

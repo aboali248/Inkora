@@ -5,16 +5,10 @@ import {
   ChevronDown,
   Crosshair,
   Eye,
-  EyeOff,
   Headphones,
   List,
-  Maximize,
-  Minimize,
-  Pause,
-  Play,
   Settings2,
-  Volume2,
-  VolumeX,
+  SlidersHorizontal,
 } from 'lucide-react';
 import type { Chapter, Manga } from '@/types/manga';
 import type { ReaderSettings } from '@/types/reader';
@@ -28,17 +22,13 @@ interface ReaderTopBarProps {
   chapter: Chapter;
   visible: boolean;
   dark: boolean;
-  fullscreen: boolean;
   hasVoice: boolean;
   storyPlaying: boolean;
   storyPaused: boolean;
   panel: string | null;
   settings: ReaderSettings;
-  onUpdate: (patch: Partial<ReaderSettings>) => void;
   onToggleStoryPlay: () => void;
-  onPanel: (p: 'chapters' | 'settings') => void;
-  onFullscreen: () => void;
-  onHide: () => void;
+  onPanel: (p: 'chapters' | 'tools' | 'settings') => void;
 }
 
 export function ReaderTopBar({
@@ -46,17 +36,13 @@ export function ReaderTopBar({
   chapter,
   visible,
   dark,
-  fullscreen,
   hasVoice,
   storyPlaying,
   storyPaused,
   panel,
   settings,
-  onUpdate,
   onToggleStoryPlay,
   onPanel,
-  onFullscreen,
-  onHide,
 }: ReaderTopBarProps) {
   const { t, lang, dir, toggleLang } = useLang();
   const Back = dir === 'rtl' ? ArrowRight : ArrowLeft;
@@ -65,11 +51,11 @@ export function ReaderTopBar({
     dark ? 'text-white/85 hover:bg-white/12 hover:text-white' : 'text-black/80 hover:bg-black/10 hover:text-black',
   );
   const iconBtn = cn(baseBtn, 'w-9');
-  const pillBtn = cn(baseBtn, 'gap-1.5 whitespace-nowrap px-2.5 sm:px-3 text-xs font-semibold');
+  const pillBtn = cn(baseBtn, 'gap-1.5 whitespace-nowrap px-2.5 text-xs font-semibold');
   const activeBtn = 'bg-primary text-white hover:bg-primary/90 hover:text-white shadow-md shadow-primary/30';
-  const isVertical = settings.mode === 'vertical';
-  const autoScrolling = isVertical && settings.autoScroll !== 'off';
+  const autoScrolling = settings.mode === 'vertical' && settings.autoScroll !== 'off';
   const storyActiveNow = storyPlaying && !storyPaused;
+  const toolsActive = panel === 'tools' || settings.focusMode || autoScrolling;
 
   return (
     <header className={cn('absolute inset-x-0 top-0 z-[65] transition-transform duration-300', visible ? 'translate-y-0' : '-translate-y-full')}>
@@ -83,6 +69,7 @@ export function ReaderTopBar({
           <Back className="size-4.5" aria-hidden />
         </Link>
 
+        {/* Generous title area — stays wide and legible on every screen */}
         <div className="min-w-0 flex-1 pe-1">
           <p className="truncate text-sm font-bold leading-tight">{pick(manga.title, lang)}</p>
           <p className={cn('mt-0.5 truncate text-[11px] leading-tight', dark ? 'text-white/60' : 'text-black/60')}>
@@ -91,6 +78,7 @@ export function ReaderTopBar({
           </p>
         </div>
 
+        {/* Clean 5-button action cluster (4 on unvoiced stories) */}
         <div className="flex shrink-0 items-center gap-1">
           {hasVoice && (
             <button
@@ -125,56 +113,33 @@ export function ReaderTopBar({
             </button>
           )}
 
-          {hasVoice && (
-            <button
-              type="button"
-              onClick={() => onUpdate({ voiceEnabled: !settings.voiceEnabled })}
-              aria-pressed={settings.voiceEnabled}
-              aria-label={settings.voiceEnabled ? t('reader.voiceOn') : t('reader.voiceOff')}
-              title={settings.voiceEnabled ? t('reader.voiceOn') : t('reader.voiceOff')}
-              className={cn(
-                iconBtn,
-                'hidden sm:inline-flex',
-                !settings.voiceEnabled && 'opacity-50',
-              )}
-            >
-              {settings.voiceEnabled ? <Volume2 className="size-4" aria-hidden /> : <VolumeX className="size-4" aria-hidden />}
-            </button>
-          )}
-
+          {/* Grouped Reading Tools button: Focus Mode, 5s/8s/10s Timer, Voice Mute, Auto-Scroll, Fullscreen, Hide */}
           <button
             type="button"
-            onClick={() => onUpdate({ focusMode: !settings.focusMode })}
-            aria-pressed={settings.focusMode}
-            aria-label={t('reader.focusMode')}
-            title={t('reader.focusMode')}
+            onClick={() => onPanel('tools')}
+            aria-expanded={panel === 'tools'}
+            aria-label={t('reader.quickTools')}
+            title={t('reader.quickTools')}
             className={cn(
               settings.focusMode && settings.focusInterval > 0 && !storyPlaying ? pillBtn : iconBtn,
-              settings.focusMode && activeBtn,
+              toolsActive
+                ? activeBtn
+                : dark
+                  ? 'bg-white/8 hover:bg-white/15'
+                  : 'bg-black/6 hover:bg-black/12',
             )}
           >
-            <Crosshair className="size-4 shrink-0" aria-hidden />
+            {settings.focusMode ? (
+              <Crosshair className="size-4 shrink-0" aria-hidden />
+            ) : (
+              <SlidersHorizontal className="size-4 shrink-0" aria-hidden />
+            )}
             {settings.focusMode && settings.focusInterval > 0 && !storyPlaying && (
               <span className="text-[11px] font-bold tabular-nums">
                 {t('reader.timerSec', { n: formatNumber(settings.focusInterval, lang) })}
               </span>
             )}
           </button>
-
-          {isVertical && (
-            <button
-              type="button"
-              onClick={() => onUpdate({ autoScroll: autoScrolling ? 'off' : 'slow' })}
-              aria-pressed={autoScrolling}
-              aria-label={autoScrolling ? t('reader.scrollPaused') : t('reader.autoScroll')}
-              title={autoScrolling ? t('reader.scrollPaused') : t('reader.autoScroll')}
-              className={cn(iconBtn, 'hidden md:inline-flex', autoScrolling && activeBtn)}
-            >
-              {autoScrolling ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-            </button>
-          )}
-
-          <span className={cn('mx-0.5 hidden h-5 w-px sm:block', dark ? 'bg-white/15' : 'bg-black/15')} aria-hidden />
 
           <button
             type="button"
@@ -214,26 +179,6 @@ export function ReaderTopBar({
             className={cn(iconBtn, panel === 'settings' && activeBtn)}
           >
             <Settings2 className="size-4.5" aria-hidden />
-          </button>
-
-          <button
-            type="button"
-            onClick={onFullscreen}
-            aria-label={fullscreen ? t('reader.exitFullscreen') : t('reader.fullscreen')}
-            title={fullscreen ? t('reader.exitFullscreen') : t('reader.fullscreen')}
-            className={cn(iconBtn, 'hidden sm:inline-flex')}
-          >
-            {fullscreen ? <Minimize className="size-4.5" aria-hidden /> : <Maximize className="size-4.5" aria-hidden />}
-          </button>
-
-          <button
-            type="button"
-            onClick={onHide}
-            aria-label={t('reader.hideControls')}
-            title={t('reader.hideControls')}
-            className={iconBtn}
-          >
-            <EyeOff className="size-4.5" aria-hidden />
           </button>
         </div>
       </div>
