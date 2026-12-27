@@ -64,7 +64,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'وبدلاً من توبيخ الخروف الرمادي المرتجف، ابتسم سامي بحنان وأشار نحو الحقول المتشققة في الأسفل.',
     ),
     speech(
-      { x: 2, y: 31, maxW: 40, tail: 'top-right' },
+      { x: 20, y: 28, maxW: 40, tail: 'top-right' },
       'You weren’t being naughty at all… you just felt how thirsty this whole valley was!',
       'لم تكن مشاغباً قط… بل شعرت بمدى عطش هذا الوادي كله!',
     ),
@@ -74,7 +74,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'رفع سامي عصاه النحاسية فانتفخ الخروف الصغير فرحاً كوسادة مطرٍ لطيفة.',
     ),
     speech(
-      { right: 2, y: 48, maxW: 38, tail: 'top-left' },
+      { x: 42, y: 55, maxW: 40, tail: 'top-left' },
       'Go on, little rain-cloud—share every sparkling drop you’ve been saving!',
       'انطلق يا خروف المطر الصغير… انثر كل قطرةٍ مضيئة ادّخرتها لهم!',
     ),
@@ -125,7 +125,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'ووفاءً بوعده، أبحر سامي شرقاً عبر الغيوم الزرقاء برفقة نيمبو وخروف المطر ذي تاج عباد الشمس.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { x: 48, y: 2, maxW: 40, tail: 'bottom-left' },
       'There they are—the terraced peach orchards! Look how still the air hangs around their blossoms…',
       'ها هي بساتين الخوخ المدرجة! انظروا كيف سكن الهواء تماماً حول أزهارها…',
     ),
@@ -152,12 +152,12 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
   ],
   '/stories/cloud-shepherd/images/06.webp': [
     narr(
-      { x: 2, y: 2, maxW: 38 },
+      { right: 2, y: 2, maxW: 38 },
       'Up on the cliff bridge, an enormous golden-horned cumulus ram lay fast asleep right across the stone wind-gate.',
       'فوق جسر الجرف، كان كبش غيمٍ عملاق ذو قرنين ذهبيين يغطّ في نومٍ عميق أمام بوابة الريح الحجرية.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 36, tail: 'bottom-left' },
+      { x: 2, y: 2, maxW: 40, tail: 'bottom-left' },
       'Every time we call out, he only snores puffs of mist and curls tighter against the arch!',
       'كلما ناديناه لا يفعل سوى أن يشخر نفثاتٍ من الضباب ويلتفّ أكثر أمام البوابة!',
     ),
@@ -311,7 +311,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'أمسكت بها!! إنها رسالةٌ بختمٍ ذهبي من مرفأ الغيوم الطائر نفسه!',
     ),
     speech(
-      { x: 2, y: 31, maxW: 32, tail: 'top-right' },
+      { x: 14, y: 31, maxW: 32, tail: 'top-right' },
       'Come look, Nimbo—they’ve invited us to sail in the grand Cloud-Harbor Regatta!',
       'تعال وانظر يا نيمبو… لقد دعونا للمشاركة في سباق مرفأ الغيوم الكبير!',
     ),
@@ -338,7 +338,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'طفت الأرصفة الخشبية المشمسة فوق الغيوم، تعجّ بقوارب الهلال والبحارة المبتهجين.',
     ),
     speech(
-      { x: 38, y: 2, maxW: 28, tail: 'bottom-left' },
+      { x: 54, y: 2, maxW: 32, tail: 'bottom-right' },
       'Welcome to Cloud-Harbor, young shepherd! What a splendid golden-horned ram!',
       'أهلاً بك في مرفأ الغيوم أيها الراعي الشاب! يا له من كبشٍ رائع!',
     ),
@@ -402,7 +402,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'أصبحت حرّاً!! انطلق مع النسيم الهادئ… خروفنا الصغير يسند جناحك!',
     ),
     speech(
-      { x: 6, y: 51, maxW: 30, tail: 'top-right' },
+      { x: 6, y: 51, maxW: 30, tail: 'top-left' },
       'Thank you!! You gave up the lead to save me—let’s finish together!',
       'شكراً لك!! تخلّيت عن الصدارة لإنقاذي… لنكمل السباق معاً!',
     ),
@@ -429,12 +429,12 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الغروب، حلّقت الفوانيس الذهبية فوق المرفأ بينما تُوِّج الكبش اللطيف بالإكليل.',
     ),
     speech(
-      { x: 2, y: 17, maxW: 42, tail: 'bottom-right' },
+      { x: 2, y: 17, maxW: 42, tail: 'bottom-left' },
       'A true sky-sailor never leaves a friend in a storm—this Harbor Wreath belongs to all of you!',
       'البحّار الحقيقي لا يترك صديقاً في العاصفة أبداً… إكليل المرفأ هذا ملككم جميعاً!',
     ),
     speech(
-      { x: 2, y: 31, maxW: 36, tail: 'bottom-right' },
+      { right: 2, y: 31, maxW: 38, tail: 'bottom-right' },
       'Cheers to the fastest cloud-ram and the kindest shepherd in the sky!!',
       'نخب أسرع كبش غيمٍ وأطيب راعٍ في السماء بأسرها!!',
     ),

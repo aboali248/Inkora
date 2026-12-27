@@ -81,7 +81,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'مفتاحٌ حديدي صدئ مربوط بخيطٍ أحمر… من وضعه في خزانتي؟',
     ),
     speech(
-      { x: 52, y: 57, maxW: 42, tail: 'top-right' },
+      { x: 52, y: 57, maxW: 42, tail: 'top-left' },
       'Someone’s still inside the faculty room… whispering about the rooftop.',
       'ما زال هناك شخصٌ داخل غرفة المعلمين… يتهامسون بشأن السطح.',
     ),
@@ -265,12 +265,12 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'وبعد أسابيع من ردّ الاعتبار للأسماء الخمسة، غمرت شمس الصباح أشجار التفاح المزهرة بأشرطتها البيضاء في سلام.',
     ),
     speech(
-      { x: 2, y: 26, maxW: 42, tail: 'top-right' },
+      { x: 16, y: 24, maxW: 42, tail: 'top-right' },
       'Strange… the orchard feels so warm now. Wait—is someone kneeling beside the old wall?',
       'كم أصبح البستان دافئاً وهادئاً الآن… مهلاً، أهناك فتاةٌ تجثو قرب السور القديم؟',
     ),
     narr(
-      { x: 2, y: 42, maxW: 34 },
+      { x: 2, y: 56, maxW: 38 },
       'Near the mossy bricks knelt a quiet transfer student clutching a faded black-and-white photograph.',
       'قرب الحجارة المكسوة بالطحالب، كانت طالبةٌ منتقلة جديدة تمسك صورةً قديمة باهتة بالأبيض والأسود.',
     ),
@@ -297,7 +297,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'وداخل الأرشيف المشرق الذي أُعيد فتحه للنور، وضعت يونا صندوق الذكريات المعدني المستعاد فوق طاولة القراءة.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 34, tail: 'bottom-left' },
+      { x: 42, y: 2, maxW: 32, tail: 'bottom-left' },
       'When the roots lifted this chest out of the courtyard, there was one sealed envelope we hadn’t found an owner for yet.',
       'حين رفعت الجذور هذا الصندوق من الفناء، كان بداخله مظروفٌ مختوم واحد لم نعثر على صاحبته بعد.',
     ),
@@ -312,12 +312,12 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       '«حتى عبر البحار، ستبقين زهرة تفاحنا السادسة»… لم ينسينها يوماً!!',
     ),
     speech(
-      { x: 2, y: 69, maxW: 32, tail: 'bottom-right' },
+      { x: 1, y: 68, maxW: 28, tail: 'bottom-right' },
       'Mina’s spirit asked me to keep this brass crest safe… now I know who it was waiting for.',
       'طلبت مني روح مينا أن أحفظ هذه الشارة النحاسية… والآن عرفت لمن كانت تنتظر.',
     ),
     speech(
-      { right: 2, y: 69, maxW: 32, tail: 'bottom-left' },
+      { right: 1, y: 68, maxW: 28, tail: 'bottom-left' },
       'Thank you, Yuna… could we plant one more tree beside theirs so all six can bloom together?',
       'شكراً لكِ يا يونا… هل يمكننا غرس شجرةٍ سادسة بجوار أشجارهن ليزهرن جميعاً معاً؟',
     ),
@@ -329,17 +329,17 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي ذلك المساء، اجتمع الطلاب والمعلمون في البستان المشمس بينما غرست يونا وصديقتها الجديدة شتلة تفاحٍ فتية في التراب.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 34, tail: 'bottom-left' },
+      { x: 46, y: 2, maxW: 38, tail: 'bottom-left' },
       'Easy now—set the roots deep beside the five old trees so she has plenty of sunlight!',
       'برفقٍ الآن… ثبّتا الجذور جيداً بجوار الأشجار الخمس العتيقة لتنال نصيبها من الشمس!',
     ),
     speech(
-      { x: 2, y: 36, maxW: 36, tail: 'bottom-right' },
+      { right: 2, y: 36, maxW: 36, tail: 'bottom-left' },
       'Whoa—feel that sudden warm spring breeze?! All five trees are showering petals down on us!',
       'يا إلهي… أتشعرين بهذا النسيم الربيعي الدافئ فجأة؟! الأشجار الخمس كلها تنثر أزهارها فوقنا!',
     ),
     speech(
-      { right: 2, y: 36, maxW: 34, tail: 'bottom-left' },
+      { x: 2, y: 36, maxW: 34, tail: 'bottom-right' },
       'Hehe… I think Mina and her friends are welcoming their sixth sister home!',
       'أظن أن مينا وصديقاتها يرحّبن بعودة أختهن السادسة إلى البيت!',
     ),
@@ -371,7 +371,7 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
       'ست تفاحاتٍ حمراء ندية على حافة النافذة… وأزهارٌ بيضاء نضرة من الشجرة السادسة!',
     ),
     speech(
-      { right: 2, y: 37, maxW: 26, tail: 'bottom-left' },
+      { right: 1, y: 35, maxW: 24, tail: 'bottom-left' },
       'Wait until I show Grandmother the photo of all six trees blooming!',
       'انتظري حتى أُري جدتي صورة الأشجار الست وهي مزهرة!',
     ),

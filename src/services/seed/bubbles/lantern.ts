@@ -32,12 +32,12 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وشكراً لها على المظلة، دعا سيوجون جيون إلى عربته الخشبية الدافئة للرامن.',
     ),
     speech(
-      { x: 2, y: 47, maxW: 40, tail: 'top-right' },
+      { right: 2, y: 46, maxW: 40, tail: 'top-right' },
       'Careful—the bowl is piping hot. Best remedy for a soaked autumn evening.',
       'احذري فالطبق ساخنٌ جداً… إنه أفضل دواءٍ لمساءٍ ممطر.',
     ),
     speech(
-      { right: 2, y: 47, maxW: 40, tail: 'top-left' },
+      { x: 2, y: 46, maxW: 40, tail: 'top-right' },
       'It smells incredible… I never knew this lane hid such a cozy corner.',
       'رائحته رائعة… لم أكن أعلم أن هذا الزقاق يخفي ركناً دافئاً كهذا.',
     ),
@@ -47,7 +47,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'ملعقةٌ واحدة وتلاشى برد المطر كله… شكراً لك يا سيوجون.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 42, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 42, tail: 'top-right' },
       'Anytime the clouds roll in, there’s always a warm seat waiting here for you.',
       'كلما تجمّعت الغيوم في السماء، سيبقى لكِ مقعدٌ دافئ ينتظركِ هنا.',
     ),
@@ -64,7 +64,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وبجانب قدر الحساء الساخن، كان مطويّاً بعناية ينتظرها فوق الخشب الدافئ.',
     ),
     speech(
-      { right: 3, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 3, bottom: 2, maxW: 44, tail: 'top-right' },
       'Good excuse to keep the broth warm a little longer tonight.',
       'عذرٌ لطيف لأبقي الحساء ساخناً وقتاً أطول هذه الليلة.',
     ),
@@ -81,7 +81,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'حساءٌ إضافي وبصلٌ أخضر… ما زال ضيافةً مني.',
     ),
     speech(
-      { right: 3, y: 51, maxW: 42, tail: 'top-left' },
+      { right: 3, y: 51, maxW: 42, tail: 'top-right' },
       'At this rate, I’ll have to keep lending you umbrellas all winter.',
       'على هذا النحو سأضطر لإعارتك المظلات طوال الشتاء.',
     ),
@@ -113,7 +113,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع إضاءة الغروب للجسر الخشبي، لم يدرك أيٌّ منهما قرب موعد الفراق.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'Promise me we’ll watch the cherry blossoms from this exact bridge next spring.',
       'عدني أن نشاهد أزهار الكرز من هذا الجسر ذاته في الربيع القادم.',
     ),
@@ -166,7 +166,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند غسق عامٍ كامل، خطت جيون على رصيف محطة القطار قابضةً على رسالته المختومة.',
     ),
     speech(
-      { x: 2, y: 31, maxW: 36, tail: 'top-right' },
+      { x: 2, y: 24, maxW: 36, tail: 'top-right' },
       'Quarter to eight already… please still be lit when I reach the bridge!',
       'الساعة الثامنة إلا ربعاً… أرجو أن يكون الفانوس مضاءً حين أصل إلى الجسر!',
     ),
@@ -176,7 +176,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت مطر الربيع الخفيف وبتلات الكرز المبكرة، أسرعت نزولاً فوق التل المرصوف.',
     ),
     speech(
-      { right: 2, y: 42, maxW: 36, tail: 'top-left' },
+      { right: 2, y: 44, maxW: 36, tail: 'bottom-left' },
       'That warm orange glow ahead… Chodong Alley hasn’t changed a bit.',
       'ذلك الوهج البرتقالي الدافئ أمامي… لم يتغير زقاق الفوانيس قيد أنملة.',
     ),
@@ -234,12 +234,12 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي صباح الربيع التالي، زيّنا معاً سقف العربة الخشبي بفوانيس مرسومة بأزهار الكرز.',
     ),
     speech(
-      { x: 2, y: 52, maxW: 40, tail: 'top-right' },
+      { right: 2, y: 50, maxW: 40, tail: 'top-left' },
       'Careful on that stool, chef—if you drop my hand-painted lantern, you owe me double broth!',
       'احذر فوق المقعد أيها الطاهي… إن أسقطت فانوسي المرسوم فستدين لي بطبقين!',
     ),
     speech(
-      { right: 2, y: 52, maxW: 40, tail: 'top-left' },
+      { x: 2, y: 50, maxW: 40, tail: 'top-right' },
       'Deal—and look, your cherry branches look brighter than every lamp in the alley!',
       'اتفقنا… وانظري، أزهاركِ المرسومة أبهى من كل مصابيح الزقاق!',
     ),
@@ -329,7 +329,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع غسق منتصف الصيف، تزيّنت قناة زقاق الفوانيس بالصفصاف بينما رسمت جيون اليراعات فوق فانوس المهرجان.',
     ),
     speech(
-      { x: 2, y: 37, maxW: 36, tail: 'top-right' },
+      { x: 16, y: 22, maxW: 34, tail: 'bottom-right' },
       'One steaming bowl for the artist—those golden fireflies already look ready to fly!',
       'طبقٌ ساخن للرسامة… تبدو هذه اليراعات الذهبية كأنها توشك على التحليق بالفعل!',
     ),
@@ -349,7 +349,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'احذر يا سيوجون… سيبتل حذاؤك بالماء!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 40, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 40, tail: 'top-right' },
       'Got it! Not even the summer wind gets to steal our festival wish!',
       'أمسكتُ به! لن ندع حتى ريح الصيف تسرق أمنيتنا الليلة!',
     ),
@@ -393,7 +393,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وبعد انطفاء آخر شرارةٍ في السماء، رافقتهما اليراعات الذهبية عائدين في زقاق الفوانيس الهادئ.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { right: 4, y: 18, maxW: 38, tail: 'bottom-left' },
       'Remember when we were just two strangers hiding under one clear umbrella?',
       'أتذكر حين كنا مجرّد غريبين يحتميان تحت مظلةٍ شفافةٍ واحدة؟',
     ),

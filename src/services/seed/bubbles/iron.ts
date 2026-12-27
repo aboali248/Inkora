@@ -37,7 +37,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'ليس اليوم أيها السادة… هذه الزهرة ليست للبيع!',
     ),
     speech(
-      { x: 2, y: 45, maxW: 40, tail: 'top-right' },
+      { x: 2, y: 40, maxW: 38, tail: 'bottom-right' },
       'Seal the exits! Don’t let that clockmaker slip away with the prototype!',
       'أغلقوا المخارج! لا تدعوا صانعة الساعات تهرب بالاختراع!',
     ),
@@ -69,7 +69,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'وعبر عدسات النظارة النحاسية، حدّدت الخريطة السرية موقع البرج المركزي بدقة.',
     ),
     speech(
-      { right: 3, bottom: 2, maxW: 46, tail: 'top-left' },
+      { x: 52, bottom: 3, maxW: 44, tail: 'top-left' },
       'Hold on, Master… by sunrise, the whole city’s going to look up.',
       'اطمئن أيها المعلم… مع شروق الشمس، سترفع المدينة كلها رأسها نحو السماء.',
     ),
@@ -127,22 +127,22 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'انطلقت لينا راكضةً فوق القباب النحاسية اللامعة بينما شقّ نور الشمس غيوم البخار.',
     ),
     speech(
-      { x: 2, y: 31, maxW: 38, tail: 'top-right' },
+      { x: 2, y: 20, maxW: 38, tail: 'top-right' },
       'Too slow on the ground—let’s see your boots keep up over the skyline!',
       'أنتم بطيئون على الأرض… لنرَ إن كنتم تلاحقونني فوق السحب!',
     ),
     narr(
-      { x: 2, y: 44, maxW: 34 },
+      { x: 2, y: 40, maxW: 34 },
       'She caught a taut brass sky-tram cable and swung straight between twin airship beams.',
       'تعلّقت بكابل الترام النحاسي المشدود وتأرجحت ببراعة بين كشافي المناطيد.',
     ),
     speech(
-      { x: 2, y: 63, maxW: 38, tail: 'top-right' },
+      { x: 2, y: 54, maxW: 38, tail: 'top-right' },
       'Hold steady, Iron Petal—one clean leap onto the clocktower scaffolding!',
       'اثبتي يا بتلة الحديد… قفزةٌ واحدة نحو سقالات برج الساعة!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { x: 42, y: 68, maxW: 40, tail: 'bottom-left' },
       'Full throttle, helmsman!! Intercept that girl before she breaches the clockface!',
       'بأقصى سرعة أيها القبطان!! اعترضوا تلك الفتاة قبل أن تبلغ واجهة الساعة!',
     ),
@@ -222,7 +222,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'البرج كله يهتز بتناغمٍ مدهش… قفزةٌ أخيرة فقط نحو المحور الرئيسي!',
     ),
     speech(
-      { right: 2, y: 24, maxW: 44, tail: 'top-left' },
+      { right: 2, y: 24, maxW: 44, tail: 'top-right' },
       'Aim straight for the noon-crest, Lina! When the gears align, press it home!',
       'اتجهي مباشرةً نحو محور الظهيرة يا لينا! حين تصطف التروس اضغطي الزهرة بقوة!',
     ),
@@ -261,12 +261,12 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
   '/stories/iron-petal/images/12.webp': [
     narr(
-      { x: 2, y: 2, maxW: 34 },
+      { right: 2, y: 2, maxW: 38 },
       'Above the cleared golden horizon, civilian gliders and bright balloons sailed through the open Sky-Gates.',
       'فوق الأفق الذهبي الصافي، حلّقت الطائرات الشراعية والمناطيد بحرية عبر بوابات السماء المفتوحة.',
     ),
     speech(
-      { x: 42, y: 2, maxW: 34, tail: 'bottom-left' },
+      { x: 2, y: 18, maxW: 36, tail: 'bottom-right' },
       'Look at all those wings rising over the river… the whole city remembered how to dream!',
       'انظر إلى كل تلك الأجنحة فوق النهر… لقد تذكّرت المدينة بأكملها كيف تحلم!',
     ),
@@ -295,12 +295,12 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'لم يفتح أحدٌ تلك القبة الزجاجية القديمة منذ أن أغلقت النقابة القناة.',
     ),
     speech(
-      { x: 26, y: 43, maxW: 22, tail: 'bottom-right' },
+      { x: 28, y: 40, maxW: 22, tail: 'bottom-right' },
       'Miss Lina! I found this brass lotus key by the ivy gate!',
       'آنسة لينا! وجدت هذا المفتاح النحاسي عند البوابة!',
     ),
     speech(
-      { x: 52, y: 56, maxW: 28, tail: 'top-right' },
+      { right: 2, y: 54, maxW: 34, tail: 'top-left' },
       'Wait… those engraved petal-gears match my father’s blueprint!',
       'مهلاً… نقوش هذه البتلات تطابق مخطّط والدي تماماً!',
     ),
@@ -332,7 +332,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'انظري إلى جرار البذور المختومة وشعاره النباتي… لقد حفظ كل أزهار الوادي!',
     ),
     speech(
-      { x: 52, y: 55, maxW: 34, tail: 'top-right' },
+      { x: 52, y: 41, maxW: 28, tail: 'bottom-right' },
       'Master Gideon, look at the trunk—a recessed lotus socket for the Iron Petal!',
       'يا معلم غيديون، انظر إلى الجذع… تجويفٌ صُمِّم لبتلة الحديد!',
     ),
@@ -342,7 +342,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'وبدافع الفضول، تجمّع أطفال الحي وسكان القناة عند النوافذ الزجاجية المشرقة.',
     ),
     speech(
-      { right: 2, y: 69, maxW: 32, tail: 'bottom-left' },
+      { x: 58, y: 68, maxW: 36, tail: 'bottom-left' },
       'Who wants to help us wake up Aether City’s lost Sky-Garden?!',
       'من يرغب في مساعدتنا على إيقاظ حديقة السماء المنسية في مدينة الأثير؟!',
     ),
@@ -354,12 +354,12 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'طوال الصباح غرس الجيران شتلات الورد بينما لمّعت لينا مرايا الشمس النحاسية في الأعلى.',
     ),
     speech(
-      { x: 2, y: 34, maxW: 42, tail: 'top-right' },
+      { x: 2, y: 20, maxW: 30, tail: 'top-right' },
       'Hand up two more coiled springs, buddy—every mirror needs to shine like dawn!',
       'ناولني نابضين إضافيين يا بطل… يجب أن تلمع كل مرآةٍ كضوء الفجر!',
     ),
     speech(
-      { x: 42, y: 46, maxW: 30, tail: 'bottom-left' },
+      { x: 46, y: 44, maxW: 34, tail: 'bottom-left' },
       'Roof louvers unlocking now—watch the morning sun hit the prism leaves!!',
       'فتحات السقف تنفتح الآن… شاهدوا شمس الصباح تغمر الأوراق البلورية!!',
     ),
@@ -369,7 +369,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'تدفقت أشعة الذهب عبر القبة فأخذت الأغصان البلورية تهمس بالرنين.',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-right' },
+      { x: 2, bottom: 2, maxW: 40, tail: 'top-left' },
       'Every gear is aligned and every spring is tuned—go on, Lina, set the heart in place.',
       'اصطفّت كل التروس وانسجمت النوابض… هيا يا لينا، ضعي القلب في مكانه.',
     ),
@@ -401,7 +401,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'انظروا فوق الأسطح… الرذاذ الدافئ يبدّد آخر بقايا الدخان الرمادي!',
     ),
     speech(
-      { x: 2, y: 68, maxW: 38, tail: 'bottom-right' },
+      { x: 38, y: 68, maxW: 38, tail: 'bottom-right' },
       'Grandpa, look!! A golden clockwork butterfly landed right by our blooming window!',
       'جدي، انظر!! فراشةٌ ذهبية ميكانيكية تحلّق قرب نافذتنا المزهرة!',
     ),
@@ -418,17 +418,17 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'وبعد أسابيع، تعانقت الورود الوردية الحية مع شجرة الصفصاف النحاسية تحت قبة السماء المفتوحة.',
     ),
     speech(
-      { x: 3, y: 17, maxW: 40, tail: 'bottom-right' },
+      { x: 34, y: 33, maxW: 36, tail: 'bottom-left' },
       'Look at all those families strolling through the fountains—not a single locked gate left!',
       'انظروا إلى العائلات تتنزه قرب النوافير… لم تبقَ بوابةٌ مغلقة واحدة!',
     ),
     speech(
-      { x: 3, y: 33, maxW: 38, tail: 'bottom-right' },
+      { x: 2, y: 42, maxW: 28, tail: 'bottom-left' },
       'Will you teach me how to build clockwork butterflies next, Miss Lina?!',
       'هل ستعلمينني كيف أصنع الفراشات النحاسية الآن يا آنسة لينا؟!',
     ),
     speech(
-      { x: 3, bottom: 18, maxW: 42, tail: 'top-right' },
+      { x: 2, bottom: 17, maxW: 42, tail: 'top-right' },
       'First thing tomorrow, apprentice—this city still has a hundred bright inventions waiting!',
       'غداً في الصباح الباكر يا تلميذي… فهذه المدينة ما زال ينتظرها مئة اختراعٍ مشرق!',
     ),

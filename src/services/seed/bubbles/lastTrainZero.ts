@@ -25,7 +25,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'انفتحت الأبواب على محطةٍ رخامية لا وجود لها في أي خريطةٍ للمدينة.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { x: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'Platform Zero… and that clock hasn’t moved a second past midnight.',
       'رصيف الصفر… وتلك الساعة متوقفةٌ عند منتصف الليل لا تتحرك.',
     ),
@@ -69,12 +69,12 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'ثقبةٌ واحدة في التذكرة، ولن تحمل ثقل ذلك الصمت مرةً أخرى.',
     ),
     speech(
-      { right: 2, y: 36, maxW: 35, tail: 'bottom-left' },
+      { x: 56, y: 36, maxW: 42, tail: 'bottom-left' },
       'Erase it? No… if I forget how much it hurt, I’ll never pick up the phone.',
       'أمحوها؟ كلا… إن نسيت ألمها فلن أرفع الهاتف لأحادثها أبداً.',
     ),
     speech(
-      { x: 2, y: 72, maxW: 42, tail: 'top-right' },
+      { x: 14, y: 72, maxW: 42, tail: 'top-right' },
       'Wise choice, passenger. Take the stairs—before dawn closes Platform Zero.',
       'اختيارٌ حكيم أيها المسافر… اصعد الدرج سريعاً قبل أن يغلق الفجر رصيف الصفر.',
     ),
@@ -140,7 +140,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'وخلف كتف نادية، لمع انعكاس قطارٍ أخضر غريب على زجاج المقهى المشرق.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'The Phantom Express is calling her too… Tonight I’m riding 11:58 right beside you, Nadia.',
       'قطار منتصف الليل يناديها هي أيضاً… الليلة سأركب قطار 11:58 إلى جواركِ يا نادية.',
     ),
@@ -162,12 +162,12 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'وداخل قطار 11:58، غمر النور الأخضر العربة وانفتحت الأبواب على رصيف الصفر.',
     ),
     speech(
-      { right: 2, y: 55, maxW: 40, tail: 'top-left' },
+      { x: 2, y: 56, maxW: 40, tail: 'top-right' },
       'Hold my hand tight, Nadia—you don’t have to face this station alone anymore.',
       'أمسكي بيدي بقوة يا نادية… لن تواجهي هذه المحطة وحدكِ بعد اليوم.',
     ),
     speech(
-      { x: 2, y: 67, maxW: 38, tail: 'bottom-right' },
+      { x: 38, y: 67, maxW: 38, tail: 'bottom-right' },
       'Returning willingly to Platform Zero, Zain? Rarely does a passenger come back for someone else.',
       'تعود إلى رصيف الصفر بمحض إرادتك يا زين؟ نادراً ما يعود مسافرٌ من أجل غيره.',
     ),
@@ -189,12 +189,12 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'أبي… يلوّح لنا تماماً كما في ذلك الصيف الذي شاهدنا فيه الشروق معاً…',
     ),
     speech(
-      { x: 52, y: 2, maxW: 30, tail: 'bottom-right' },
+      { x: 52, y: 2, maxW: 30, tail: 'bottom-left' },
       'If I board this train, I lose that sunlit smile too… don’t I?',
       'إن صعدت إلى هذا القطار، فسأفقد تلك الابتسامة المشرقة أيضاً… أليس كذلك؟',
     ),
     speech(
-      { right: 2, y: 38, maxW: 42, tail: 'top-left' },
+      { right: 2, y: 38, maxW: 42, tail: 'top-right' },
       'He wouldn’t want us frozen at midnight, Nadia. We carry his mornings forward together.',
       'لم يكن ليرضى أن نبقى عالقين عند منتصف الليل يا نادية… سنحمل صباحاته معنا نحو الغد.',
     ),
@@ -258,7 +258,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'موعدنا على هذا الرصيف كل شهرٍ من الآن فصاعداً… اتفقنا؟',
     ),
     speech(
-      { right: 2, bottom: 16, maxW: 42, tail: 'top-left' },
+      { right: 2, bottom: 16, maxW: 42, tail: 'top-right' },
       'Deal! Wait—listen closely to the wooden rail… Dad’s silver watch is ticking again!',
       'اتفقنا! مهلاً… أصغِ جيداً فوق الدرابزين الخشبي… ساعة أبي الفضية عادت تدق من جديد!',
     ),
@@ -297,7 +297,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي عيني العازف العجوز انعكست أضواء قطار رصيف الصفر الخضراء.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 46, tail: 'top-left' },
+      { x: 50, bottom: 2, maxW: 48, tail: 'top-left' },
       'He’s carrying a regret he thinks nobody understands… Let’s sit beside him before the doors open.',
       'إنه يحمل ندماً يظن أن لا أحد يفهمه… لنجلس إلى جواره قبل أن تفتح أبواب القطار.',
     ),
@@ -324,7 +324,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي زجاج العربة تجلّت تلك الليلة الماطرة قبل ثلاثين عاماً حين جمّده خوف المسرح أمام القاعة.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'I locked my violin away that night… If I board this train, I’ll finally forget how much I failed.',
       'أغلقت صندوق كماني تلك الليلة… إن صعدت هذا القطار فسأنسى أخيراً مرارة فشلي.',
     ),
@@ -373,7 +373,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'أبدعت يا أستاذ!! هذا أجمل حفلٍ سمعته هذه المحطة على الإطلاق!',
     ),
     speech(
-      { x: 2, y: 40, maxW: 42, tail: 'top-right' },
+      { right: 2, y: 40, maxW: 44, tail: 'top-right' },
       'You see? People didn’t need perfection—they just needed to hear your heart.',
       'أرأيت؟ لم يكن الناس ينتظرون الكمال… بل كانوا ينتظرون أن يسمعوا قلبك.',
     ),
@@ -388,7 +388,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'وعلى امتداد السكة المضاءة بالهلال، رفعت المحصّلة قبعتها بتحيةٍ هادئة من شرفة القطار المغادر.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'Another heart returned safely to daylight… until the next midnight chime.',
       'قلبٌ آخر عاد بسلامٍ إلى نور النهار… إلى لقاءٍ عند منتصف ليلٍ آخر.',
     ),
@@ -405,12 +405,12 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'مقعدان في الصف الأول لحفل الأستاذ الخريفي الجمعة القادمة… لا أطيق الانتظار!',
     ),
     speech(
-      { x: 2, y: 51, maxW: 36, tail: 'bottom-right' },
+      { x: 14, y: 51, maxW: 36, tail: 'bottom-right' },
       'Funny how one missed train brought us back to every morning that mattered.',
       'غريبٌ كيف أعادنا قطارٌ واحد فات موعده إلى كل صباحٍ يستحق أن يُعاش.',
     ),
     speech(
-      { right: 2, bottom: 16, maxW: 40, tail: 'top-left' },
+      { right: 2, bottom: 16, maxW: 40, tail: 'top-right' },
       'Come on, slowpoke—coffee at our sunny window table is on me today!',
       'أسرع يا أخي… قهوة الصباح عند نافذتنا المشمسة على حسابي اليوم!',
     ),
@@ -444,7 +444,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي الاستراحة داخل البهو الزجاجي، لمح زين ونادية رسّامةً شابةً تجلس وحيدةً تحضن لوحةً غير مكتملة.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 42, tail: 'top-left' },
+      { x: 54, bottom: 2, maxW: 44, tail: 'top-left' },
       'Wait, Zain—look at her lap… that’s a glowing silver ticket to Platform Zero!',
       'مهلاً يا زين… انظر إلى حجرها… تلك تذكرةٌ فضية متوهّجة إلى رصيف الصفر!',
     ),
@@ -456,7 +456,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند رصيف النهر المضاء بالهلال، تسلل الضباب الأخضر فوق السكة مع اقتراب قطار منتصف الليل.',
     ),
     speech(
-      { x: 2, y: 19, maxW: 42, tail: 'top-right' },
+      { x: 24, y: 19, maxW: 42, tail: 'top-right' },
       'Nobody liked my paintings… maybe it’s easier to board this train and forget I ever held a brush.',
       'لم يلتفت أحدٌ إلى لوحاتي… ربما الأسهل أن أصعد هذا القطار وأنسى أنني حملتُ ريشةً يوماً.',
     ),
@@ -471,7 +471,7 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع عزف الأستاذ الهادئ، بدّدت اليراعات الذهبية الضباب الأخضر كله.',
     ),
     speech(
-      { right: 2, y: 68, maxW: 46, tail: 'bottom-left' },
+      { x: 38, y: 68, maxW: 46, tail: 'bottom-left' },
       'You’re right… I don’t want to forget my dream—I want to finish this painting at sunrise!',
       'معكما حق… لا أريد نسيان حلمي، بل أريد إنهاء هذه اللوحة عند شروق الشمس!',
     ),
@@ -488,17 +488,17 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع فجرٍ ورديٍّ مشرق، تألقت أشجار القيقب على ضفة النهر بينما عبرت قطارات الصباح الجسر المضيء.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { right: 2, y: 2, maxW: 38, tail: 'bottom-right' },
       'My gallery invited me to display the finished bridge painting next week—thank you all!',
       'دعاني المعرض لعرض لوحة الجسر المكتملة الأسبوع القادم… شكراً لكم جميعاً!',
     ),
     speech(
-      { x: 2, y: 21, maxW: 38, tail: 'bottom-right' },
+      { x: 22, y: 24, maxW: 36, tail: 'bottom-right' },
       'And we’ll be right there cheering in the front row—just like last night!',
       'وسنكون هناك نحيّيكِ في الصف الأول… تماماً كما فعلنا ليلة أمس!',
     ),
     speech(
-      { x: 2, y: 46, maxW: 34, tail: 'bottom-right' },
+      { x: 6, y: 46, maxW: 34, tail: 'bottom-right' },
       'Platform Zero doesn’t erase hearts—it reminds us why daylight is worth choosing.',
       'رصيف الصفر لا يمحو القلوب… بل يذكّرنا لماذا يستحق نور النهار أن نختاره.',
     ),

@@ -10,7 +10,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'في كل صباحٍ تحت بحر المرجان، كان مروان يسبح بين المدن الغارقة ليوصّل الرسائل الزجاجية.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 42, tail: 'bottom-left' },
+      { x: 52, y: 2, maxW: 44, tail: 'bottom-left' },
       'Morning, Pearl Market! Three kelp-sealed parcels and two tide-charts right on schedule!',
       'صباح الخير يا سوق اللؤلؤ! ثلاث رسائل مختومة وخريطتا مدٍّ في الموعد تماماً!',
     ),
@@ -37,7 +37,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'كانت تيارات الشتاء تعصف بالخندق العميق… أقوى من أن يواجهها غواصٌ وحده.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 40, tail: 'bottom-left' },
+      { x: 2, y: 22, maxW: 44, tail: 'bottom-right' },
       'The undertow is pulling me backward… hold tight to the mail satchel!',
       'التيار السفلي يجرفني إلى الخلف… تشبّث بحقيبة البريد بقوة!',
     ),
@@ -69,12 +69,12 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'وصلت أخيراً! رصيف الميناء أمامي مباشرةً!',
     ),
     speech(
-      { right: 2, y: 57, maxW: 40, tail: 'top-left' },
+      { x: 2, y: 56, maxW: 44, tail: 'top-right' },
       'Fifty years late, sir… a bottled letter from your old shipmate!',
       'متأخرةٌ خمسين عاماً يا سيدي… رسالةٌ في زجاجة من رفيق سفينتك القديم!',
     ),
     speech(
-      { right: 2, y: 73, maxW: 40, tail: 'bottom-left' },
+      { right: 2, y: 73, maxW: 40, tail: 'top-left' },
       '“Keep the harbor bell shining until we meet again…” He never forgot.',
       '«أبقِ جرس الميناء لامعاً حتى نلتقي مجدداً…» لم ينسَ وعده قط.',
     ),
@@ -96,7 +96,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'انظر إلى الأفق! حتى المحيط نفسه سمع رنين جرسنا!',
     ),
     speech(
-      { x: 2, y: 63, maxW: 44, tail: 'bottom-right' },
+      { x: 6, y: 56, maxW: 44, tail: 'bottom-right' },
       'Rest well tonight, Keeper—I’ve got another hundred letters waiting beneath the waves!',
       'تصبح على خير أيها الحارس… أمامي مئة رسالةٍ أخرى تنتظر تحت الأمواج!',
     ),
@@ -120,7 +120,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'في ظهيرة اليوم التالي بوادي المرجان، لوّحت سلحفاةٌ ذهبية صغيرة لمروان لتجذب انتباهه.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { x: 42, y: 2, maxW: 40, tail: 'bottom-left' },
       'What did you find inside that purple anemone, little turtle?',
       'ماذا وجدتِ داخل شقائق النعمان البنفسجية هذه أيتها السلحفاة الصغيرة؟',
     ),
@@ -179,7 +179,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'فرح الأخطبوط بالرنين وسلّم المفتاح البلوري.',
     ),
     speech(
-      { x: 2, y: 24, maxW: 36, tail: 'top-right' },
+      { right: 2, y: 25, maxW: 40, tail: 'top-right' },
       'Pleasure doing business with you, friend—enjoy your new bell!',
       'سعدت بالتبادل معك أيها الصديق… استمتع بجرسك الجديد!',
     ),
@@ -216,7 +216,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'أربعون شتاءً تحت الأمواج، وما زال يعزف لحنها المفضل من دون أن يفقد نغمةً واحدة!',
     ),
     speech(
-      { right: 2, y: 42, maxW: 38, tail: 'top-left' },
+      { right: 2, y: 48, maxW: 38, tail: 'top-left' },
       'Look at the seawall, sir—the whole harbor came out to listen!',
       'انظر إلى السور البحري يا سيدي… أهل الميناء بأكملهم خرجوا للاستماع!',
     ),
@@ -238,7 +238,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي تلك الليلة المرصّعة بالنجوم، عاد مروان تحت الأمواج بحقيبةٍ جديدة من الرسائل المضيئة.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 42, tail: 'bottom-left' },
+      { x: 48, y: 2, maxW: 42, tail: 'bottom-left' },
       'Ready to guide my night route again, little golden turtle? Pearl Town never sleeps!',
       'أمستعدةٌ لإرشادي في جولة الليل مجدداً أيتها السلحفاة الذهبية؟ مدينة اللؤلؤ لا تنام!',
     ),
@@ -272,7 +272,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'من دون نور القبة، سيتيه كل ساعي بريدٍ في تيارات الليل!',
     ),
     speech(
-      { x: 2, y: 39, maxW: 42, tail: 'top-right' },
+      { x: 30, y: 38, maxW: 40, tail: 'top-right' },
       'Send word to Marwan—only someone who knows the surface lighthouse can help!',
       'أرسلوا نداءً عاجلاً إلى مروان… وحده من يعرف منارة السطح يستطيع مساعدتنا!',
     ),
@@ -287,7 +287,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'تصدّعت عدسة قبة اللؤلؤ؟! هيا أيتها السلحفاة… نصعد فوراً إلى حارس المنارة!',
     ),
     speech(
-      { right: 2, y: 51, maxW: 36, tail: 'bottom-left' },
+      { right: 2, y: 51, maxW: 36, tail: 'bottom-right' },
       'Take my spare brass prism-lens, Marwan—the sea and sky share one light tonight!',
       'خذ عدستي المنشورية الاحتياطية يا مروان… البحر والسماء يتقاسمان نوراً واحداً الليلة!',
     ),
@@ -363,12 +363,12 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'تحيةٌ كبرى لساعي بريد الشعاب المرجانية!',
     ),
     speech(
-      { x: 4, bottom: 2, maxW: 40, tail: 'top-right' },
+      { x: 4, bottom: 2, maxW: 40, tail: 'top-left' },
       'A whole basket of fresh dawn letters, Keeper—and the whole sea is bright again!',
       'سلةٌ كاملة من رسائل الفجر يا سيدي… وقد عاد البحر كله مضيئاً!',
     ),
     speech(
-      { right: 4, bottom: 2, maxW: 40, tail: 'top-left' },
+      { right: 4, bottom: 2, maxW: 40, tail: 'top-right' },
       'Wear this coral-star badge proudly, Marwan—keeper of every promise beneath the waves.',
       'ضع شارة نجم المرجان هذه بفخرٍ يا مروان… حارس كل وعدٍ تحت الأمواج.',
     ),
@@ -380,12 +380,12 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'عند الفجر الذهبي أشرقت منارة الجرف وأعماق البحر بنورٍ واحد.',
     ),
     speech(
-      { x: 40, y: 2, maxW: 36, tail: 'bottom-left' },
+      { x: 32, y: 2, maxW: 36, tail: 'bottom-left' },
       'Morning tides are clear—ready for a hundred more journeys, friends?!',
       'التيارات هادئة هذا الصباح… أمستعدون لمئة رحلةٍ جديدة يا أصدقائي؟!',
     ),
     speech(
-      { right: 2, y: 36, maxW: 28, tail: 'bottom-left' },
+      { x: 40, y: 26, maxW: 30, tail: 'bottom-left' },
       'Full swim ahead, Starlight Whale!',
       'انطلاقاً يا حوت النجوم!',
     ),
@@ -419,12 +419,12 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'وداخل حديقة الأصداف المغنّية، كبّلت أعشاب البحر الأصداف اللؤلؤية الضخمة أمام أنظار صغير حوت النجوم الحزين.',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-right' },
+      { x: 2, bottom: 2, maxW: 44, tail: 'top-left' },
       'No wonder the reef lullaby went quiet—these giant singing shells are trapped under storm kelp!',
       'لا عجب أن تهويدة الشعاب قد خفتت… فهذه الأصداف المغنّية محاصرةٌ تحت أعشاب العاصفة!',
     ),
     speech(
-      { x: 52, bottom: 2, maxW: 44, tail: 'top-right' },
+      { x: 52, bottom: 2, maxW: 44, tail: 'top-left' },
       'Heave together, octopus buddy—one last vine and the whole garden starts singing again!',
       'شدّ معنا أيها الأخطبوط الصديق… خيطٌ أخير وستعود الحديقة كلها إلى الغناء!',
     ),
@@ -436,7 +436,7 @@ export const CORAL_POSTMAN_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع تحرّرها، ملأت الأصداف المغنّية البحر بألحانٍ مضيئة فانساب حوت النجوم وصغيره بسعادة!',
     ),
     speech(
-      { x: 2, y: 20, maxW: 44, tail: 'top-right' },
+      { x: 26, y: 20, maxW: 44, tail: 'top-right' },
       'Listen to them harmonize across Pearl Town—we have to share one shell-song with the surface!',
       'اسمعوا هذا الانسجام فوق مدينة اللؤلؤ… لا بد أن نشارك لحن صدفةٍ واحدة مع أهل السطح!',
     ),

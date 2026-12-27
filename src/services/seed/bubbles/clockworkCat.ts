@@ -74,7 +74,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'كل نابضٍ وجرسٍ وصفارةٍ مفقودة… مرتّبةٌ هنا بدقة صانع ساعاتٍ بارع!',
     ),
     speech(
-      { x: 2, y: 48, maxW: 52, tail: 'top-right' },
+      { x: 2, y: 48, maxW: 46, tail: 'top-left' },
       'That’s Master Goro’s unfinished chime heart… you were trying to finish his song?!',
       'هذا قلب رنين المعلم غورو الذي لم يكتمل… أكنتِ تحاولين إتمام لحنه؟!',
     ),
@@ -84,7 +84,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'بقيت نغمةٌ نحاسية واحدة فقط… ثم توقّف مفتاح نابضها عن الدوران.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'Easy now, partner. Let’s wind you back up—and ring it for the whole town!',
       'اهدئي يا رفيقتي… دعيني أدير مفتاحكِ مجدداً، لنُسمع اللحن للمدينة بأسرها!',
     ),
@@ -101,7 +101,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'اسمعوا! بعد عشرين عاماً من الصمت، عاد برج الساعة العظيم يغني من جديد!',
     ),
     speech(
-      { right: 2, y: 46, maxW: 40, tail: 'bottom-left' },
+      { right: 2, y: 44, maxW: 40, tail: 'bottom-right' },
       'That’s Master Goro’s old song! Who on earth fixed the tower?!',
       'إنه لحن المعلم غورو القديم! من الذي أصلح البرج يا ترى؟!',
     ),
@@ -125,7 +125,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'في مساءٍ بعد شهرٍ واحد، توقّفت جميع الساعات والمصابيح والأجراس في ساحة الجرس في اللحظة ذاتها.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 36, tail: 'bottom-left' },
+      { right: 2, y: 2, maxW: 36, tail: 'bottom-right' },
       'Look at the grand tower—not a single hand is moving!',
       'انظروا إلى البرج العظيم… لم يعد عقربٌ واحد يتحرك فيه!',
     ),
@@ -199,7 +199,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'وقفزت ميكا برشاقة بين التروس لتعيد الثقل البلوري إلى مساره.',
     ),
     speech(
-      { right: 2, y: 50, maxW: 33, tail: 'top-left' },
+      { right: 2, y: 50, maxW: 33, tail: 'bottom-left' },
       'Bullseye! Now let’s lift these silver roots without snapping a single strand!',
       'أحسنتِ يا ميكا! والآن لنرفع هذه الجذور الفضية برفقٍ دون أن نؤذي خيطاً واحداً!',
     ),
@@ -241,7 +241,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'النافورة! المصابيح! وحتى رنين البرج بات أدفأ من أي وقتٍ مضى!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { x: 52, bottom: 2, maxW: 46, tail: 'top-left' },
       'By decree of the Mayor, Sora and Miss Mika are officially Chief Keepers of Sunbell Time!',
       'بمرسومٍ من العمدة، يُعيّن سورا والآنسة ميكا رسمياً حارسين لوقت ساحة الجرس!',
     ),
@@ -297,7 +297,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'مهلاً… ذاك أحد طيور المعلم غورو النحاسية القديمة! لماذا يرتجف جناحه الأيسر؟!',
     ),
     speech(
-      { right: 2, y: 52, maxW: 38, tail: 'bottom-left' },
+      { x: 58, y: 52, maxW: 38, tail: 'bottom-left' },
       'Ring the shiny tuning-bell softly, Mika—he loves anything that sparkles!',
       'حرّكي الجرس النحاسي برفقٍ يا ميكا… إنه ينجذب لكل شيءٍ لامع!',
     ),
@@ -319,7 +319,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'التقطته من دون أي خدش! وانظر إلى هذا المفصل الصدئ في جناحك الأيسر…',
     ),
     speech(
-      { x: 52, y: 49, maxW: 30, tail: 'top-left' },
+      { x: 46, y: 50, maxW: 34, tail: 'top-right' },
       'Two drops of warm oil—good as brand new! Ready to fly with us?',
       'قطرتان من الزيت الدافئ… وعدتَ جديداً تماماً! أمستعدٌّ للطيران معنا؟',
     ),
@@ -412,7 +412,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'هرعت ميكا صعوداً، فلمحت فراشاتٍ نحاسيةً تحوم حول تروسٍ مفككة.',
     ),
     speech(
-      { right: 2, y: 68, maxW: 44, tail: 'bottom-left' },
+      { x: 48, y: 68, maxW: 48, tail: 'bottom-left' },
       'Whoa—look inside the lantern glass! A miniature bronze sailor automaton right at the lens wheel!',
       'يا للعجب… انظروا داخل قبة المنارة! ثمة بحّارٌ برونزي آلي صغير يمسك بعجلة العدسة!',
     ),
@@ -434,7 +434,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'التقط تلك البراغي النحاسية الصغيرة أيها الطائر… لن نترك قطعةً واحدةً ناقصة!',
     ),
     speech(
-      { x: 2, y: 51, maxW: 36, tail: 'top-right' },
+      { x: 2, y: 51, maxW: 36, tail: 'top-left' },
       'Master Goro’s spare sun-gear fits the sailor’s heart!',
       'ترس المعلم غورو الاحتياطي يطابق قلب البحّار تماماً!',
     ),
@@ -444,7 +444,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'دورةٌ رقيقة للمفتاح الذهبي… فاشتعل نورٌ زمردي حيّ في عيني البحّار النحاسي!',
     ),
     speech(
-      { x: 2, y: 65, maxW: 38, tail: 'bottom-right' },
+      { x: 2, y: 65, maxW: 38, tail: 'bottom-left' },
       'Look at him salute! Captain Brass is back on watch at the helm!',
       'انظروا إليه وهو يؤدّي التحية! القبطان النحاسي عاد إلى نوبته عند الدفّة!',
     ),
@@ -476,7 +476,7 @@ export const CLOCKWORK_CAT_BUBBLES: Record<string, StoryBubble[]> = {
       'حتى الفأر النحاسي الصغير صعد ليصفّق لقبطاننا البارع!',
     ),
     speech(
-      { right: 2, y: 67, maxW: 34, tail: 'bottom-left' },
+      { right: 2, y: 65, maxW: 36, tail: 'bottom-left' },
       'Rainbow light across every pane—Master Goro would be beaming from ear to ear!',
       'أطياف قوس قزح تملأ كل زجاج… لا بد أن المعلم غورو فخورٌ بنا الليلة!',
     ),
