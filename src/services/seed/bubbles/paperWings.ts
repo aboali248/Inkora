@@ -135,7 +135,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'أضلاع خيزران مقوّاة ودفّة ذيلٍ نحاسية… ستنعطف الآن بضعف رشاقتها السابقة!',
     ),
     speech(
-      { right: 2, y: 39, maxW: 44, tail: 'top-left' },
+      { x: 52, y: 39, maxW: 44, tail: 'top-left' },
       'Take my old sea compass, Kai. Iron engines fight the wind—a true sailor listens to it.',
       'خذي بوصلتي البحرية القديمة يا كاي. المحركات الحديدية تصارع الريح… أما البحار الحق فيصغي إليها.',
     ),
@@ -211,7 +211,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند ذلك الغروب، امتلأت السماء الذهبية بمئات الطائرات الورقية بينما انسحب منطاد النقابة بعيداً في الأفق.',
     ),
     speech(
-      { right: 2, y: 31, maxW: 40, tail: 'bottom-left' },
+      { right: 2, y: 31, maxW: 40, tail: 'bottom-right' },
       'You listened to the wind, Kai—and now the whole coast wants to learn your craft!',
       'لقد أصغيتِ للريح يا كاي… والآن يريد الساحل بأكمله أن يتعلم فنكِ!',
     ),
@@ -221,7 +221,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'علّمينا الطيران الآن يا كاي! لقد صنعنا أجنحة خيزران خاصة بنا!',
     ),
     speech(
-      { right: 2, bottom: 16, maxW: 40, tail: 'top-left' },
+      { x: 56, bottom: 16, maxW: 40, tail: 'top-left' },
       'Line up along the cliff, recruits—first lesson starts at sunrise!',
       'اصطفوا على حافة الجرف أيها المتدربون… الدرس الأول يبدأ مع شروق الشمس!',
     ),
@@ -240,7 +240,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي كل صباحٍ مشرق فوق جرف الطواحين، كانت كاي تدرّب أطفال الساحل على ركوب النسيم بأجنحة الخيزران.',
     ),
     speech(
-      { x: 43, y: 2, maxW: 32, tail: 'bottom-left' },
+      { x: 44, y: 2, maxW: 32, tail: 'bottom-right' },
       'Keep your rudders steady, recruits—feel the wind before you leap!',
       'أبقوا الدفّة ثابتةً أيها المتدربون… أشعروا باتجاه الريح قبل القفز!',
     ),
@@ -277,7 +277,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'أمسك بيدي أيها القبطان… لا تدع العاصفة تجرفك عن السور!',
     ),
     speech(
-      { right: 2, y: 46, maxW: 38, tail: 'top-left' },
+      { x: 48, y: 46, maxW: 48, tail: 'top-left' },
       'Flare’s up! Swoop in formation, team—catch those guide lines and steady the tail!',
       'انطلقت الشعلة! حلّقوا بتشكيلٍ متماسك يا أبطال… التقطوا حبال التوجيه وثبّتوا الذيل!',
     ),
@@ -336,7 +336,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'انظروا كم أصبحت خفيفةً على الريح الآن… بلا أي دخان فحمٍ أسود يعكّر السماء!',
     ),
     speech(
-      { x: 2, y: 51, maxW: 34, tail: 'bottom-right' },
+      { x: 14, y: 56, maxW: 36, tail: 'bottom-right' },
       'Keep tight in V-formation, squadron! First route across the open sea!',
       'حافظوا على تشكيلكم يا فريق السحاب! أول رحلةٍ مشتركة فوق البحر المفتوح!',
     ),
@@ -360,7 +360,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'في فجرٍ عليل، راحت كاي ومتدربو السحاب يحمّلون حقائب البريد أسفل المنطاد ذي الأجنحة الحريرية.',
     ),
     speech(
-      { x: 2, y: 27, maxW: 38, tail: 'top-right' },
+      { x: 16, y: 26, maxW: 38, tail: 'top-right' },
       'Tie those ribbon parcels tight, team—first coastal post takes off in ten minutes!',
       'اربطوا الطرود بإحكام يا أبطال… أول رحلة بريدٍ ساحلية تنطلق خلال عشر دقائق!',
     ),
@@ -370,7 +370,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'مهلاً… طائر نورسٍ أسقط للتو طائرة خيزرانٍ ورقية صغيرة مربوطة بشريطٍ أزرق!',
     ),
     speech(
-      { right: 2, y: 52, maxW: 42, tail: 'top-left' },
+      { right: 2, y: 52, maxW: 42, tail: 'top-right' },
       'By my compass—this shows Lost Emerald Island past the eastern mist! Their bridge broke years ago!',
       'بحق بوصلتي… هذا الرسم يشير إلى الجزيرة الزمردية المفقودة خلف الضباب الشرقي!',
     ),
@@ -397,7 +397,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'لم تجرؤ سفينةٌ حديدية من قبل على دخول هذا الضباب الفضي… ثبّتوا أجنحتكم يا رفاق!',
     ),
     speech(
-      { right: 2, y: 35, maxW: 40, tail: 'bottom-left' },
+      { x: 38, y: 35, maxW: 44, tail: 'bottom-left' },
       'Follow my amber signal-lamp, Kai! Can you spot an open wind-channel below the fog?!',
       'اتبعي مصباح الإشارة الذهبي يا كاي! هل ترين ممراً هوائياً مفتوحاً أسفل الضباب؟!',
     ),
@@ -412,7 +412,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وفجأة انقشع الستار الفضي ليكشف عن جروفٍ زمردية وأقواس بحرية وقريةٍ بيضاء مشمسة!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { x: 42, bottom: 2, maxW: 48, tail: 'top-left' },
       'We found them, Captain!! Look at their broken wooden pier—bring the airship right through!',
       'وجدناهم أيها القبطان!! انظر إلى رصيفهم المتهدم… أدخل المنطاد خلفنا مباشرةً!',
     ),
@@ -424,12 +424,12 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'هبطت كاي بدورانٍ رشيق فوق المدرّجات البيضاء وسط هتاف القرويين وتلويح الأوشحة الزرقاء.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 34, tail: 'bottom-left' },
+      { right: 2, y: 2, maxW: 34, tail: 'bottom-right' },
       'Someone finally saw our message-kites!! Welcome to Emerald Island!!',
       'أخيراً شاهد أحدٌ طائراتنا الورقية!! أهلاً بكِ في الجزيرة الزمردية!!',
     ),
     speech(
-      { x: 2, y: 57, maxW: 42, tail: 'top-right' },
+      { x: 2, y: 59, maxW: 44, tail: 'top-left' },
       'A seagull carried your blue-ribbon kite to our harbor—your message worked!',
       'حمل طائر نورسٍ طائرتكِ ذات الشريط الأزرق إلى مينائنا… لقد نجحت رسالتكِ!',
     ),
@@ -439,12 +439,12 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي الأعلى هبط المنطاد المجنّح فوق الخليج منزلاً صناديق الدواء والأدوات والبريد.',
     ),
     speech(
-      { x: 34, y: 73, maxW: 36, tail: 'bottom-left' },
+      { x: 14, y: 72, maxW: 34, tail: 'bottom-left' },
       'After ten lonely winters behind the fog, our two harbors are neighbors again!',
       'بعد عشر سنواتٍ خلف الضباب، عاد ميناؤنا جارين وصديقين من جديد!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 38, tail: 'top-left' },
+      { x: 54, bottom: 2, maxW: 44, tail: 'top-left' },
       'You fold bamboo spars even tighter than we do—wait until you try real glider wings!',
       'أنتم تصنعون أضلاع الخيزران ببراعةٍ مذهلة… انتظروا حتى تجرّبوا أجنحة الطيران!',
     ),
@@ -461,12 +461,12 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'مع هذه الشعلة الذهبية وصفّ العوامات، لن يعزل الضباب الجزيرة الزمردية أبداً!',
     ),
     speech(
-      { x: 4, y: 40, maxW: 38, tail: 'bottom-right' },
+      { right: 3, y: 37, maxW: 40, tail: 'bottom-left' },
       'Buckles snug, silk taut—feel the breeze lifting you?',
       'الأحزمة محكمة والحرير مشدود… أتشعرين بالنسيم يرفعكِ؟',
     ),
     speech(
-      { x: 4, y: 53, maxW: 38, tail: 'top-right' },
+      { x: 3, y: 50, maxW: 38, tail: 'top-right' },
       'I’m ready, Kai!! Let’s fly through the sea-arch!',
       'أنا مستعدةٌ يا كاي!! لنحلّق عبر قوس البحر الفيروزي!',
     ),
@@ -488,17 +488,17 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الغروب الذهبي، أضاء جرف الطواحين والجزيرة الزمردية فوق بحرٍ واحد.',
     ),
     speech(
-      { right: 2, y: 28, maxW: 36, tail: 'bottom-left' },
+      { x: 36, y: 20, maxW: 34, tail: 'bottom-right' },
       'Look—our squadron and winged airship are carrying shared mail home!',
       'انظري… سربنا والمنطاد المجنّح يحملان أول بريدٍ مشترك بين الجزيرتين!',
     ),
     speech(
-      { x: 2, y: 36, maxW: 34, tail: 'bottom-right' },
+      { x: 2, y: 36, maxW: 36, tail: 'bottom-right' },
       'Tomorrow we chart the southern reefs—ready to be our newest sky-courier?!',
       'غداً نرسم خريطة الجزر الجنوبية… أمستعدةٌ لتكوني أحدث ساعية سحابٍ معنا؟!',
     ),
     speech(
-      { right: 2, bottom: 30, maxW: 38, tail: 'top-left' },
+      { right: 2, y: 35, maxW: 34, tail: 'bottom-right' },
       'Lead the way, Kai—no horizon is too far for paper wings!',
       'تقدّمينا يا كاي… فلا أفقٌ بعيدٌ على أجنحة الورق!',
     ),

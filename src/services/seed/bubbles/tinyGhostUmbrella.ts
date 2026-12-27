@@ -42,7 +42,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'تقدّمي للأمام! معبدي فوق التل يقع خلف مملكة الفطائر الساخنة مباشرةً!',
     ),
     speech(
-      { x: 2, y: 42, maxW: 38, tail: 'bottom-right' },
+      { x: 2, y: 42, maxW: 38, tail: 'top-right' },
       'Hold on—are we escorting a lost warrior home or going on a snack tour?',
       'مهلاً… أُنرافق محارباً تائهاً إلى بيته أم خرجنا في جولةٍ للحلويات؟',
     ),
@@ -52,7 +52,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'يا للروعة… فطائر ذهبية ساخنة! لا يستطيع المحارب السير بروحٍ جائعة!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 48, tail: 'top-right' },
+      { x: 48, bottom: 2, maxW: 50, tail: 'top-left' },
       'Two sweet buns, please—uh, yes, I’m talking to my shoes, thank you!',
       'فطيرتان من فضلكِ… نعم، أنا أحدث حذائي فحسب، شكراً جزيلاً!',
     ),
@@ -74,7 +74,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'كوتارو!! لقد عدت! بحثنا عنك عند كل بركة ماءٍ في الجبل!',
     ),
     speech(
-      { right: 2, y: 64, maxW: 38, tail: 'bottom-left' },
+      { x: 36, y: 64, maxW: 38, tail: 'bottom-left' },
       'Our deepest gratitude, kind girl in the yellow coat—may clear skies follow you!',
       'جزيل شكرنا لكِ أيتها الفتاة الطيبة ذات المعطف الأصفر… لترافقكِ السماء الصافية دوماً!',
     ),
@@ -96,7 +96,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'وداعاً يا حارسة المظلة الصفراء الطويلة! ولا تنسي تناول الفطائر الساخنة!',
     ),
     speech(
-      { right: 2, y: 51, maxW: 42, tail: 'top-left' },
+      { x: 42, y: 48, maxW: 44, tail: 'top-left' },
       'Stay out of the puddles next time, little samurai!',
       'ابتعد عن برك الماء في المرّة القادمة أيها الساموراي الصغير!',
     ),
@@ -120,7 +120,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'في مساءٍ صيفي ممطر بعد أسابيع، أضاءت تعليقة الخوذة الذهبية على مظلة نور فجأةً!',
     ),
     speech(
-      { right: 2, y: 46, maxW: 42, tail: 'top-left' },
+      { x: 44, y: 45, maxW: 44, tail: 'top-left' },
       'Whoa—it’s ringing like a tiny bell! Wait… is someone calling me from the hilltop?',
       'يا للعجب… إنها ترنّ كجرسٍ صغير! مهلاً… أيناديني أحدٌ من فوق التل؟',
     ),
@@ -184,7 +184,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت سقف المعبد الخشبي الدافئ، علّمت نور عشرين شبحاً ضاحكاً كيفية طيّ بتلات اللوتس الورقية.',
     ),
     speech(
-      { x: 2, y: 56, maxW: 44, tail: 'top-right' },
+      { x: 2, y: 56, maxW: 44, tail: 'top-left' },
       'Fold all four corners toward the center—hey, who put a pink lotus on their head like a hat?!',
       'اطووا الزوايا الأربع نحو المنتصف… مهلاً، من وضع زهرة اللوتس فوق رأسه كقبعة؟!',
     ),
@@ -277,7 +277,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'حين نثر أول ثلجٍ هادئ رذاذه فوق الزقاق الجبلي، رنّت تعليقتا مظلة نور بضياءٍ دافئ.',
     ),
     speech(
-      { x: 2, y: 24, maxW: 40, tail: 'top-right' },
+      { x: 10, y: 24, maxW: 40, tail: 'top-right' },
       'Huh? Both charms are glowing at once—are you hiding near the cedar steps again, Kotaro?!',
       'أوه؟ التعليقتان تضيئان معاً… هل تختبئ قرب درجات الأرز مجدداً يا كوتارو؟!',
     ),
@@ -287,7 +287,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'ومن خلف شجرة أرزٍ مكسوّة بالثلج أطلّ كوتارو… يقود أرنب ثلجٍ صغيراً يعتمر ورقة قيقب!',
     ),
     speech(
-      { x: 2, y: 54, maxW: 38, tail: 'top-right' },
+      { x: 8, y: 54, maxW: 38, tail: 'top-right' },
       'Captain Nour! This little winter spirit tumbled off the first snow-cloud and got left behind!',
       'يا قائدة نور! سقط هذا الروح الشتوي من أول غيمة ثلجٍ وتاه عن رفاقه!',
     ),
@@ -297,7 +297,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'انظر كيف يتأمّل بحزنٍ تلك الغيمة الثلجية المبتعدة فوق المعبد…',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'Don’t be sad, little snowdrop—climb under my umbrella and we’ll carry you right to the hilltop!',
       'لا تحزن يا زائر الثلج الصغير… ادخل تحت مظلتي وسنوصلك مباشرةً إلى قمة التل!',
     ),
@@ -309,7 +309,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'صعد الثلاثة درجات المعبد المضاءة بالفوانيس، وقد جلس أرنب الثلج الصغير بدفء فوق قبعة نور الصفراء.',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 48, tail: 'top-right' },
+      { x: 2, bottom: 2, maxW: 48, tail: 'top-left' },
       'Forward march, winter escort! Hold tight up there, little bunny!',
       'تقدّموا للأمام يا فرقة الشتاء! تشبّث جيداً في الأعلى أيها الأرنب الصغير!',
     ),
@@ -324,12 +324,12 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'يا إلهي… رفعته الريح! تمسّك جيداً!',
     ),
     speech(
-      { right: 2, y: 42, maxW: 38, tail: 'bottom-left' },
+      { right: 2, y: 42, maxW: 38, tail: 'bottom-right' },
       'Leave it to me!! Golden Lantern Lasso—catch!!',
       'دعي الأمر لي!! حبل الفانوس الذهبي… التقطه!!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 40, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 40, tail: 'top-right' },
       'Nice catch, Kotaro! Aim straight for my clear umbrella—I’ve got you both!',
       'إمساكٌ رائع يا كوتارو! اهبطا مباشرةً نحو مظلتي الشفافة… سألتقطكما معاً!',
     ),
@@ -368,7 +368,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'وبانتظار الغيمة الفضية، تزيّنت ساحة المعبد كلها بعشرات فوانيس الثلج المضيئة ورجال الثلج الصغار!',
     ),
     speech(
-      { x: 2, y: 54, maxW: 44, tail: 'top-right' },
+      { x: 2, y: 54, maxW: 44, tail: 'top-left' },
       'Warm cocoa, glowing snow-domes, and twenty giggling ghosts—winter might be my favorite season now!',
       'مشروبٌ دافئ وقباب ثلجٍ مضيئة وعشرون شبحاً ضاحكاً… ربما صار الشتاء فصلي المفضل الآن!',
     ),
@@ -388,7 +388,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'شكراً لدفئكم يا أصدقائي! سأرسل إليكم ثلجاً لطيفاً في كل شتاء!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { x: 52, bottom: 2, maxW: 46, tail: 'top-left' },
       'He left this golden snowflake charm for your umbrella, Captain Nour—three seasons of magic together!',
       'ترك لكِ تعليقة ندفة الثلج الذهبية هذه لمظلتكِ يا قائدة نور… ثلاثة فصولٍ من السحر معاً!',
     ),
@@ -429,12 +429,12 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع هطول مطر الربيع فوق أزهار الكرز، صعدت نور درجات المعبد المكسوة بالبتلات للقاء كوتارو.',
     ),
     speech(
-      { x: 2, y: 39, maxW: 34, tail: 'top-right' },
+      { right: 2, y: 24, maxW: 36, tail: 'bottom-left' },
       'Captain Nour! This shy blossom spirit tore its petal umbrella in the spring gust!',
       'يا قائدة نور! مزّقت ريح الربيع مظلة زائر أزهار الكرز الصغير هذا!',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-right' },
+      { x: 2, bottom: 2, maxW: 44, tail: 'top-left' },
       'Don’t worry, little one—let’s fold you a sturdy pink-and-gold origami sakura umbrella!',
       'لا تقلق أيها الصغير… سنطوي لك مظلة كرزٍ ورقية وردية وذهبية متينة!',
     ),
@@ -444,7 +444,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'وما إن ارتدى مظلته الورقية الجديدة حتى دار الصغير فرحاً ناثراً بتلات الكرز المتلألئة في الساحة!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 42, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 42, tail: 'top-right' },
       'Look at him twirl, Kotaro—he’s summoning a whole rainbow of cherry-blossom rain!',
       'انظر إليه وهو يدور يا كوتارو… إنه يصنع مطراً مبهجاً من أزهار الكرز!',
     ),
@@ -476,7 +476,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'انظر… علّق تعليقة زهرة كرزٍ ذهبية إلى جوار الخوذة والفانوس وندفة الشتاء!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 40, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 40, tail: 'top-right' },
       'Four golden charms for four unforgettable seasons under one clear umbrella!',
       'أربع تعليقاتٍ ذهبية لأربعة فصولٍ لا تُنسى تحت مظلةٍ شفافةٍ واحدة!',
     ),

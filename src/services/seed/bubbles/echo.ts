@@ -15,7 +15,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'أهلاً يا شريكي القديم… لماذا أيقظتني القيادة عند الثالثة فجراً؟',
     ),
     speech(
-      { right: 3, y: 54, maxW: 42, tail: 'top-left' },
+      { right: 3, y: 54, maxW: 42, tail: 'top-right' },
       'Impossible—a live heartbeat on a dead core. And it’s calling my callsign.',
       'مستحيل… نبضٌ حي ينبعث من قلبٍ خامد، وينادي برمز ندائي!',
     ),
@@ -59,7 +59,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'توقّفت الإشارة الحمراء تماماً عند جسر النهر الشرقي.',
     ),
     speech(
-      { x: 3, bottom: 2, maxW: 45, tail: 'top-right' },
+      { x: 2, y: 71, maxW: 26, tail: 'bottom-right' },
       'You weren’t running away, Echo… you sensed them coming back, didn’t you?',
       'لم تكن تهرب يا إيكو… لقد شعرت بعودتهم، أليس كذلك؟',
     ),
@@ -78,7 +78,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'انفتحت القمرة! حسناً يا رفيقي… لنرَ إن كنت ما زلت تذكر يديّ.',
     ),
     speech(
-      { right: 2, y: 56, maxW: 44, tail: 'top-left' },
+      { x: 54, y: 55, maxW: 36, tail: 'top-right' },
       'Neural sync at one hundred percent! Shield arm up—protect the bridge!',
       'التزامن العصبي مئة بالمئة! ارفع الدرع… احمِ الجسر!',
     ),
@@ -112,7 +112,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'فُتحت نافذة الإطلاق عند السادسة واثنتي عشرة دقيقة، والمحركات بأقصى طاقتها.',
     ),
     speech(
-      { x: 3, y: 28, maxW: 34, tail: 'bottom-right' },
+      { x: 14, y: 26, maxW: 32, tail: 'bottom-right' },
       'Full thrust! Take us up, Echo!',
       'أقصى دفع! حلّق بنا يا إيكو!',
     ),
@@ -148,7 +148,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'استيقظ دفاع المحطة الآلي فوراً، فحاصرت عشرات المسيّرات الفضاء بشبكة ليزر زرقاء.',
     ),
     speech(
-      { x: 52, y: 2, maxW: 42, tail: 'bottom-right' },
+      { x: 52, y: 1, maxW: 38, tail: 'bottom-right' },
       'Hold the shield arm steady, Echo! Push straight through their crossfire!',
       'ثبّت الدرع يا إيكو! سنشقّ طريقنا مباشرةً وسط نيرانهم!',
     ),
@@ -158,7 +158,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'لم يخترق شعاعٌ واحد درع العملاق العتيق.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'Target locked on the central broadcast spire—full burn!',
       'أُقفل الهدف على برج البث المركزي… أقصى سرعة!',
     ),
@@ -209,7 +209,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند العصر، هبطت الوحدة 07 بهدوء من السماء الزرقاء فوق تصفيق الحشود على الجسر.',
     ),
     speech(
-      { right: 3, y: 44, maxW: 38, tail: 'bottom-left' },
+      { x: 46, y: 41, maxW: 38, tail: 'bottom-left' },
       'You did good, old partner… no more alarms at three in the morning.',
       'أحسنت يا رفيقي القديم… لا مزيد من إنذارات الثالثة فجراً بعد اليوم.',
     ),
@@ -233,12 +233,12 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'وبعد أشهر، ضرب إعصارٌ ساحلي عاتٍ الجسر البحري خارج الحظيرة الرابعة بينما كانت الوحدة 07 تجثو بسكونٍ بجوار الزهور البيضاء.',
     ),
     speech(
-      { x: 3, y: 37, maxW: 36, tail: 'top-right' },
+      { x: 10, y: 21, maxW: 33, tail: 'bottom-right' },
       'Those waves are climbing straight over the pier wall… I hope every ferry made it back to port.',
       'الأمواج تعلو فوق جدار الرصيف بالفعل… أرجو أن تكون كل العبّارات قد عادت إلى الميناء بأمان.',
     ),
     speech(
-      { x: 3, y: 61, maxW: 40, tail: 'top-right' },
+      { x: 2, y: 58, maxW: 42, tail: 'top-right' },
       'Mayday on channel nine?! A passenger ferry lost engine power right beneath the collapsing East Bridge!',
       'نداء استغاثة على القناة التاسعة؟! عبّارة ركابٍ فقدت محركها تحت الجسر الشرقي الموشك على الانهيار!',
     ),
@@ -248,12 +248,12 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'تلاطمت الأمواج الداكنة الشاهقة ضد العبّارة البيضاء العالقة بينما كانت أعمدة الجسر الخرسانية تئنّ فوقها.',
     ),
     narr(
-      { right: 3, y: 73, maxW: 36 },
+      { x: 3, y: 71, maxW: 36 },
       'Before Rei could even reach the launch console, Echo’s weathered head lifted—and both eyes blazed warm amber-blue.',
       'وقبل أن تبلغ راي لوحة التشغيل، رفع إيكو رأسه العتيق وحده… وتوهّجت عيناه بضوءٍ كهرماني وأزرق دافئ.',
     ),
     speech(
-      { x: 3, bottom: 3, maxW: 38, tail: 'top-right' },
+      { x: 22, bottom: 2, maxW: 44, tail: 'top-right' },
       'You heard them too, old partner… you never could ignore a call for help, could you?',
       'لقد سمعتهم أنت أيضاً يا رفيقي القديم… لم تستطع يوماً تجاهل نداء استغاثة، أليس كذلك؟',
     ),
@@ -312,7 +312,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'اخطوا بهدوءٍ فوق كفّه يا صغار! لن يترككم حتى يبلغ آخر راكبٍ جدار الميناء بسلام!',
     ),
     speech(
-      { x: 7, y: 75, maxW: 44, tail: 'bottom-right' },
+      { x: 20, y: 75, maxW: 44, tail: 'bottom-right' },
       'All forty-two passengers safely ashore! Hehe… Commander Kenji would be smiling so wide right now!',
       'وصل جميع الركاب الاثنين والأربعين إلى الشاطئ بأمان! لا بد أن القائد كينجي يبتسم بفخرٍ الآن!',
     ),
@@ -334,7 +334,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'شكراً لك يا وحدة 07!! شكراً لأنك أنقذت عبّارتنا!!',
     ),
     speech(
-      { x: 2, y: 41, maxW: 36, tail: 'bottom-right' },
+      { x: 2, y: 41, maxW: 36, tail: 'bottom-left' },
       'These white flowers are for your giant friend, Miss Pilot!',
       'هذه الزهور البيضاء لصديقك العملاق يا آنسة الطيارة!',
     ),

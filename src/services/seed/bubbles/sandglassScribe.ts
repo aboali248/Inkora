@@ -461,7 +461,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'وحين غمس طارق قلمه النحاسي في الماء، وثبت الكوكبات وغزالٌ ذهبي مضيء من فوق البرديات!',
     ),
     speech(
-      { right: 2, y: 35, maxW: 29, tail: 'bottom-left' },
+      { right: 2, y: 35, maxW: 29, tail: 'bottom-right' },
       'Look—our poems are dancing in the air like living starlight!',
       'انظروا… قصائدنا تتراقص في الهواء كأنها ضوء نجومٍ حيّ!',
     ),
@@ -471,7 +471,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت النجوم اجتمع علماء الصحراء وأطفال النيل حول النبع يتبادلون القصص المضيئة.',
     ),
     speech(
-      { right: 2, y: 68, maxW: 36, tail: 'bottom-left' },
+      { right: 2, y: 68, maxW: 36, tail: 'bottom-right' },
       'Fill every crystal bottle—this light belongs to every library across the sands!',
       'املؤوا كل قارورةٍ بلورية… هذا النور ملكٌ لكل مكتبةٍ على امتداد الصحراء!',
     ),

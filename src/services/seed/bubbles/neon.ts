@@ -49,7 +49,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'أسفل العيادة يمتدّ قبو أرشيف نيموس السري… محروساً بشبكات ليزر متقاطعة.',
     ),
     speech(
-      { right: 3, y: 27, maxW: 38, tail: 'bottom-left' },
+      { x: 34, y: 31, maxW: 38, tail: 'bottom-left' },
       'Keep low… one millimeter off and every turret wakes up.',
       'انخفضي جيداً… خطأٌ بمليمترٍ واحد وسيستيقظ كل مدفعٍ هنا.',
     ),
@@ -117,7 +117,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'صورةٌ متصدعة… مينهو. هو من اقتطعوه من ذاكرتي.',
     ),
     speech(
-      { x: 48, y: 31, maxW: 46, tail: 'bottom-right' },
+      { x: 48, y: 24, maxW: 46, tail: 'bottom-right' },
       'That pink jar? Rare summer memory—reserved for the Blossom Spire vault tonight.',
       'تلك القارورة الوردية؟ ذكرى صيفٍ نادرة… محجوزةٌ لخزنة برج الزهرة الليلة.',
     ),
@@ -202,7 +202,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'داخل البرج امتدّ قبوٌ مهيب يحوي عشرة آلاف حياةٍ مسروقة في قوارير.',
     ),
     speech(
-      { x: 25, y: 35, maxW: 24, tail: 'bottom-left' },
+      { x: 26, y: 34, maxW: 24, tail: 'bottom-right' },
       'Too slow—missed me!',
       'بطيءٌ جداً… أخطأتني!',
     ),
@@ -251,7 +251,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'انتظر… هذا الرنين… سورا؟!',
     ),
     speech(
-      { x: 38, y: 67, maxW: 26, tail: 'bottom-left' },
+      { x: 32, y: 79, maxW: 30, tail: 'bottom-left' },
       'Told you I’d remember!',
       'أخبرتك أنني سأتذكر!',
     ),
@@ -302,7 +302,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'شقّت عجلات الدراجة المضيئة شوارع النيون المبللة بينما أسرع مينهو وراحت سورا تبرمج جهازها الهولوغرافي.',
     ),
     speech(
-      { right: 2, y: 34, maxW: 36, tail: 'top-left' },
+      { right: 3, y: 30, maxW: 36, tail: 'top-right' },
       'Hold steady at ninety, Minho! I’m locking onto the van’s rear vault encryption right now!',
       'ثبّت السرعة يا مينهو! إنني أقفل الإشارة على تشفير خزنة الشاحنة الخلفية الآن!',
     ),
@@ -317,12 +317,12 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'تقاطعت كشافات الضوء السماوي داخل النفق بينما انقضّت المسيّرات نحو مخرج الجسر.',
     ),
     speech(
-      { x: 35, y: 69, maxW: 30, tail: 'bottom-left' },
+      { x: 32, y: 70, maxW: 32, tail: 'bottom-right' },
       'Split up at the ramp! You draw the drones wide on the bike—I’m jumping straight for the van!',
       'لنتفرّق عند المنحدر! استدرج المسيّرات بالدراجة… وأنا سأقفز مباشرةً نحو الشاحنة!',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 42, tail: 'top-right' },
+      { right: 3, y: 69, maxW: 31, tail: 'bottom-right' },
       'Careful, Sora—I’ll swing right back beside the rear bumper in ten seconds flat!',
       'انتبهي يا سورا… سأعود بالضبط إلى جانب المصدّ الخلفي خلال عشر ثوانٍ!',
     ),
@@ -334,7 +334,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'انعطف مينهو بقوة وسط الشرر ورذاذ المطر الذهبي، فاستدرج طائرتي الشركة بعيداً عند منعطف الخليج.',
     ),
     speech(
-      { x: 32, y: 3, maxW: 32, tail: 'bottom-right' },
+      { x: 22, y: 3, maxW: 34, tail: 'bottom-right' },
       'Eyes on me, tin cans—come chase the decoy!',
       'الأنظار إليّ أيتها الخردة الطائرة… طاردوني أنا!',
     ),
@@ -371,17 +371,17 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'انظر إلى الأعلى!! فُتحت كل القوارير… إنها تنساب عائدةً إلى أصحابها فوق الخليج كله!',
     ),
     speech(
-      { x: 6, y: 46, maxW: 28, tail: 'bottom-right' },
+      { x: 3, y: 48, maxW: 28, tail: 'bottom-right' },
       'We saved them all, Minho!! Not a single memory left locked in Mnemos’s dark!',
       'أنقذناها جميعاً يا مينهو!! لم تبقَ ذكرى واحدة حبيسة عتمة نيموس!',
     ),
     speech(
-      { right: 6, y: 46, maxW: 24, tail: 'bottom-left' },
+      { right: 2, y: 48, maxW: 26, tail: 'bottom-left' },
       'Best partner in District Nine—now let’s collect those two coffees!',
       'أروع شريكةٍ في الحي التاسع… والآن لنحصل على فنجاني القهوة!',
     ),
     speech(
-      { right: 6, y: 74, maxW: 40, tail: 'bottom-left' },
+      { x: 38, y: 76, maxW: 40, tail: 'bottom-left' },
       'Mama, look at the golden lights! Even the patrol drones stopped!',
       'أمي، انظري للأضواء الذهبية! حتى طائرات الدورية توقّفت!',
     ),

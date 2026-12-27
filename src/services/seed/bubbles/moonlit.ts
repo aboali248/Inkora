@@ -180,7 +180,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'بدلاً من طعن القلب، قلبت كوروها قبضة السيف… وقطعت عقدة اللعنة بضربةٍ واحدة نقية.',
     ),
     speech(
-      { x: 2, y: 14, maxW: 34, tail: 'bottom-right' },
+      { x: 2, y: 36, maxW: 25, tail: 'bottom-right' },
       'I promised Mother I’d bring you home—not bury you on this peak.',
       'وعدت أمنا أن أعيدكِ إلى البيت… لا أن أدفنكِ فوق هذه القمة.',
     ),
@@ -302,7 +302,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'وكأنها ضوء القمر الساكن، وقفت كوروها بسلاسة بين الطفل والنصل المرفوع.',
     ),
     speech(
-      { right: 2, y: 56, maxW: 41, tail: 'top-left' },
+      { x: 64, y: 55, maxW: 34, tail: 'top-left' },
       'Take the elder back to the lantern eaves, little one. Nobody gets hurt on this bridge tonight.',
       'أعد الكاهن العجوز إلى جانب الفوانيس يا صغيري. لن يتأذى أحدٌ فوق هذا الجسر الليلة.',
     ),

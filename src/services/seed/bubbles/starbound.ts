@@ -10,12 +10,12 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'على أطراف المدينة، مقهىً صغير لا يفتح أبوابه إلا بعد منتصف الليل.',
     ),
     speech(
-      { x: 3, y: 31, maxW: 25, tail: 'bottom-right' },
+      { x: 2, y: 28, maxW: 25, tail: 'bottom-right' },
       'Sit by the window, traveler. First cup’s on the house.',
       'اجلس قرب النافذة أيها المسافر. الكوب الأول ضيافةٌ منا.',
     ),
     speech(
-      { x: 50, y: 32, maxW: 36, tail: 'bottom-right' },
+      { x: 48, y: 27, maxW: 34, tail: 'bottom-right' },
       'I’ve been walking for months… I forgot stars could look this close.',
       'أسير منذ شهور… حتى نسيت أن النجوم تبدو قريبةً إلى هذا الحد.',
     ),
@@ -59,7 +59,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'هل سمعتِ؟ المساعد الجديد يرسم خريطة نجومٍ لكل أمنية!',
     ),
     speech(
-      { x: 57, y: 27, maxW: 28, tail: 'bottom-right' },
+      { x: 55, y: 25, maxW: 29, tail: 'bottom-right' },
       'One more line… then it’s ready.',
       'خطٌّ أخير… وتصبح جاهزة.',
     ),
@@ -117,7 +117,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'قلت أسبوعاً واحداً… وقد مرّت ثلاثة فصول.',
     ),
     speech(
-      { right: 2, y: 44, maxW: 36, tail: 'top-left' },
+      { right: 2, y: 44, maxW: 36, tail: 'top-right' },
       'What can I say? Best tea—and best company—under the Milky Way.',
       'ماذا عساي أقول؟ أطيب شاي وأجمل رفقة تحت درب التبانة.',
     ),
@@ -134,12 +134,12 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'ثم هبّت عاصفةٌ خريفية مفاجئة فوق البحيرة فهزّت كل فانوسٍ على الرصيف.',
     ),
     speech(
-      { x: 3, y: 56, maxW: 42, tail: 'top-right' },
+      { x: 3, y: 56, maxW: 42, tail: 'top-left' },
       'Grab the lower rope, Hana—don’t let the wind steal them!',
       'أمسكي الحبل السفلي يا هانا… لا تدعي الريح تسرقها!',
     ),
     speech(
-      { right: 3, y: 35, maxW: 36, tail: 'bottom-left' },
+      { right: 2, y: 34, maxW: 32, tail: 'bottom-right' },
       'We’re completely soaked… good thing the tea’s still hot!',
       'تبلّلنا تماماً… لحسن الحظ أن الشاي ما زال ساخناً!',
     ),
@@ -270,22 +270,22 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'ليلة المذنّب تجلب دائماً مسافراً سار أبعد مما خطّط يا هارو.',
     ),
     speech(
-      { x: 6, y: 57, maxW: 34, tail: 'top-right' },
+      { x: 6, y: 57, maxW: 34, tail: 'top-left' },
       'Then we’ll keep the roasted green tea piping hot—look, both cats already heard footsteps!',
       'إذن سنُبقي الشاي الأخضر المحمّص ساخناً… انظري، لقد سمعت القطتان خطواتٍ بالفعل!',
     ),
     narr(
-      { right: 6, y: 41, maxW: 28 },
+      { right: 3, y: 57, maxW: 30 },
       'Outside the glowing doorway paused a shy young traveler clutching a worn violin case.',
       'وعند العتبة المضاءة بالفوانيس، توقّفت مسافرةٌ شابة خجولة تضمّ صندوق كمانٍ عتيق.',
     ),
     speech(
-      { x: 6, bottom: 3, maxW: 40, tail: 'top-right' },
+      { x: 6, bottom: 3, maxW: 40, tail: 'top-left' },
       'Welcome in from the lake breeze! Sit by the star window—first cup’s always on the house.',
       'أهلاً بكِ من نسيم البحيرة! اجلسي قرب نافذة النجوم… الكوب الأول ضيافةٌ دائمة منا.',
     ),
     speech(
-      { right: 6, bottom: 3, maxW: 38, tail: 'top-left' },
+      { right: 6, bottom: 3, maxW: 38, tail: 'top-right' },
       'Oh… thank you! Even your little orange cat came over to say hello!',
       'آه… شكراً لك! حتى قطتكم البرتقالية الصغيرة جاءت للترحيب بي!',
     ),
@@ -297,7 +297,7 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'وبجوار النافذة العريضة المقابلة للمذنّب الفضي، خفّف الكوب الدافئ والقطة البرتقالية من تعب رحلتها.',
     ),
     speech(
-      { x: 2, y: 54, maxW: 44, tail: 'top-right' },
+      { x: 2, y: 54, maxW: 44, tail: 'top-left' },
       'I missed the last coastal train to my audition… maybe I wasn’t meant to play on stage.',
       'فاتني آخر قطارٍ ساحلي نحو اختبار المعهد… لعلّي لم أُخلق للعزف على المسرح.',
     ),
@@ -307,17 +307,17 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'لا تقولي هذا! إليكِ قارب الأمنيات الذهبي… وقد رسم هارو لكِ خريطة نجومٍ لعبّارة الفجر!',
     ),
     narr(
-      { x: 2, y: 68, maxW: 31 },
+      { right: 2, bottom: 2, maxW: 36 },
       'Touching her violin latches, she felt a quiet spark return.',
       'لامست أقفال الكمان فعاد الأمل الهادئ إلى قلبها.',
     ),
     speech(
-      { x: 35, y: 68, maxW: 29, tail: 'bottom-right' },
+      { x: 35, y: 66, maxW: 32, tail: 'bottom-right' },
       'Want a midnight stage? Our lantern pier has the best acoustics on the lake!',
       'أتريدين مسرحاً في منتصف الليل؟ رصيف الفوانيس يملك أجمل صدى فوق البحيرة!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 42, tail: 'top-left' },
+      { x: 2, bottom: 2, maxW: 42, tail: 'top-right' },
       'A stage under a silver comet? Then… let me play one song for this teahouse!',
       'مسرحٌ تحت مذنّبٍ فضي؟ إذن… دعوني أعزف لحناً واحداً إهداءً لهذا المقهى!',
     ),
@@ -334,12 +334,12 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'كل نغمةٍ ترسم تموجاتٍ حول قوارب الأمنيات… كأن السماء بأكملها تصغي إليها!',
     ),
     speech(
-      { x: 2, y: 56, maxW: 39, tail: 'top-right' },
+      { x: 2, y: 58, maxW: 38, tail: 'top-right' },
       'Hear that clarity, Grandma? Nobody who plays with a heart like hers could ever give up.',
       'أتسمعين هذا الصفاء يا جدتي؟ من تعزف بقلبٍ كهذا لن تستسلم أبداً.',
     ),
     speech(
-      { right: 2, y: 56, maxW: 39, tail: 'top-left' },
+      { x: 48, y: 58, maxW: 36, tail: 'top-right' },
       'Sometimes a traveler only needs one warm cup and a sky full of stars to remember their song.',
       'أحياناً لا يحتاج المسافر إلا لكوبٍ دافئ وسماءٍ عامرة بالنجوم كي يتذكر لحنه.',
     ),
@@ -366,12 +366,12 @@ export const STARBOUND_BUBBLES: Record<string, StoryBubble[]> = {
       'سألحق باختبار المساء… وفي الربيع القادم سأعود لأعزف لحني الجديد!!',
     ),
     speech(
-      { x: 2, y: 36, maxW: 40, tail: 'bottom-right' },
+      { x: 24, y: 36, maxW: 36, tail: 'bottom-right' },
       'Safe travels!! Don’t forget—your seat by the star window is always waiting!',
       'رحلةً سعيدة!! لا تنسي… مقعدكِ قرب نافذة النجوم بانتظاركِ دائماً!',
     ),
     speech(
-      { right: 2, y: 58, maxW: 42, tail: 'top-left' },
+      { right: 2, y: 58, maxW: 42, tail: 'top-right' },
       'Even the cats are waving her off… time to put fresh leaves in the kettle, Haru!',
       'حتى القطتان تودّعانها معنا… حان وقت وضع أوراق شايٍ جديدة في الإبريق يا هارو!',
     ),

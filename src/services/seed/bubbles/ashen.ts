@@ -32,12 +32,12 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'ركع البلاط الملكي تحت السقف المهدم… ولم يكن بينهم سيدٌ واحد صادق.',
     ),
     speech(
-      { x: 3, y: 35, maxW: 42, tail: 'bottom-right' },
+      { x: 3, y: 34, maxW: 36, tail: 'bottom-right' },
       'Long live the king… may your reign be short enough to suit the council.',
       'يحيا الملك… وعسى أن يكون حكمك قصيراً كما يشتهي المجلس.',
     ),
     speech(
-      { right: 3, y: 59, maxW: 42, tail: 'top-left' },
+      { right: 3, y: 59, maxW: 42, tail: 'top-right' },
       'Drop the steel, Chancellor. The crown sees every blade hidden in this hall.',
       'ألقِ خنجرك أيها المستشار. فالتاج يرى كل نصلٍ مخبأٍ في هذه القاعة.',
     ),
@@ -54,7 +54,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'وبينما كان السادة يتآمرون، كان آخر مخبزٍ عند السور السفلي يخبز آخر كيس دقيق.',
     ),
     speech(
-      { x: 3, bottom: 2, maxW: 50, tail: 'top-right' },
+      { x: 3, bottom: 2, maxW: 50, tail: 'top-left' },
       'Take the warm half, little one. Tell your mother the prince opens the south road at dawn.',
       'خذي النصف الدافئ يا صغيرة، وأخبري أمك أن الأمير سيفتح طريق الجنوب عند الفجر.',
     ),
@@ -199,7 +199,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'بجانب شجرةٍ فتية، برد التاج الرمادي أخيراً… وانتهت لعنته.',
     ),
     speech(
-      { right: 3, y: 65, maxW: 42, tail: 'bottom-left' },
+      { x: 34, y: 65, maxW: 42, tail: 'bottom-left' },
       'No palaces of ash this time, Rina… just roofs, bread, and a sky nobody owns.',
       'لا قصور من رماد هذه المرّة يا رينا… فقط بيوتٌ وخبز وسماءٌ حرة للجميع.',
     ),
@@ -223,12 +223,12 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'لقد تتبّعنا سادة المجلس الباقون عبر المضيق… وجاؤوا بسفنهم الحديدية الثقيلة!',
     ),
     speech(
-      { x: 2, y: 55, maxW: 46, tail: 'top-right' },
+      { x: 2, y: 55, maxW: 46, tail: 'top-left' },
       'Get the fishing boats and children up to the stone ridge, Rina! Nobody panics on my dock!',
       'أخرجوا القوارب والأطفال إلى المرتفع الصخري يا رينا! لا ذعر على رصيف مينائنا!',
     ),
     narr(
-      { right: 2, y: 35, maxW: 38 },
+      { x: 56, y: 34, maxW: 34 },
       'Up on the mossy cliff beside the young oak, one amber ember rekindled along the rim of the Ashen Crown.',
       'وفوق الصخرة المكسوة بالطحالب بجوار شجرة البلوط الفتية، اشتعلت جمرةٌ كهرمانية واحدة على حافة التاج الرمادي.',
     ),
@@ -245,17 +245,17 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
   ],
   '/stories/ashen-crown/images/12.webp': [
     narr(
-      { x: 2, y: 2, maxW: 38 },
+      { x: 43, y: 1, maxW: 24 },
       'An ironclad council herald rowed ashore and threw a black-sealed decree onto the wet pebbles at Kaelen’s boots.',
       'جدّف رسول المجلس المدرّع نحو الشاطئ وألقى مرسوماً مختوماً بالشمع الأسود عند قدمي كايلن.',
     ),
     speech(
-      { x: 42, y: 2, maxW: 38, tail: 'bottom-right' },
+      { right: 2, y: 1, maxW: 28, tail: 'bottom-left' },
       'Surrender the Ashen Crown and your harbor roofs before dusk—or our fleet burns every plank to cinder!',
       'سلّم التاج الرمادي ومنازل مينائك قبل الغسق… وإلا أحرق أسطولنا كل لوحٍ خشبي هنا إلى رماد!',
     ),
     speech(
-      { x: 2, y: 56, maxW: 42, tail: 'top-right' },
+      { x: 2, y: 56, maxW: 42, tail: 'top-left' },
       'You speak to a free town, not slaves of a burned palace! Look behind me before you threaten us!',
       'إنك تخاطب مدينةً حرة، لا عبيد قصرٍ محترق! انظر خلفي قبل أن تهدّدنا!',
     ),
@@ -302,7 +302,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'وبحكمة كايلن، لم تضرب الشعلة الذهبية سوى مقدمة السفينة الحديدية فحطّمتها فوق الأمواج.',
     ),
     speech(
-      { right: 6, bottom: 2, maxW: 38, tail: 'top-left' },
+      { right: 6, bottom: 2, maxW: 38, tail: 'top-right' },
       'He spared our hull… he spared every sailor on deck! Drop the purple banners!!',
       'لقد أبقى على سفينتنا… وأبقى على أرواح كل البحارة! أنزلوا الرايات الأرجوانية!!',
     ),
@@ -329,7 +329,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'انتصرت في معركةٍ من دون أن تزهق روحاً واحدة يا كايلن… ما كان الملوك القدامى ليتخيّلوا ذلك أبداً.',
     ),
     speech(
-      { right: 2, y: 66, maxW: 36, tail: 'bottom-left' },
+      { right: 2, y: 63, maxW: 36, tail: 'bottom-left' },
       'Because this crown belongs to the people down there, Rina—and a free harbor never falls.',
       'لأن هذا التاج ملكٌ للناس هناك في الأسفل يا رينا… والميناء الحر لا يسقط أبداً.',
     ),

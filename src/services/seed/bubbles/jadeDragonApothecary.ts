@@ -20,7 +20,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'مهلاً… ثمة من يطرق بوابة الفانوس في هذه الساعة المتأخرة…',
     ),
     speech(
-      { x: 3, y: 55, maxW: 38, tail: 'bottom-right' },
+      { x: 3, y: 55, maxW: 38, tail: 'bottom-left' },
       'Forgive me, Miss Mei-Lin… winter chill stole my voice, and the children wait for tomorrow’s tale.',
       'اعذريني يا آنسة مي لين… لقد سلبني برد الشتاء صوتي، والأطفال ينتظرون حكاية الغد.',
     ),
@@ -84,7 +84,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وبالعودة إلى الصيدلية، نفث تشينغ لهباً زمردياً لطيفاً أسفل إبريق الفخار.',
     ),
     speech(
-      { x: 2, y: 69, maxW: 38, tail: 'top-right' },
+      { x: 22, y: 69, maxW: 38, tail: 'top-right' },
       'Steady heat, Qing—not too fierce! Watch the silver petals release their starlight.',
       'حرارةٌ هادئة يا تشينغ لا تبالغ! انظر كيف تذوب البتلات الفضية بنورها العذب.',
     ),
@@ -106,7 +106,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الشروق الذهبي، تساقطت أزهار البرقوق فوق الفناء بينما عاد صوت الراوي الصافي يملأ الجبل.',
     ),
     speech(
-      { x: 2, y: 15, maxW: 40, tail: 'bottom-right' },
+      { x: 2, y: 40, maxW: 40, tail: 'bottom-left' },
       '“…and so the tiny emerald dragon bowed to the ancient turtle of the mist!”',
       '«…وهكذا انحنى التنين الزمردي الصغير إجلالاً لحارس الضباب العتيق!»',
     ),
@@ -135,7 +135,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وبعد بضعة صباحات، هرع صانع فوانيسٍ شاب لاهثاً إلى صيدلية مي لين المشرقة فوق الجرف.',
     ),
     speech(
-      { x: 6, y: 49, maxW: 38, tail: 'top-right' },
+      { x: 6, y: 49, maxW: 38, tail: 'top-left' },
       'Miss Mei-Lin! Strange blue frost crept over our bronze fog-bell—now it won’t ring!',
       'يا آنسة مي لين! زحف صقيعٌ أزرق غريب فوق جرس الضباب… ولم يعد يرنّ أبداً!',
     ),
@@ -177,7 +177,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وعالياً تحت السقف الخشبي المنقوش تدلّى جرس الضباب الكبير صامتاً تماماً تحت قشور الجليد.',
     ),
     speech(
-      { right: 4, y: 63, maxW: 28, tail: 'top-left' },
+      { right: 4, y: 58, maxW: 28, tail: 'bottom-left' },
       'Oh, look! A tiny shivering mist-fox spirit curled around the clapper just to stay out of the wind!',
       'آه انظروا! ثعلب ضبابٍ صغير مرتجف يلتفّ حول لسان الجرس هرباً من الريح!',
     ),
@@ -209,7 +209,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'أصغوا!! عاد الجرس النحاسي يرنّ بصفاء… وصداه الذهبي يبدّد الضباب كله!',
     ),
     speech(
-      { x: 6, bottom: 3, maxW: 38, tail: 'top-right' },
+      { x: 6, bottom: 3, maxW: 38, tail: 'top-left' },
       'He looks so happy beside my lantern! I’ll guard his warm basket every night!',
       'يبدو سعيداً جداً بجوار فانوسي! سأرعى سلّته الدافئة كل ليلة!',
     ),
@@ -292,7 +292,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'ومن شرفة جناحها، تأملت مي لين الفوانيس اليشمية والعنبرية تصعد في سماء الوادي.',
     ),
     speech(
-      { x: 4, y: 18, maxW: 36, tail: 'bottom-right' },
+      { x: 24, y: 18, maxW: 36, tail: 'bottom-right' },
       'Look down there, Qing—the Bamboo Bridge, waterfall, and courtyard are glowing as one!',
       'انظر هناك يا تشينغ… جسر الخيزران والشلال وفناء القرية تتوهّج كلها معاً!',
     ),
@@ -321,7 +321,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'في صباحٍ ضبابي، تباطأ جدول مدرّجات الشاي حتى غدا خيطاً رفيعاً.',
     ),
     speech(
-      { x: 3, y: 27, maxW: 38, tail: 'top-right' },
+      { x: 3, y: 27, maxW: 38, tail: 'bottom-left' },
       'Even the golden garden blossoms are drooping… the spring has never been so quiet.',
       'حتى الأزهار الذهبية بدأت تذبل… لم يهدأ النبع هكذا من قبل.',
     ),
@@ -385,12 +385,12 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'جثت مي لين فوق الصخرة المكسوة بالطحالب، تخلط أزهار الأوسمانثوس والزنجبيل وقطرتين من بريق سحلبية القمر.',
     ),
     speech(
-      { x: 5, y: 27, maxW: 36, tail: 'top-right' },
+      { x: 14, y: 27, maxW: 36, tail: 'top-right' },
       'We must never cut living spring roots—a warm herbal tonic will gently coax them to let go.',
       'لن نقطع جذور النبع الحية أبداً… بل سيحملها شراب الأعشاب الدافئ على الاسترخاء برفق.',
     ),
     speech(
-      { x: 5, y: 57, maxW: 40, tail: 'top-right' },
+      { x: 5, y: 57, maxW: 40, tail: 'top-left' },
       'Watch closely, little fox—the mortar is already glowing with emerald warmth!',
       'راقب عن قرب أيها الثعلب الصغير… لقد بدأ الهاون يتوهّج بدفءٍ زمردي!',
     ),
@@ -417,7 +417,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وبتلةً تلو أخرى، تفتّح اللوتس الزمردي العملاق مطلقاً لولباً من القطرات المضيئة نحو سماء الكهف.',
     ),
     speech(
-      { right: 5, y: 4, maxW: 26, tail: 'bottom-left' },
+      { right: 5, y: 4, maxW: 26, tail: 'bottom-right' },
       'Oh… it’s even brighter than the legends said!',
       'آه… إنه أشد إشراقاً مما روته الأساطير!',
     ),
@@ -432,7 +432,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'فتدفّقت المياه الفيروزية العذبة من الكهف عائدةً إلى سفوح الجبل المشمسة.',
     ),
     speech(
-      { x: 5, y: 69, maxW: 38, tail: 'bottom-right' },
+      { x: 24, y: 69, maxW: 38, tail: 'bottom-right' },
       'The waterfall is singing again!! Look how green the terraces turned!',
       'عاد الشلال يشدو من جديد!! انظروا كيف اخضرّت المدرّجات في الحال!',
     ),
@@ -449,12 +449,12 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'فوق الشلالات المتدفقة، صبّت مي لين شاي اللوتس الزمردي العطر في شرفتها.',
     ),
     speech(
-      { x: 4, y: 17, maxW: 40, tail: 'bottom-right' },
+      { x: 6, y: 35, maxW: 38, tail: 'bottom-right' },
       'This cup tastes like spring sunshine—thank you for saving our stream, Miss Mei-Lin!',
       'مذاق هذا الكوب كدفء الربيع… شكراً على إنقاذ نبعنا يا آنسة مي لين!',
     ),
     speech(
-      { x: 4, y: 34, maxW: 38, tail: 'bottom-right' },
+      { right: 4, y: 20, maxW: 38, tail: 'bottom-left' },
       'Not me alone—every creature on this cliff helped the spring remember its song!',
       'ليس وحدي… بل ساعد كل كائنٍ على هذا الجرف النبعَ كي يتذكر لحنه!',
     ),

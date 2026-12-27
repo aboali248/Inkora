@@ -15,7 +15,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'وحين تدق الساعة الثانية عشرة تماماً، يُضيء المخبز الصغير في آخر الزقاق مصباحه الدافئ.',
     ),
     speech(
-      { x: 2, y: 45, maxW: 34, tail: 'bottom-right' },
+      { x: 2, y: 38, maxW: 34, tail: 'bottom-right' },
       'A bakery open at midnight… who on earth bakes in this storm?',
       'مخبزٌ مفتوح في منتصف الليل… من يخبز وسط هذه العاصفة؟',
     ),
@@ -47,12 +47,12 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'مهلاً… لماذا تفوح منه رائحة مطبخها المشرق؟!',
     ),
     speech(
-      { right: 2, y: 31, maxW: 32, tail: 'bottom-left' },
+      { x: 2, y: 53, maxW: 34, tail: 'top-right' },
       'Play it gently, Sami—every warm melody knows its way home.',
       'اعزفها بتمهّلٍ يا سامي… فكل لحنٍ دافئ يعرف طريقه إلى البيت.',
     ),
     speech(
-      { x: 2, y: 55, maxW: 34, tail: 'top-right' },
+      { right: 2, y: 35, maxW: 30, tail: 'bottom-left' },
       'Grandmother… I can hear your voice beside the strings again!',
       'جدتي… أسمع صوتكِ من جديد إلى جوار الأوتار!',
     ),
@@ -62,7 +62,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'لقد تذكّرت كل نغمةٍ فيها… شكراً لك أيها الخباز الطيب.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 42, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 42, tail: 'top-right' },
       'Then open your case, my boy—the sleeping street could use a warm song tonight.',
       'افتح صندوق كمانك إذن يا بنيّ… فالحارة النائمة تحتاج الليلة إلى لحنٍ دافئ.',
     ),
@@ -74,7 +74,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند عتبة المخبز المضيئة، رسم قوس كمان سامي نهراً من النغم الذهبي في سماء الليل.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { right: 2, y: 2, maxW: 38, tail: 'bottom-right' },
       'Look out the window—the whole lane is glowing like fireflies!',
       'انظروا من النافذة… الحارة بأكملها تتلألأ كاليراعات المضيئة!',
     ),
@@ -135,7 +135,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'ليس الليلة! ارفع كمّيك أيها الخباز… لنوقظ هذا الفرن العتيق معاً!',
     ),
     speech(
-      { right: 2, y: 2, maxW: 36, tail: 'bottom-left' },
+      { right: 2, y: 2, maxW: 36, tail: 'bottom-right' },
       'Wait, my boy—dry oak kindling alone cannot restore a forgotten recipe!',
       'مهلاً يا بنيّ… الحطب وحده لا يستطيع استعادة وصفةٍ منسية!',
     ),
@@ -150,7 +150,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'لقد أعدت إليّ لحني بالخبز… فدع كمانتي تعيد إليك دفء ذكراها الآن.',
     ),
     speech(
-      { right: 2, y: 60, maxW: 38, tail: 'bottom-left' },
+      { x: 46, y: 58, maxW: 42, tail: 'bottom-left' },
       'By all the stars… the dough is glowing with music and rising on its own!',
       'يا للنجوم… العجين يتوهّج بالنغم ويرتفع من تلقاء نفسه!',
     ),
@@ -162,17 +162,17 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
   ],
   '/stories/midnight-baker/images/06.webp': [
     narr(
-      { x: 2, y: 2, maxW: 38 },
+      { right: 2, y: 2, maxW: 38 },
       'Side by side, master and apprentice braided fresh rosemary into the shining dough.',
       'جنباً إلى جنب، ضفر الشيخ والفتى أغصان إكليل الجبل في العجين المتلألئ.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { x: 2, y: 2, maxW: 38, tail: 'bottom-right' },
       'Steady on the peel, Sami—straight into the heart of the embers!',
       'أحكم قبضتك على اللوح يا سامي… مباشرةً نحو قلب الجمر المتقد!',
     ),
     speech(
-      { x: 2, y: 40, maxW: 42, tail: 'top-right' },
+      { right: 2, y: 38, maxW: 42, tail: 'top-left' },
       'Look at that golden crust—I think the whole neighborhood can smell it already!',
       'انظر إلى تلك القشرة الذهبية… أظن أن الحي بأكمله يشتمّ عبيرها الآن!',
     ),
@@ -226,12 +226,12 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'ومنذ تلك الليلة، كلما دقت الساعة الثانية عشرة، ارتفع نور الكمان وبخار الخبز معاً نحو النجوم.',
     ),
     speech(
-      { x: 2, y: 31, maxW: 36, tail: 'bottom-right' },
+      { x: 2, y: 31, maxW: 36, tail: 'bottom-left' },
       'Fresh travelers arriving from the south road—shall I play the rosemary waltz?',
       'مسافرون جدد يصلون من الطريق الجنوبي… أأعزف لهم لحن إكليل الجبل؟',
     ),
     speech(
-      { right: 2, y: 27, maxW: 34, tail: 'bottom-left' },
+      { right: 2, y: 27, maxW: 34, tail: 'bottom-right' },
       'Play loud, partner! No one leaves our lane cold tonight!',
       'اعزف بملء قلبك يا شريكي! لن يغادر أحدٌ حارتنا جائعاً أو وحيداً الليلة!',
     ),
@@ -275,7 +275,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'لم يبقَ سوى نصف كيسٍ أخير من الدقيق… حتى رفع سامي قارورة إكليل جبلٍ تتوهّج بالدفء.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'We’ve got enough flour for one giant Solstice loaf—and my violin has plenty of summer songs left!',
       'لدينا دقيقٌ يكفي لرغيف شتاءٍ عظيم واحد… وفي كمانتي ما يكفي من ألحان الصيف للبلدة كلها!',
     ),
@@ -361,7 +361,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'طعمه كأنه مروج الصيف والعسل الدافئ… أجمل ليلة شتاءٍ عرفناها على الإطلاق!',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-right' },
+      { x: 2, bottom: 2, maxW: 44, tail: 'top-left' },
       'Here you are, little one—extra rosemary and honey right off the warm stones.',
       'تفضّلي يا صغيرتي… رغيفٌ إضافي بالعسل وإكليل الجبل خارجٌ للتو من الفرن.',
     ),
@@ -383,7 +383,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'وحين انقشعت العاصفة أخيراً، تلألأت نوافذ البلدة كلها بسلامٍ ودفءٍ تحت سماء النجوم.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { right: 2, y: 22, maxW: 36, tail: 'bottom-right' },
       'Not one hearth went dark tonight, Sami—Clara would have loved that melody.',
       'لم ينطفئ موقدٌ واحد الليلة يا سامي… كانت كلارا ستحبّ ذلك اللحن كثيراً.',
     ),
@@ -417,7 +417,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'لم يبقَ لدينا دقيقٌ طازج… كيف نحتفل بليلة حصاد الربيع؟',
     ),
     speech(
-      { x: 2, y: 37, maxW: 26, tail: 'bottom-right' },
+      { x: 2, y: 36, maxW: 24, tail: 'bottom-right' },
       'I picked wild chamomile and brought honey for the harvest loaf!',
       'قطفتُ أزهار البابونج البرّي وأحضرتُ العسل لرغيف الربيع!',
     ),
@@ -454,7 +454,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'وباندفاع الماء المتلألئ تحت النجوم، عادت عجلة الطاحونة تدور بحيويةٍ مبهجة.',
     ),
     speech(
-      { right: 2, y: 53, maxW: 36, tail: 'top-left' },
+      { right: 2, y: 53, maxW: 36, tail: 'top-right' },
       'Look at that river of golden spring flour—finest grind in twenty years!',
       'انظر إلى شلّال دقيق الربيع الذهبي… أنعم طحنٍ شهدناه منذ عشرين عاماً!',
     ),
@@ -464,7 +464,7 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي المخبز، انساب لحن سامي الذهبي داخل عجين البابونج المضفّر.',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 42, tail: 'top-right' },
+      { x: 2, bottom: 2, maxW: 42, tail: 'top-left' },
       'Just pinch the golden braid gently like this, little one—listen to it glow!',
       'اضفري العجين الذهبي برفقٍ هكذا يا صغيرتي… وانظري كيف يتوهّج بالنغم!',
     ),
@@ -491,12 +491,12 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'أتشتمّون عبير البابونج والعسل الدافئ؟ اتبعوا اللحن نحو مخبز منتصف الليل!',
     ),
     speech(
-      { x: 2, y: 68, maxW: 40, tail: 'bottom-right' },
+      { x: 40, y: 67, maxW: 36, tail: 'bottom-right' },
       'Break the harvest bread together—every neighbor helped turn that mill tonight!',
       'تقاسموا رغيف الحصاد معاً… فكل جارٍ في القرية أسهم في تدوير الطاحونة الليلة!',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 42, tail: 'top-right' },
+      { x: 24, bottom: 2, maxW: 38, tail: 'top-right' },
       'Your turn on the strings, young apprentice—play the spring waltz for everyone!',
       'جاء دوركِ على الأوتار يا تلميذتنا الصغيرة… اعزفي لحن الربيع للجميع!',
     ),
@@ -508,17 +508,17 @@ export const MIDNIGHT_BAKER_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت الياسمين الأبيض المتفتح ونهرٍ من النغم المضيء، استقبل الخباز وسامي وتلميذتهما الصغيرة موسم الربيع.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 36, tail: 'bottom-left' },
+      { right: 2, y: 28, maxW: 34, tail: 'bottom-right' },
       'Fresh chamomile loaves on the tray—two violins make the bread rise twice as bright!',
       'أرغفة البابونج الساخنة جاهزة… عزف كمانين يجعل الخبز يرتفع بضياءٍ مضاعف!',
     ),
     speech(
-      { x: 2, y: 31, maxW: 36, tail: 'bottom-right' },
+      { x: 24, y: 32, maxW: 34, tail: 'bottom-right' },
       'Steady bow, steady heart—hear how the stars answer our duet?',
       'قوسٌ ثابت وقلبٌ مطمئن… أتسمعين كيف تجيب النجوم على عزفنا الثنائي؟',
     ),
     speech(
-      { x: 2, y: 45, maxW: 34, tail: 'bottom-right' },
+      { x: 2, y: 46, maxW: 28, tail: 'bottom-right' },
       'Every note smells like warm honey and spring flowers!',
       'كل نغمةٍ تفوح منها رائحة العسل الدافئ وأزهار الربيع!',
     ),

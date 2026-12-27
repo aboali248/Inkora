@@ -338,9 +338,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 16,
+      x: 30,
       y: 15,
-      maxW: 43,
+      maxW: 40,
       tail: 'bottom-right',
       text: {
         en: 'Hand over the Golden Prism, Straw Hat! Whoever commands that beacon rules every sea lane!',
@@ -845,9 +845,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 14,
+      x: 20,
       y: 15,
-      maxW: 38,
+      maxW: 36,
       tail: 'bottom-right',
       text: {
         en: 'Whoa, look at all these tropical fruits! Thanks, everyone—we will eat every single bite!',
