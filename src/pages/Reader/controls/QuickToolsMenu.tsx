@@ -7,19 +7,25 @@ import {
   SlidersHorizontal,
   Volume2,
   VolumeX,
+  Wind,
   X,
 } from 'lucide-react';
 import type { AutoScrollSpeed, FocusInterval, ReaderSettings } from '@/types/reader';
+import type { StoryAmbienceProfile } from '@/services/seed/storyAmbience';
 import { useLang } from '@/contexts/LanguageContext';
+import { pick } from '@/utils/localized';
 import { formatNumber } from '@/utils/format';
 import { cn } from '@/utils/cn';
 
 const FOCUS_INTERVALS: readonly FocusInterval[] = [0, 5, 8, 10];
 const SCROLL_SPEEDS: readonly AutoScrollSpeed[] = ['off', 'slow', 'medium', 'fast'];
+const AMBIENT_LEVELS = [25, 50, 75, 100] as const;
 
 interface QuickToolsMenuProps {
   settings: ReaderSettings;
   hasVoice: boolean;
+  ambience: StoryAmbienceProfile;
+  ambientDucking: boolean;
   fullscreen: boolean;
   dark: boolean;
   onUpdate: (patch: Partial<ReaderSettings>) => void;
@@ -28,10 +34,12 @@ interface QuickToolsMenuProps {
   onClose: () => void;
 }
 
-/** Compact popover grouping related reading & playback modes (Focus, Timer, Voice, Auto-Scroll, View). */
+/** Compact popover grouping related reading & playback modes (Focus, Timer, Voice, Ambience, Auto-Scroll, View). */
 export function QuickToolsMenu({
   settings,
   hasVoice,
+  ambience,
+  ambientDucking,
   fullscreen,
   dark,
   onUpdate,
@@ -139,6 +147,48 @@ export function QuickToolsMenu({
             </span>
           </button>
         )}
+
+        {/* Pure Environmental Ambient Soundscape (No Music) + Auto-Ducking */}
+        <div className="space-y-1.5">
+          <button
+            type="button"
+            onClick={() => onUpdate({ ambientEnabled: !settings.ambientEnabled })}
+            aria-pressed={settings.ambientEnabled}
+            className={cn(
+              rowBtn,
+              settings.ambientEnabled && 'bg-teal-500/15 text-teal-300 ring-1 ring-teal-400/35 hover:bg-teal-500/22',
+            )}
+          >
+            <span className="inline-flex min-w-0 items-center gap-1.5">
+              <Wind className="size-3.5 shrink-0" aria-hidden />
+              <span className="truncate">{t('reader.ambient')}</span>
+            </span>
+            <span className="shrink-0 text-[10px] font-extrabold uppercase">
+              {settings.ambientEnabled ? t('reader.ambientOn') : t('reader.ambientOff')}
+            </span>
+          </button>
+
+          <p className={cn('px-1 text-[10px] leading-snug', dark ? 'text-white/55' : 'text-black/55')}>
+            {pick(ambience.label, lang)}
+            {ambientDucking ? ` · ${t('reader.ambientDucking')}` : ''}
+          </p>
+
+          {settings.ambientEnabled && (
+            <div className="grid grid-cols-4 gap-1" role="group" aria-label={t('reader.ambientVolume')}>
+              {AMBIENT_LEVELS.map((lvl) => (
+                <button
+                  key={lvl}
+                  type="button"
+                  aria-pressed={settings.ambientVolume === lvl}
+                  onClick={() => onUpdate({ ambientVolume: lvl })}
+                  className={chip(settings.ambientVolume === lvl)}
+                >
+                  {formatNumber(lvl, lang)}%
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Auto-Scroll (Vertical Mode) */}
         {isVertical && (

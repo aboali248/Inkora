@@ -7,6 +7,20 @@ const cover = (name: string) => `/covers/${name}.webp`;
 
 export const SEED_MANGA: Manga[] = [
   {
+    id: 'gate-of-three-lanterns', slug: 'gate-of-three-lanterns',
+    title: { en: 'The Gate of Three Lanterns', ar: 'بوابة الفوانيس الثلاثة' },
+    altTitles: ['Bab Zuweila Interactive', 'بوابة الفوانيس الثلاثة — قصة تفاعلية'],
+    cover: cover('gate-of-three-lanterns'), banner: '/stories/gate-of-three-lanterns/images/12.webp',
+    type: 'manga', status: 'completed', year: 2026, rating: 5.0, views: 890000, popularity: 100,
+    authors: ['Inkora Studio'], artists: ['Inkora Studio'], genres: ['fantasy', 'mystery', 'historical'],
+    tags: ['Interactive', '3 Endings', 'Cairo', 'Lanterns', 'Adventure'],
+    description: {
+      en: 'Inkora’s first interactive Choose-Your-Path manga with 3 distinct endings! When the Great Brass Beacon atop Old Cairo’s Bab Zuweila goes dark, young clockmaker Kareem and lantern-painter Salma must decide: slip through the glowing cyan firefly tunnel beneath the cistern, or step out into the moonlight and confront the towering Gate Sentinel. Every decision changes the pages ahead—can you unlock all 3 endings, including the secret Pact of the Three Lanterns?',
+      ar: 'أول قصة مانغا تفاعلية في إنكورا بـ 3 نهايات مختلفة! حين تنطفئ المنارة النحاسية الكبرى أعلى باب زويلة في القاهرة القديمة، يقف صانع الساعات الشاب كريم ورسامة الفوانيس سلمى أمام قرارات مصيرية: هل يتسللان عبر النفق السري المضيء باليراعات أم يواجهان حارس البوابة وجهاً لوجه؟ كل قرارٍ يغيّر مسار الصفحات التالية… هل يمكنك فتح النهايات الثلاث جميعاً بما فيها النهاية السرية «ميثاق الفوانيس الثلاثة»؟',
+    },
+    updatedAt: ago(0), addedAt: ago(0), featured: true,
+  },
+  {
     id: 'one-piece-golden-compass', slug: 'one-piece-golden-compass',
     title: { en: 'One Piece: Island of the Golden Lantern', ar: 'ون بيس: جزيرة الفانوس الذهبي' },
     altTitles: ['One Piece Special Arc', 'Wan Pīsu: Ōgon no Tōdai', 'مغامرة طاقم قبعة القش'],

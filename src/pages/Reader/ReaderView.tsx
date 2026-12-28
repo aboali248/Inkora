@@ -9,6 +9,15 @@ import { useHistory } from '@/contexts/HistoryContext';
 import { adjacentChapters } from '@/services/catalogService';
 import { getStoryBubbles, type StoryBubble } from '@/services/seed/storyBubbles';
 import { getBubbleVoice, hasPageVoice } from '@/services/seed/storyVoices';
+import { getAmbiencePreset, getStoryAmbience } from '@/services/seed/storyAmbience';
+import {
+  getInteractiveStory,
+  loadSavedChoices,
+  loadUnlockedEndings,
+  resolveInteractivePath,
+  saveStoryChoices,
+  unlockStoryEnding,
+} from '@/services/seed/interactiveStories';
 import { cn } from '@/utils/cn';
 import { useReaderSettings } from './hooks/useReaderSettings';
 import { useReaderProgress } from './hooks/useReaderProgress';
@@ -16,17 +25,20 @@ import { useReaderKeyboard } from './hooks/useReaderKeyboard';
 import { useFullscreen } from './hooks/useFullscreen';
 import { useSwipe } from './hooks/useSwipe';
 import { useBubbleVoice, bubbleVoiceKey } from './hooks/useBubbleVoice';
+import { useAmbientSoundscape } from './hooks/useAmbientSoundscape';
 import { nextIndex, prevIndex } from './utils/pageMath';
 import { VerticalView } from './components/VerticalView';
 import { PagedView } from './components/PagedView';
 import { ReaderTopBar, ShowControlsButton } from './components/ReaderTopBar';
 import { ReaderBottomBar, type BottomFocusBarState } from './components/ReaderBottomBar';
 import { ChapterMenu } from './components/ChapterMenu';
+import { InteractiveDecisionCard, InteractiveEndingCard } from './components/InteractiveChoiceBar';
+import { AmbientMenu } from './controls/AmbientMenu';
 import { QuickToolsMenu } from './controls/QuickToolsMenu';
 import { SettingsPanel } from './controls/SettingsPanel';
 import { EndOfChapter } from './controls/EndOfChapter';
 
-type Panel = 'chapters' | 'tools' | 'settings' | null;
+type Panel = 'chapters' | 'tools' | 'settings' | 'ambient' | null;
 
 const INTERACTIVE = 'button,a,input,select,textarea,header,footer,[role="dialog"],[role="radio"],[role="button"],[role="slider"],[data-focus-bar="true"]';
 const SCROLL_PX_PER_SEC: Record<Exclude<AutoScrollSpeed, 'off'>, number> = {
@@ -48,9 +60,47 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
   const voice = useBubbleVoice();
 
   const autoPlayFromPrev = Boolean((location.state as { autoPlayStory?: boolean } | null)?.autoPlayStory);
-  const total = chapter.pages.length;
+  const interactiveDef = useMemo(() => getInteractiveStory(manga.id), [manga.id]);
+  const [interactiveChoices, setInteractiveChoices] = useState<Record<string, string>>(() =>
+    interactiveDef ? loadSavedChoices(manga.id) : {},
+  );
+  const [unlockedEndings, setUnlockedEndings] = useState<string[]>(() =>
+    interactiveDef ? loadUnlockedEndings(manga.id) : [],
+  );
+
+  // Sync saved choices / unlocked endings if navigating to another manga.
+  useEffect(() => {
+    if (interactiveDef) {
+      setInteractiveChoices(loadSavedChoices(manga.id));
+      setUnlockedEndings(loadUnlockedEndings(manga.id));
+    } else {
+      setInteractiveChoices({});
+      setUnlockedEndings([]);
+    }
+  }, [interactiveDef, manga.id]);
+
+  const resolvedInteractive = useMemo(
+    () => (interactiveDef ? resolveInteractivePath(interactiveDef, interactiveChoices) : null),
+    [interactiveDef, interactiveChoices],
+  );
+
+  const activePages = resolvedInteractive ? resolvedInteractive.pages : chapter.pages;
+  const total = activePages.length;
   const paged = settings.mode !== 'vertical';
   const rtl = settings.direction === 'rtl';
+
+  const storyDefaultAmbience = useMemo(() => getStoryAmbience(manga.id), [manga.id]);
+  const ambience = useMemo(
+    () => (settings.ambientPreset === 'auto' ? storyDefaultAmbience : getAmbiencePreset(settings.ambientPreset)),
+    [settings.ambientPreset, storyDefaultAmbience],
+  );
+  const anyVoiceSpeaking = Boolean(voice.playingKey && !voice.isPaused);
+  const ambient = useAmbientSoundscape({
+    src: ambience.audio,
+    enabled: settings.ambientEnabled,
+    volume: settings.ambientVolume,
+    isDucking: anyVoiceSpeaking,
+  });
 
   const mangaChapters = useMemo(
     () => chapters.filter((c) => c.mangaId === manga.id).sort((a, b) => a.number - b.number),
@@ -62,8 +112,17 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
     return { prev: adj.prev, next: adj.next };
   }, [chapters, chapter.id]);
 
-  // Continuous story-wide bubble numbering across every chapter & page of this manga.
+  // Continuous story-wide bubble numbering across every chapter & page (or active interactive path).
   const { pageBubbleOffsets, storyTotalBubbles } = useMemo(() => {
+    if (interactiveDef) {
+      let local = 0;
+      const offsets = activePages.map((src) => {
+        const start = local;
+        local += getStoryBubbles(src)?.length ?? 0;
+        return start;
+      });
+      return { pageBubbleOffsets: offsets, storyTotalBubbles: local };
+    }
     let running = 0;
     let offsets: number[] = [];
     for (const ch of mangaChapters) {
@@ -89,7 +148,7 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
       running = local;
     }
     return { pageBubbleOffsets: offsets, storyTotalBubbles: running };
-  }, [mangaChapters, chapter.id, chapter.pages]);
+  }, [interactiveDef, activePages, mangaChapters, chapter.id, chapter.pages]);
 
   const hasVoice = useMemo(() => chapter.pages.some((src) => hasPageVoice(src, lang)), [chapter.pages, lang]);
 
@@ -101,6 +160,16 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
       : 0;
 
   const [index, setIndex] = useState(resumePage);
+
+  // Unlock interactive ending persistently as soon as the reader reaches an ending page.
+  useEffect(() => {
+    if (!interactiveDef || !resolvedInteractive?.reachedEnding) return;
+    const endingId = resolvedInteractive.reachedEnding.id;
+    const lastIdx = resolvedInteractive.pages.length - 1;
+    if (index >= lastIdx) {
+      setUnlockedEndings(unlockStoryEnding(manga.id, endingId));
+    }
+  }, [interactiveDef, resolvedInteractive, index, manga.id]);
   const [focusStep, setFocusStep] = useState(0);
   const [focusPaused, setFocusPaused] = useState(false);
   const [storyPlaying, setStoryPlaying] = useState(() => autoPlayFromPrev && hasVoice);
@@ -159,13 +228,16 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
     }
   }, [settings.voiceEnabled, voice.stop, clearStoryAdvanceTimer]);
 
-  const currentPageSrc = chapter.pages[index] ?? '';
+  const currentPageSrc = activePages[index] ?? '';
   const currentBubbles = getStoryBubbles(currentPageSrc) ?? [];
   const currentBubbleCount = currentBubbles.length;
   const activeBubble = currentBubbles[focusStep];
   const activeVoiceMeta = currentPageSrc ? getBubbleVoice(currentPageSrc, focusStep) : null;
   const activeHasClip = Boolean(activeVoiceMeta?.audio[lang]);
   const globalFocusNumber = (pageBubbleOffsets[index] ?? 0) + focusStep + 1;
+  const isAtPendingDecision = Boolean(
+    resolvedInteractive?.pendingDecision && currentPageSrc === resolvedInteractive.pendingDecision.page,
+  );
 
   const seek = useCallback(
     (target: number) => {
@@ -179,9 +251,10 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
 
   const next = useCallback(() => {
     const n = nextIndex(index, total, settings.mode);
-    if (n === null) setEnded(true);
-    else seek(n);
-  }, [index, total, settings.mode, seek]);
+    if (n === null) {
+      if (!isAtPendingDecision) setEnded(true);
+    } else seek(n);
+  }, [index, total, settings.mode, seek, isAtPendingDecision]);
 
   const prev = useCallback(() => {
     if (ended) return setEnded(false);
@@ -198,10 +271,12 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
     } else if (index < total - 1) {
       pendingFocusStepRef.current = 0;
       seek(index + 1);
+    } else if (isAtPendingDecision) {
+      setStoryPaused(true);
     } else {
       setEnded(true);
     }
-  }, [clearStoryAdvanceTimer, currentBubbleCount, focusStep, index, total, next, seek]);
+  }, [clearStoryAdvanceTimer, currentBubbleCount, focusStep, index, total, next, seek, isAtPendingDecision]);
 
   const stepFocusPrev = useCallback(() => {
     clearStoryAdvanceTimer();
@@ -209,12 +284,12 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
     if (focusStep > 0) {
       setFocusStep((s) => s - 1);
     } else if (index > 0) {
-      const prevSrc = chapter.pages[index - 1] ?? '';
+      const prevSrc = activePages[index - 1] ?? '';
       const prevCount = getStoryBubbles(prevSrc)?.length ?? 1;
       pendingFocusStepRef.current = Math.max(0, prevCount - 1);
       seek(index - 1);
     }
-  }, [clearStoryAdvanceTimer, focusStep, index, chapter.pages, seek]);
+  }, [clearStoryAdvanceTimer, focusStep, index, activePages, seek]);
 
   const advanceStoryAfterVoice = useCallback(
     (delayMs = STORY_BEAT_MS) => {
@@ -226,16 +301,19 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         } else if (index < total - 1) {
           pendingFocusStepRef.current = 0;
           seek(index + 1);
+        } else if (isAtPendingDecision) {
+          // Wait warmly at the decision card for the reader to choose their path!
+          setStoryPaused(true);
         } else if (nextChapter && nextChapter.pages.some((p) => hasPageVoice(p, lang))) {
           navigate(`/read/${nextChapter.id}`, { state: { autoPlayStory: true } });
         } else {
           setStoryPlaying(false);
           setStoryPaused(false);
-          setEnded(true);
+          if (!interactiveDef) setEnded(true);
         }
       }, delayMs);
     },
-    [clearStoryAdvanceTimer, focusStep, currentBubbleCount, index, total, seek, nextChapter, lang, navigate],
+    [clearStoryAdvanceTimer, focusStep, currentBubbleCount, index, total, seek, isAtPendingDecision, nextChapter, lang, navigate, interactiveDef],
   );
 
   const stepFocusNextRef = useRef(stepFocusNext);
@@ -253,12 +331,12 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
     if (focusStep + 1 < currentBubbleCount && currentPageSrc) {
       voice.preload(currentPageSrc, focusStep + 1, lang);
     } else if (index + 1 < total) {
-      const nextSrc = chapter.pages[index + 1];
+      const nextSrc = activePages[index + 1];
       if (nextSrc) voice.preload(nextSrc, 0, lang);
     } else if (nextChapter?.pages[0]) {
       voice.preload(nextChapter.pages[0], 0, lang);
     }
-  }, [hasVoice, storyPlaying, settings.focusMode, settings.voiceEnabled, currentPageSrc, focusStep, currentBubbleCount, index, total, chapter.pages, nextChapter, lang, voice.preload]);
+  }, [hasVoice, storyPlaying, settings.focusMode, settings.voiceEnabled, currentPageSrc, focusStep, currentBubbleCount, index, total, activePages, nextChapter, lang, voice.preload]);
 
   // Play generated studio MP3 automatically in Story Mode or Focus Mode.
   useEffect(() => {
@@ -401,6 +479,7 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
 
   const startOrToggleStoryPlay = useCallback(() => {
     if (!hasVoice) return;
+    if (settings.ambientEnabled) ambient.playNow();
     if (!storyPlaying) {
       clearStoryAdvanceTimer();
       setEnded(false);
@@ -417,7 +496,7 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
       setStoryPaused(true);
       voice.pause();
     }
-  }, [hasVoice, storyPlaying, storyPaused, clearStoryAdvanceTimer, update, voice]);
+  }, [hasVoice, settings.ambientEnabled, ambient, storyPlaying, storyPaused, clearStoryAdvanceTimer, update, voice]);
 
   const stopStoryPlay = useCallback(() => {
     clearStoryAdvanceTimer();
@@ -429,7 +508,7 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
   const handlePlayBubbleVoice = useCallback(
     (pageSrc: string, bubbleIdx: number, _bubble: StoryBubble) => {
       if (storyPlaying) {
-        const pageIdx = chapter.pages.indexOf(pageSrc);
+        const pageIdx = activePages.indexOf(pageSrc);
         if (pageIdx !== -1) {
           clearStoryAdvanceTimer();
           setStoryPaused(false);
@@ -444,7 +523,110 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
       }
       voice.toggle(pageSrc, bubbleIdx, lang);
     },
-    [storyPlaying, chapter.pages, clearStoryAdvanceTimer, index, lang, voice],
+    [storyPlaying, activePages, clearStoryAdvanceTimer, index, lang, voice],
+  );
+
+  const handleChooseBranch = useCallback(
+    (decisionPage: string, choiceId: string) => {
+      if (!interactiveDef) return;
+      clearStoryAdvanceTimer();
+      voice.stop();
+      // Keep decisions strictly upstream of `decisionPage`, then set this choice cleanly.
+      const prevResolved = resolveInteractivePath(interactiveDef, interactiveChoices);
+      const nextChoices: Record<string, string> = {};
+      for (const d of prevResolved.activeDecisions) {
+        if (d.page === decisionPage) break;
+        nextChoices[d.page] = d.choiceId;
+      }
+      nextChoices[decisionPage] = choiceId;
+      saveStoryChoices(manga.id, nextChoices);
+      setInteractiveChoices(nextChoices);
+      setEnded(false);
+
+      const nextResolved = resolveInteractivePath(interactiveDef, nextChoices);
+      const decIdx = nextResolved.pages.indexOf(decisionPage);
+      const targetIdx = decIdx >= 0 && decIdx + 1 < nextResolved.pages.length ? decIdx + 1 : 0;
+      pendingFocusStepRef.current = 0;
+      setIndex(targetIdx);
+      setJump((j) => ({ index: targetIdx, nonce: j.nonce + 1 }));
+      if (storyPlaying) setStoryPaused(false);
+    },
+    [interactiveDef, interactiveChoices, manga.id, clearStoryAdvanceTimer, voice, storyPlaying],
+  );
+
+  const handleRewindLastChoice = useCallback(() => {
+    if (!interactiveDef || !resolvedInteractive) return;
+    const decisions = resolvedInteractive.activeDecisions;
+    if (decisions.length === 0) return;
+    const last = decisions[decisions.length - 1]!;
+    clearStoryAdvanceTimer();
+    voice.stop();
+    const nextChoices: Record<string, string> = {};
+    for (let i = 0; i < decisions.length - 1; i += 1) {
+      nextChoices[decisions[i]!.page] = decisions[i]!.choiceId;
+    }
+    saveStoryChoices(manga.id, nextChoices);
+    setInteractiveChoices(nextChoices);
+    setEnded(false);
+    pendingFocusStepRef.current = 0;
+    setIndex(last.pageIndex);
+    setJump((j) => ({ index: last.pageIndex, nonce: j.nonce + 1 }));
+    if (storyPlaying) setStoryPaused(true);
+  }, [interactiveDef, resolvedInteractive, manga.id, clearStoryAdvanceTimer, voice, storyPlaying]);
+
+  const handleRestartInteractive = useCallback(() => {
+    if (!interactiveDef) return;
+    clearStoryAdvanceTimer();
+    voice.stop();
+    saveStoryChoices(manga.id, {});
+    setInteractiveChoices({});
+    setEnded(false);
+    pendingFocusStepRef.current = 0;
+    setIndex(0);
+    setJump((j) => ({ index: 0, nonce: j.nonce + 1 }));
+    if (storyPlaying) setStoryPaused(false);
+  }, [interactiveDef, manga.id, clearStoryAdvanceTimer, voice, storyPlaying]);
+
+  const renderInteractiveAfterPage = useCallback(
+    (pageSrc: string) => {
+      if (!interactiveDef) return null;
+      const node = interactiveDef.nodes[pageSrc];
+      if (!node) return null;
+      if (node.choices && node.choices.length > 0) {
+        return (
+          <InteractiveDecisionCard
+            node={node}
+            selectedChoiceId={interactiveChoices[pageSrc]}
+            onChoose={handleChooseBranch}
+            dark={dark}
+          />
+        );
+      }
+      if (node.ending) {
+        return (
+          <InteractiveEndingCard
+            def={interactiveDef}
+            ending={node.ending}
+            unlockedIds={unlockedEndings}
+            canRewind={(resolvedInteractive?.activeDecisions.length ?? 0) > 0}
+            onRewindLastChoice={handleRewindLastChoice}
+            onRestartStory={handleRestartInteractive}
+            dark={dark}
+          />
+        );
+      }
+      return null;
+    },
+    [
+      interactiveDef,
+      interactiveChoices,
+      handleChooseBranch,
+      dark,
+      unlockedEndings,
+      resolvedInteractive,
+      handleRewindLastChoice,
+      handleRestartInteractive,
+    ],
   );
 
   const goChapter = useCallback(
@@ -545,7 +727,7 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
       >
         {settings.mode === 'vertical' ? (
           <VerticalView
-            pages={chapter.pages}
+            pages={activePages}
             pageBubbleOffsets={pageBubbleOffsets}
             fit={settings.fit}
             initialIndex={resumePage}
@@ -570,15 +752,18 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
             playingVoiceKey={voice.isPaused ? null : voice.playingKey}
             onPlayVoice={handlePlayBubbleVoice}
             zoom={settings.zoom}
+            renderAfterPage={interactiveDef ? renderInteractiveAfterPage : undefined}
           >
-            <div className="w-full max-w-3xl px-4 pt-6">
-              <EndOfChapter manga={manga} chapter={chapter} next={nextChapter} onNext={() => goChapter(nextChapter)} onBack={() => undefined} />
-            </div>
+            {!interactiveDef && (
+              <div className="w-full max-w-3xl px-4 pt-6">
+                <EndOfChapter manga={manga} chapter={chapter} next={nextChapter} onNext={() => goChapter(nextChapter)} onBack={() => undefined} />
+              </div>
+            )}
           </VerticalView>
         ) : (
           <>
             <PagedView
-              pages={chapter.pages}
+              pages={activePages}
               pageBubbleOffsets={pageBubbleOffsets}
               index={index}
               mode={settings.mode}
@@ -596,8 +781,9 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
               playingVoiceKey={voice.isPaused ? null : voice.playingKey}
               onPlayVoice={handlePlayBubbleVoice}
               zoom={settings.zoom}
+              renderAfterPage={interactiveDef ? renderInteractiveAfterPage : undefined}
             />
-            {ended && (
+            {ended && !interactiveDef && (
               <div className="absolute inset-0 grid place-items-center bg-black/50 p-4 backdrop-blur-sm animate-fade-up">
                 <EndOfChapter manga={manga} chapter={chapter} next={nextChapter} onNext={() => goChapter(nextChapter)} onBack={() => undefined} />
               </div>
@@ -614,10 +800,18 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         hasVoice={hasVoice}
         storyPlaying={storyPlaying}
         storyPaused={storyPaused}
+        ambience={ambience}
+        ambientActive={ambient.active}
+        ambientDucking={ambient.isDucking}
         panel={panel}
         settings={settings}
         onToggleStoryPlay={startOrToggleStoryPlay}
-        onPanel={(p) => setPanel((cur) => (cur === p ? null : p))}
+        onPanel={(p) => {
+          if (p === 'ambient' && settings.ambientEnabled && !ambient.active) {
+            ambient.playNow();
+          }
+          setPanel((cur) => (cur === p ? null : p));
+        }}
       />
 
       {autoScrolling && !controlsOn && (
@@ -646,10 +840,30 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
       {panel === 'chapters' && (
         <ChapterMenu chapters={mangaChapters} currentId={chapter.id} dark={dark} onClose={() => setPanel(null)} />
       )}
+      {panel === 'ambient' && (
+        <AmbientMenu
+          settings={settings}
+          storyDefault={storyDefaultAmbience}
+          ambientDucking={ambient.isDucking}
+          dark={dark}
+          onSelectPreset={(choice) => {
+            update({ ambientPreset: choice, ambientEnabled: true });
+            if (choice === settings.ambientPreset && !ambient.active) ambient.playNow();
+          }}
+          onToggleEnabled={() => update({ ambientEnabled: !settings.ambientEnabled })}
+          onVolume={(vol) => {
+            update({ ambientVolume: vol, ambientEnabled: true });
+            if (!ambient.active) ambient.playNow();
+          }}
+          onClose={() => setPanel(null)}
+        />
+      )}
       {panel === 'tools' && (
         <QuickToolsMenu
           settings={settings}
           hasVoice={hasVoice}
+          ambience={ambience}
+          ambientDucking={ambient.isDucking}
           fullscreen={fullscreen}
           dark={dark}
           onUpdate={(patch) => {
@@ -663,7 +877,15 @@ export function ReaderView({ manga, chapter }: { manga: Manga; chapter: Chapter 
         />
       )}
       {panel === 'settings' && (
-        <SettingsPanel settings={settings} hasVoice={hasVoice} onChange={update} onClose={() => setPanel(null)} dark={dark} />
+        <SettingsPanel
+          settings={settings}
+          hasVoice={hasVoice}
+          ambience={ambience}
+          ambientDucking={ambient.isDucking}
+          onChange={update}
+          onClose={() => setPanel(null)}
+          dark={dark}
+        />
       )}
     </div>
   );

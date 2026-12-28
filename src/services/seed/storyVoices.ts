@@ -19,6 +19,7 @@ import { CORAL_POSTMAN_SPEAKERS, CORAL_POSTMAN_VOICE_MAP } from './bubbles/coral
 import { WINTER_WOLF_FLUTE_SPEAKERS, WINTER_WOLF_FLUTE_VOICE_MAP } from './bubbles/winterWolfFluteVoice';
 import { CLOUD_SHEPHERD_SPEAKERS, CLOUD_SHEPHERD_VOICE_MAP } from './bubbles/cloudShepherdVoice';
 import { JADE_DRAGON_APOTHECARY_SPEAKERS, JADE_DRAGON_APOTHECARY_VOICE_MAP } from './bubbles/jadeDragonApothecaryVoice';
+import { GATE_OF_THREE_LANTERNS_SPEAKERS, GATE_OF_THREE_LANTERNS_VOICE_MAP } from './bubbles/gateOfThreeLanternsVoice';
 
 export interface SpeakerProfile {
   id: string;
@@ -62,6 +63,7 @@ const REGISTRIES: readonly StoryVoiceRegistry[] = [
   { profiles: WINTER_WOLF_FLUTE_SPEAKERS, pages: WINTER_WOLF_FLUTE_VOICE_MAP },
   { profiles: CLOUD_SHEPHERD_SPEAKERS, pages: CLOUD_SHEPHERD_VOICE_MAP },
   { profiles: JADE_DRAGON_APOTHECARY_SPEAKERS, pages: JADE_DRAGON_APOTHECARY_VOICE_MAP },
+  { profiles: GATE_OF_THREE_LANTERNS_SPEAKERS, pages: GATE_OF_THREE_LANTERNS_VOICE_MAP },
 ];
 
 export function getBubbleVoice(pageSrc: string, bubbleIdx: number): BubbleVoiceMeta | null {

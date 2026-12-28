@@ -12,6 +12,9 @@ const DEFAULTS: ReaderSettings = {
   focusMode: false,
   focusInterval: 0,
   voiceEnabled: true,
+  ambientEnabled: true,
+  ambientVolume: 50,
+  ambientPreset: 'auto',
   autoScroll: 'off',
   zoom: 100,
 };

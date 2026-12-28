@@ -822,6 +822,26 @@ export const STORY_CHAPTERS: Record<string, StoryChapterDef[]> = {
       ],
     },
   ],
+  'gate-of-three-lanterns': [
+    {
+      number: 1,
+      title: { en: 'Interactive Story · 3 Endings', ar: 'قصة تفاعلية · 3 نهايات' },
+      pages: [
+        '/stories/gate-of-three-lanterns/images/01.webp',
+        '/stories/gate-of-three-lanterns/images/02.webp',
+        '/stories/gate-of-three-lanterns/images/03.webp',
+        '/stories/gate-of-three-lanterns/images/04.webp',
+        '/stories/gate-of-three-lanterns/images/05.webp',
+        '/stories/gate-of-three-lanterns/images/06.webp',
+        '/stories/gate-of-three-lanterns/images/07.webp',
+        '/stories/gate-of-three-lanterns/images/08.webp',
+        '/stories/gate-of-three-lanterns/images/09.webp',
+        '/stories/gate-of-three-lanterns/images/10.webp',
+        '/stories/gate-of-three-lanterns/images/11.webp',
+        '/stories/gate-of-three-lanterns/images/12.webp',
+      ],
+    },
+  ],
 };
 
 /** Flattened list of all unique story pages per title, in reading order. */
