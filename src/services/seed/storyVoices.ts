@@ -12,6 +12,13 @@ import { IRON_SPEAKER_PROFILES, IRON_VOICES } from './bubbles/ironVoice';
 import { MIDNIGHT_BAKER_SPEAKER_PROFILES, MIDNIGHT_BAKER_VOICES } from './bubbles/midnightBakerVoice';
 import { PAPER_WINGS_SPEAKER_PROFILES, PAPER_WINGS_VOICES } from './bubbles/paperWingsVoice';
 import { CLOCKWORK_CAT_SPEAKERS, CLOCKWORK_CAT_VOICE_MAP } from './bubbles/clockworkCatVoice';
+import { LAST_TRAIN_ZERO_SPEAKERS, LAST_TRAIN_ZERO_VOICE_MAP } from './bubbles/lastTrainZeroVoice';
+import { SANDGLASS_SCRIBE_SPEAKERS, SANDGLASS_SCRIBE_VOICE_MAP } from './bubbles/sandglassScribeVoice';
+import { TINY_GHOST_UMBRELLA_SPEAKERS, TINY_GHOST_UMBRELLA_VOICE_MAP } from './bubbles/tinyGhostUmbrellaVoice';
+import { CORAL_POSTMAN_SPEAKERS, CORAL_POSTMAN_VOICE_MAP } from './bubbles/coralPostmanVoice';
+import { WINTER_WOLF_FLUTE_SPEAKERS, WINTER_WOLF_FLUTE_VOICE_MAP } from './bubbles/winterWolfFluteVoice';
+import { CLOUD_SHEPHERD_SPEAKERS, CLOUD_SHEPHERD_VOICE_MAP } from './bubbles/cloudShepherdVoice';
+import { JADE_DRAGON_APOTHECARY_SPEAKERS, JADE_DRAGON_APOTHECARY_VOICE_MAP } from './bubbles/jadeDragonApothecaryVoice';
 
 export interface SpeakerProfile {
   id: string;
@@ -48,6 +55,13 @@ const REGISTRIES: readonly StoryVoiceRegistry[] = [
   { profiles: MIDNIGHT_BAKER_SPEAKER_PROFILES, pages: MIDNIGHT_BAKER_VOICES },
   { profiles: PAPER_WINGS_SPEAKER_PROFILES, pages: PAPER_WINGS_VOICES },
   { profiles: CLOCKWORK_CAT_SPEAKERS, pages: CLOCKWORK_CAT_VOICE_MAP },
+  { profiles: LAST_TRAIN_ZERO_SPEAKERS, pages: LAST_TRAIN_ZERO_VOICE_MAP },
+  { profiles: SANDGLASS_SCRIBE_SPEAKERS, pages: SANDGLASS_SCRIBE_VOICE_MAP },
+  { profiles: TINY_GHOST_UMBRELLA_SPEAKERS, pages: TINY_GHOST_UMBRELLA_VOICE_MAP },
+  { profiles: CORAL_POSTMAN_SPEAKERS, pages: CORAL_POSTMAN_VOICE_MAP },
+  { profiles: WINTER_WOLF_FLUTE_SPEAKERS, pages: WINTER_WOLF_FLUTE_VOICE_MAP },
+  { profiles: CLOUD_SHEPHERD_SPEAKERS, pages: CLOUD_SHEPHERD_VOICE_MAP },
+  { profiles: JADE_DRAGON_APOTHECARY_SPEAKERS, pages: JADE_DRAGON_APOTHECARY_VOICE_MAP },
 ];
 
 export function getBubbleVoice(pageSrc: string, bubbleIdx: number): BubbleVoiceMeta | null {

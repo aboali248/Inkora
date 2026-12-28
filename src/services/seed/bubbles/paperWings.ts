@@ -108,7 +108,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'فتساقط دخان الفحم الأسود الكثيف فوق الميناء الساحلي المذعور.',
     ),
     speech(
-      { x: 2, y: 57, maxW: 44, tail: 'bottom-left' },
+      { x: 6, y: 57, maxW: 40, tail: 'bottom-left' },
       'Your quaint village post is finished! Hand over the sky-routes to our steamships—unless that toy glider beats us to Cloud Spire!',
       'انتهى عهد بريد قريتكم البدائي! سلّمونا طرق السماء… إلا إن سبقتنا تلك اللعبة الورقية إلى برج السحاب!',
     ),
@@ -309,7 +309,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'هبوطٌ سلس على الرصيف… لم ينكسر حتى ضلع خيزرانٍ واحد هذه المرة!',
     ),
     speech(
-      { x: 2, y: 57, maxW: 44, tail: 'bottom-left' },
+      { x: 7, y: 57, maxW: 40, tail: 'bottom-left' },
       'I called your craft a toy… yet your paper wings saved my crew and my ship. Please accept my deepest apology.',
       'لقد سمّيت حرفتكِ لعبةً… ومع ذلك أنقذت أجنحتكِ الورقية طاقمي وسفينتي. أرجو أن تقبلي خالص اعتذاري.',
     ),
@@ -488,7 +488,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الغروب الذهبي، أضاء جرف الطواحين والجزيرة الزمردية فوق بحرٍ واحد.',
     ),
     speech(
-      { x: 36, y: 20, maxW: 34, tail: 'bottom-right' },
+      { x: 38, y: 19, maxW: 32, tail: 'bottom-right' },
       'Look—our squadron and winged airship are carrying shared mail home!',
       'انظري… سربنا والمنطاد المجنّح يحملان أول بريدٍ مشترك بين الجزيرتين!',
     ),
@@ -498,7 +498,7 @@ export const PAPER_WINGS_BUBBLES: Record<string, StoryBubble[]> = {
       'غداً نرسم خريطة الجزر الجنوبية… أمستعدةٌ لتكوني أحدث ساعية سحابٍ معنا؟!',
     ),
     speech(
-      { right: 2, y: 35, maxW: 34, tail: 'bottom-right' },
+      { right: 2, y: 37, maxW: 32, tail: 'bottom-left' },
       'Lead the way, Kai—no horizon is too far for paper wings!',
       'تقدّمينا يا كاي… فلا أفقٌ بعيدٌ على أجنحة الورق!',
     ),

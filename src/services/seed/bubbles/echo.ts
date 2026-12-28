@@ -253,7 +253,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'وقبل أن تبلغ راي لوحة التشغيل، رفع إيكو رأسه العتيق وحده… وتوهّجت عيناه بضوءٍ كهرماني وأزرق دافئ.',
     ),
     speech(
-      { x: 22, bottom: 2, maxW: 44, tail: 'top-right' },
+      { right: 12, bottom: 2, maxW: 40, tail: 'top-right' },
       'You heard them too, old partner… you never could ignore a call for help, could you?',
       'لقد سمعتهم أنت أيضاً يا رفيقي القديم… لم تستطع يوماً تجاهل نداء استغاثة، أليس كذلك؟',
     ),
@@ -334,7 +334,7 @@ export const ECHO_BUBBLES: Record<string, StoryBubble[]> = {
       'شكراً لك يا وحدة 07!! شكراً لأنك أنقذت عبّارتنا!!',
     ),
     speech(
-      { x: 2, y: 41, maxW: 36, tail: 'bottom-left' },
+      { x: 8, y: 41, maxW: 34, tail: 'bottom-left' },
       'These white flowers are for your giant friend, Miss Pilot!',
       'هذه الزهور البيضاء لصديقك العملاق يا آنسة الطيارة!',
     ),

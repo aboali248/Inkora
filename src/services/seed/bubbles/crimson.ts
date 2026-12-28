@@ -324,12 +324,12 @@ export const CRIMSON_BUBBLES: Record<string, StoryBubble[]> = {
   ],
   '/stories/crimson-orchard/images/15.webp': [
     narr(
-      { x: 2, y: 2, maxW: 42 },
+      { right: 2, y: 2, maxW: 40 },
       'That afternoon, classmates and teachers gathered in the sunlit orchard as Yuna and her new friend lowered a slender apple sapling into the earth.',
       'وفي ذلك المساء، اجتمع الطلاب والمعلمون في البستان المشمس بينما غرست يونا وصديقتها الجديدة شتلة تفاحٍ فتية في التراب.',
     ),
     speech(
-      { x: 46, y: 2, maxW: 38, tail: 'bottom-left' },
+      { x: 18, y: 2, maxW: 36, tail: 'bottom-left' },
       'Easy now—set the roots deep beside the five old trees so she has plenty of sunlight!',
       'برفقٍ الآن… ثبّتا الجذور جيداً بجوار الأشجار الخمس العتيقة لتنال نصيبها من الشمس!',
     ),

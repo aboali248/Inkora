@@ -234,7 +234,7 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي صباح الربيع التالي، زيّنا معاً سقف العربة الخشبي بفوانيس مرسومة بأزهار الكرز.',
     ),
     speech(
-      { right: 2, y: 50, maxW: 40, tail: 'top-left' },
+      { right: 2, y: 50, maxW: 40, tail: 'top-right' },
       'Careful on that stool, chef—if you drop my hand-painted lantern, you owe me double broth!',
       'احذر فوق المقعد أيها الطاهي… إن أسقطت فانوسي المرسوم فستدين لي بطبقين!',
     ),
@@ -393,12 +393,12 @@ export const LANTERN_BUBBLES: Record<string, StoryBubble[]> = {
       'وبعد انطفاء آخر شرارةٍ في السماء، رافقتهما اليراعات الذهبية عائدين في زقاق الفوانيس الهادئ.',
     ),
     speech(
-      { right: 4, y: 18, maxW: 38, tail: 'bottom-left' },
+      { right: 4, y: 24, maxW: 38, tail: 'bottom-left' },
       'Remember when we were just two strangers hiding under one clear umbrella?',
       'أتذكر حين كنا مجرّد غريبين يحتميان تحت مظلةٍ شفافةٍ واحدة؟',
     ),
     speech(
-      { x: 2, y: 22, maxW: 36, tail: 'bottom-right' },
+      { x: 4, y: 29, maxW: 36, tail: 'bottom-right' },
       'Best rainstorm of my life—every season since has shone brighter because of you.',
       'كانت أجمل عاصفة مطرٍ في حياتي… فكل فصلٍ منذ ذلك اليوم أشرق بكِ.',
     ),

@@ -401,7 +401,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'انظروا فوق الأسطح… الرذاذ الدافئ يبدّد آخر بقايا الدخان الرمادي!',
     ),
     speech(
-      { x: 38, y: 68, maxW: 38, tail: 'bottom-right' },
+      { x: 28, y: 68, maxW: 36, tail: 'bottom-left' },
       'Grandpa, look!! A golden clockwork butterfly landed right by our blooming window!',
       'جدي، انظر!! فراشةٌ ذهبية ميكانيكية تحلّق قرب نافذتنا المزهرة!',
     ),
@@ -418,7 +418,7 @@ export const IRON_BUBBLES: Record<string, StoryBubble[]> = {
       'وبعد أسابيع، تعانقت الورود الوردية الحية مع شجرة الصفصاف النحاسية تحت قبة السماء المفتوحة.',
     ),
     speech(
-      { x: 34, y: 33, maxW: 36, tail: 'bottom-left' },
+      { x: 35, y: 40, maxW: 36, tail: 'bottom-left' },
       'Look at all those families strolling through the fountains—not a single locked gate left!',
       'انظروا إلى العائلات تتنزه قرب النوافير… لم تبقَ بوابةٌ مغلقة واحدة!',
     ),

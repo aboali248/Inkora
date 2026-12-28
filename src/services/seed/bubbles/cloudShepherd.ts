@@ -69,7 +69,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'لم تكن مشاغباً قط… بل شعرت بمدى عطش هذا الوادي كله!',
     ),
     narr(
-      { x: 2, y: 44, maxW: 32 },
+      { x: 2, y: 44, maxW: 26 },
       'Sami lifted his brass-bell crook as the joyful gray lamb swelled into a gentle rain-pillow.',
       'رفع سامي عصاه النحاسية فانتفخ الخروف الصغير فرحاً كوسادة مطرٍ لطيفة.',
     ),
@@ -145,7 +145,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'هبوطٌ هادئ يا نيمبو! ثمة من يسرع لاستقبالنا بالفعل!',
     ),
     speech(
-      { x: 5, bottom: 3, maxW: 42, tail: 'top-right' },
+      { x: 5, bottom: 3, maxW: 38, tail: 'top-right' },
       'Oh, thank the skies—the young cloud shepherd! Please come see what has blocked our wind-gate!',
       'يا لحسن الحظ، راعي الغيوم الشاب! أرجوك تعال لترى ما سدّ بوابة الريح عندنا!',
     ),
@@ -199,7 +199,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'رائع!! انظروا إلى ذلك النسيم الزمردي يندفع بقوةٍ عبر بوابة الريح الآن!',
     ),
     speech(
-      { x: 35, y: 65, maxW: 30, tail: 'bottom-left' },
+      { x: 36, y: 65, maxW: 30, tail: 'bottom-right' },
       'Every peach branch is blooming at once—and we made a gentle new friend!',
       'كل أغصان الخوخ تتفتّح دفعةً واحدة… وكسبنا ألطف صديقٍ جديد!',
     ),
@@ -348,7 +348,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'انتبه لذلك الضباب الفضي الدوار حول منارة جرس الشمس… إنه يربك الرياح!',
     ),
     speech(
-      { right: 6, y: 57, maxW: 38, tail: 'top-left' },
+      { right: 6, y: 57, maxW: 38, tail: 'top-right' },
       'Those crosswinds are fierce! Half the racers can barely keep their sails steady!',
       'الرياح المتقاطعة عنيفةٌ جداً! بالكاد يستطيع المتسابقون تثبيت أشرعتهم!',
     ),
@@ -392,7 +392,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
   ],
   '/stories/cloud-shepherd/images/14.webp': [
     narr(
-      { x: 6, y: 4, maxW: 32 },
+      { x: 2, y: 2, maxW: 26 },
       'Sami’s glowing golden notes wrapped softly around the whirl-cloud, unwinding its fury into harmless sparkling mist.',
       'التفّت نغمات سامي الذهبية برفق حول الدوامة ففكّكت غضبها إلى ضبابٍ مضيءٍ هادئ.',
     ),
@@ -429,7 +429,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الغروب، حلّقت الفوانيس الذهبية فوق المرفأ بينما تُوِّج الكبش اللطيف بالإكليل.',
     ),
     speech(
-      { x: 2, y: 17, maxW: 42, tail: 'bottom-left' },
+      { x: 2, y: 31, maxW: 34, tail: 'bottom-left' },
       'A true sky-sailor never leaves a friend in a storm—this Harbor Wreath belongs to all of you!',
       'البحّار الحقيقي لا يترك صديقاً في العاصفة أبداً… إكليل المرفأ هذا ملككم جميعاً!',
     ),
@@ -439,7 +439,7 @@ export const CLOUD_SHEPHERD_BUBBLES: Record<string, StoryBubble[]> = {
       'نخب أسرع كبش غيمٍ وأطيب راعٍ في السماء بأسرها!!',
     ),
     speech(
-      { x: 2, bottom: 20, maxW: 44, tail: 'top-right' },
+      { x: 16, bottom: 22, maxW: 44, tail: 'top-right' },
       'Wait until you see the compass charm the captain gave us—it always points toward fair winds!',
       'انظروا إلى بوصلة الريح التي أهدتنا إياها القبطانة… إنها تشير دائماً نحو النسيم الصافي!',
     ),

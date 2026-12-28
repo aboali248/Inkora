@@ -16,7 +16,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 4,
-      y: 16,
+      y: 20,
       maxW: 41,
       tail: 'bottom-right',
       text: {
@@ -27,7 +27,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 4,
-      y: 17,
+      y: 20,
       maxW: 42,
       tail: 'bottom-left',
       text: {
@@ -38,7 +38,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 2,
-      bottom: 3,
+      bottom: 7,
       maxW: 42,
       tail: 'top-right',
       text: {
@@ -61,9 +61,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 4,
-      y: 15,
-      maxW: 43,
+      x: 34,
+      y: 16,
+      maxW: 42,
       tail: 'bottom-left',
       text: {
         en: 'Hard to starboard, Luffy! Ride the warm updraft right through the eye of the golden mist!',
@@ -72,10 +72,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 24,
-      maxW: 36,
-      tail: 'bottom-left',
+      x: 2,
+      y: 31,
+      maxW: 32,
+      tail: 'bottom-right',
       text: {
         en: 'Mainmast ropes are locked tight! Keep the sails angled or the wind will flip us!',
         ar: 'حبال الصاري مشدودة بإحكام! حافظوا على زاوية الأشرعة وإلا قلبتنا الريح!',
@@ -83,9 +83,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 2,
+      right: 8,
       bottom: 2,
-      maxW: 40,
+      maxW: 36,
       tail: 'top-right',
       text: {
         en: 'Waaah! Hold on tight, everyone—the ocean is glowing like liquid stars!',
@@ -108,7 +108,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 57,
+      y: 63,
       maxW: 39,
       tail: 'bottom-right',
       text: {
@@ -118,9 +118,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 3,
-      y: 57,
-      maxW: 41,
+      right: 5,
+      y: 63,
+      maxW: 40,
       tail: 'bottom-left',
       text: {
         en: 'A golden lighthouse floating above waterfalls… could that really be a legendary treasure?!',
@@ -129,9 +129,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 24,
+      x: 35,
       bottom: 2,
-      maxW: 46,
+      maxW: 44,
       tail: 'top-left',
       text: {
         en: 'Stay sharp. Anything that radiant in the Grand Line draws ruthless hunters.',
@@ -154,7 +154,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 15,
-      y: 28,
+      y: 32,
       maxW: 38,
       tail: 'bottom-right',
       text: {
@@ -165,9 +165,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 2,
-      y: 31,
-      maxW: 37,
-      tail: 'bottom-right',
+      y: 36,
+      maxW: 36,
+      tail: 'bottom-left',
       text: {
         en: 'Something frightened this whole island. Even the marketplace stalls were abandoned in a hurry.',
         ar: 'هناك ما أرعب الجزيرة بأسرها؛ حتى أكشاك السوق تُركت على عجل.',
@@ -176,7 +176,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 2,
-      bottom: 2,
+      bottom: 5,
       maxW: 44,
       tail: 'top-left',
       text: {
@@ -199,8 +199,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 5,
-      y: 16,
+      x: 4,
+      y: 23,
       maxW: 35,
       tail: 'bottom-left',
       text: {
@@ -211,9 +211,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 2,
-      bottom: 18,
+      bottom: 19,
       maxW: 44,
-      tail: 'top-right',
+      tail: 'top-left',
       text: {
         en: 'Without this prism, the Golden Lantern stays dark—and ships lose their way in the treacherous fog!',
         ar: 'من دون هذا المنشور يظلُّ الفانوس الذهبي مطفأً، فتتيه السفن في ضباب البحر الغادر!',
@@ -222,7 +222,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 2,
-      bottom: 2,
+      bottom: 3,
       maxW: 44,
       tail: 'top-left',
       text: {
@@ -247,8 +247,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 14,
-      maxW: 44,
+      y: 21,
+      maxW: 43,
       tail: 'bottom-right',
       text: {
         en: 'Iron-Gauntlet Kurogane shattered our outer harbor lamps so passing ships would drift into his ambush!',
@@ -257,7 +257,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 28,
+      x: 34,
       bottom: 2,
       maxW: 46,
       tail: 'top-right',
@@ -268,9 +268,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 49,
-      y: 16,
-      maxW: 31,
+      x: 50,
+      y: 22,
+      maxW: 32,
       tail: 'bottom-right',
       text: {
         en: 'A shortcut straight to the lighthouse?! Let us grab that prism and relight the sky before sunset!',
@@ -293,9 +293,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 4,
-      y: 4,
+      y: 10,
       maxW: 40,
-      tail: 'bottom-right',
+      tail: 'bottom-left',
       text: {
         en: 'Shishishi! Iron capture nets? Nice try—thanks for handing me a giant jump rope!',
         ar: 'شيشيشي! شباكُ أسرٍ حديدية؟ محاولةٌ ظريفة—شكراً على هذا الحبل العملاق!',
@@ -304,8 +304,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 16,
-      maxW: 37,
+      y: 21,
+      maxW: 36,
       tail: 'bottom-left',
       text: {
         en: 'Keep moving forward, everyone! Do not let the canyon wind tip the planks!',
@@ -314,9 +314,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      bottom: 3,
-      maxW: 44,
+      x: 4,
+      bottom: 10,
+      maxW: 43,
       tail: 'top-right',
       text: {
         en: 'Stay right behind me, Mr. Keeper! I will protect the star-key with everything I have!',
@@ -338,9 +338,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 30,
-      y: 15,
-      maxW: 40,
+      right: 16,
+      y: 11,
+      maxW: 39,
       tail: 'bottom-right',
       text: {
         en: 'Hand over the Golden Prism, Straw Hat! Whoever commands that beacon rules every sea lane!',
@@ -350,8 +350,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 32,
-      maxW: 37,
+      y: 37,
+      maxW: 36,
       tail: 'bottom-right',
       text: {
         en: 'No way! A lighthouse belongs to every free sailor on the sea—never to a tyrant like you!',
@@ -360,7 +360,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 34,
+      x: 38,
       bottom: 2,
       maxW: 44,
       tail: 'top-left',
@@ -384,8 +384,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 6,
-      y: 15,
+      x: 16,
+      y: 22,
       maxW: 38,
       tail: 'bottom-right',
       text: {
@@ -396,8 +396,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 2,
-      y: 29,
-      maxW: 33,
+      y: 32,
+      maxW: 32,
       tail: 'bottom-right',
       text: {
         en: 'Dragon Twister! Sending every last iron sphere right back to the clouds!',
@@ -407,7 +407,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 2,
-      y: 63,
+      y: 65,
       maxW: 38,
       tail: 'top-right',
       text: {
@@ -431,8 +431,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 29,
-      maxW: 38,
+      y: 33,
+      maxW: 37,
       tail: 'bottom-right',
       text: {
         en: 'Not one of these rookies gets past my blades. Race to the dome and beat Kurogane to the prism!',
@@ -441,9 +441,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 20,
-      y: 14,
-      maxW: 40,
+      x: 26,
+      y: 17,
+      maxW: 39,
       tail: 'bottom-right',
       text: {
         en: 'Counting on you, Zoro! Hold on tight, Chopper—we are taking the fast route to the top!',
@@ -453,7 +453,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 2,
-      y: 24,
+      y: 27,
       maxW: 34,
       tail: 'bottom-left',
       text: {
@@ -478,7 +478,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 3,
-      y: 13,
+      y: 17,
       maxW: 40,
       tail: 'bottom-left',
       text: {
@@ -489,8 +489,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 38,
-      maxW: 35,
+      y: 41,
+      maxW: 34,
       tail: 'bottom-right',
       text: {
         en: 'Gust Sword! Clearing the dust—Luffy, clear the bars!',
@@ -524,9 +524,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      y: 18,
-      maxW: 41,
-      tail: 'bottom-left',
+      y: 28,
+      maxW: 40,
+      tail: 'bottom-right',
       text: {
         en: 'Sorry I am late, Captain. The lower stairs are clear—Keeper Orin and Chopper are safe with me.',
         ar: 'عذراً على التأخير أيها القبطان؛ الدرج السفلي آمن، والحارس أورين وتشوبر تحت حمايتي.',
@@ -535,9 +535,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 2,
-      y: 27,
+      y: 35,
       maxW: 36,
-      tail: 'bottom-right',
+      tail: 'bottom-left',
       text: {
         en: 'Mirage Mist ready! Break his guard, Luffy—we have your back!',
         ar: 'ضباب السراب جاهز! اكسر دفاعه يا لوفي، نحن نُغطّي ظهرك!',
@@ -545,9 +545,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 20,
+      x: 24,
       bottom: 2,
-      maxW: 60,
+      maxW: 52,
       tail: 'top-left',
       text: {
         en: 'Shishishi! Nobody lays a finger on my crew or this island’s light! Now it is my turn, Iron-Fist!',
@@ -570,7 +570,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 3,
-      y: 16,
+      y: 22,
       maxW: 38,
       tail: 'bottom-right',
       text: {
@@ -580,8 +580,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 19,
+      x: 4,
+      y: 25,
       maxW: 36,
       tail: 'bottom-right',
       text: {
@@ -614,10 +614,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 24,
-      y: 17,
-      maxW: 34,
-      tail: 'bottom-left',
+      x: 18,
+      y: 20,
+      maxW: 36,
+      tail: 'bottom-right',
       text: {
         en: 'Heh. All that iron armor and they still sailed faster running away than charging in.',
         ar: 'همف، كل ذلك الدرع الحديدي ومع ذلك أبحروا في الهرب أسرع مما أبحروا في الهجوم.',
@@ -625,9 +625,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 10,
-      y: 26,
-      maxW: 35,
+      right: 7,
+      y: 34,
+      maxW: 36,
       tail: 'bottom-left',
       text: {
         en: 'The sea breeze just turned crystal clear! Come on, Keeper Orin—let us wake the beacon!',
@@ -637,7 +637,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 3,
-      bottom: 2,
+      bottom: 4,
       maxW: 46,
       tail: 'top-left',
       text: {
@@ -660,8 +660,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 50,
-      y: 17,
+      x: 32,
+      y: 21,
       maxW: 38,
       tail: 'bottom-left',
       text: {
@@ -672,8 +672,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 2,
-      y: 27,
-      maxW: 35,
+      y: 36,
+      maxW: 33,
       tail: 'bottom-left',
       text: {
         en: 'Look at the sea! Every lost ship out there just turned toward the light!',
@@ -707,9 +707,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 7,
-      y: 28,
-      maxW: 38,
+      x: 2,
+      y: 44,
+      maxW: 34,
       tail: 'bottom-left',
       text: {
         en: 'We did it!! Look at all those ships waving their lanterns—this island is shining like a star!',
@@ -718,9 +718,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 29,
-      y: 46,
-      maxW: 34,
+      x: 38,
+      y: 52,
+      maxW: 32,
       tail: 'bottom-left',
       text: {
         en: 'Every sailor in that harbor will remember this light for the rest of their lives.',
@@ -729,7 +729,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      right: 2,
+      right: 4,
       bottom: 2,
       maxW: 44,
       tail: 'top-right',
@@ -753,8 +753,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 26,
-      y: 14,
+      x: 28,
+      y: 23,
       maxW: 35,
       tail: 'bottom-right',
       text: {
@@ -765,7 +765,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 2,
-      y: 29,
+      y: 35,
       maxW: 35,
       tail: 'bottom-right',
       text: {
@@ -776,7 +776,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       right: 2,
-      y: 22,
+      y: 30,
       maxW: 35,
       tail: 'bottom-left',
       text: {
@@ -800,7 +800,7 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     {
       kind: 'speech',
       x: 2,
-      y: 21,
+      y: 32,
       maxW: 28,
       tail: 'bottom-right',
       text: {
@@ -810,9 +810,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 52,
-      y: 16,
-      maxW: 32,
+      x: 54,
+      y: 31,
+      maxW: 33,
       tail: 'bottom-right',
       text: {
         en: 'Then that farthest shining star right there is our next stop! Let us chart it, Nami!',
@@ -821,10 +821,10 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 26,
-      bottom: 2,
-      maxW: 48,
-      tail: 'top-left',
+      x: 18,
+      y: 16,
+      maxW: 46,
+      tail: 'bottom-left',
       text: {
         en: 'May that chart guide your crew wherever the wind calls—just as you returned light to our home.',
         ar: 'لتَهدِ هذه الخريطة طاقمكم حيثما تنادي الريح، تماماً كما أعدتم النور إلى ديارنا.',
@@ -845,8 +845,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 20,
-      y: 15,
+      x: 26,
+      y: 16,
       maxW: 36,
       tail: 'bottom-right',
       text: {
@@ -856,9 +856,9 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 2,
-      y: 41,
-      maxW: 37,
+      x: 6,
+      y: 48,
+      maxW: 34,
       tail: 'bottom-right',
       text: {
         en: 'Aw, you kids made me a flower garland?! Hehehe—stop it, you are making me blush!',
@@ -891,8 +891,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 54,
-      y: 16,
+      x: 48,
+      y: 23,
       maxW: 38,
       tail: 'bottom-left',
       text: {
@@ -902,8 +902,8 @@ export const ONE_PIECE_GOLDEN_COMPASS_BUBBLES: Record<string, StoryBubble[]> = {
     },
     {
       kind: 'speech',
-      x: 3,
-      y: 20,
+      x: 8,
+      y: 33,
       maxW: 32,
       tail: 'bottom-right',
       text: {

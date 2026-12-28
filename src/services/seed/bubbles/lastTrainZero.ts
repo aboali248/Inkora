@@ -488,12 +488,12 @@ export const LAST_TRAIN_ZERO_BUBBLES: Record<string, StoryBubble[]> = {
       'ومع فجرٍ ورديٍّ مشرق، تألقت أشجار القيقب على ضفة النهر بينما عبرت قطارات الصباح الجسر المضيء.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-right' },
+      { right: 2, y: 34, maxW: 34, tail: 'bottom-right' },
       'My gallery invited me to display the finished bridge painting next week—thank you all!',
       'دعاني المعرض لعرض لوحة الجسر المكتملة الأسبوع القادم… شكراً لكم جميعاً!',
     ),
     speech(
-      { x: 22, y: 24, maxW: 36, tail: 'bottom-right' },
+      { x: 24, y: 29, maxW: 35, tail: 'bottom-right' },
       'And we’ll be right there cheering in the front row—just like last night!',
       'وسنكون هناك نحيّيكِ في الصف الأول… تماماً كما فعلنا ليلة أمس!',
     ),

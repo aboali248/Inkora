@@ -20,7 +20,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'مهلاً… ثمة من يطرق بوابة الفانوس في هذه الساعة المتأخرة…',
     ),
     speech(
-      { x: 3, y: 55, maxW: 38, tail: 'bottom-left' },
+      { x: 8, y: 55, maxW: 36, tail: 'bottom-left' },
       'Forgive me, Miss Mei-Lin… winter chill stole my voice, and the children wait for tomorrow’s tale.',
       'اعذريني يا آنسة مي لين… لقد سلبني برد الشتاء صوتي، والأطفال ينتظرون حكاية الغد.',
     ),
@@ -106,7 +106,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الشروق الذهبي، تساقطت أزهار البرقوق فوق الفناء بينما عاد صوت الراوي الصافي يملأ الجبل.',
     ),
     speech(
-      { x: 2, y: 40, maxW: 40, tail: 'bottom-left' },
+      { x: 14, y: 40, maxW: 38, tail: 'bottom-left' },
       '“…and so the tiny emerald dragon bowed to the ancient turtle of the mist!”',
       '«…وهكذا انحنى التنين الزمردي الصغير إجلالاً لحارس الضباب العتيق!»',
     ),
@@ -265,7 +265,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'ثبّت الإطار الحريري جيداً… والآن يا تشينغ، أطلق ألطف لهبٍ زمردي!',
     ),
     speech(
-      { x: 36, y: 36, maxW: 32, tail: 'bottom-left' },
+      { x: 36, y: 36, maxW: 32, tail: 'top-right' },
       'Look at that starlight fire—the mountain wind can’t touch it!',
       'انظروا إلى اللهب النجمي… لم تعد ريح الجبل تقوى على إطفائه!',
     ),
@@ -326,7 +326,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'حتى الأزهار الذهبية بدأت تذبل… لم يهدأ النبع هكذا من قبل.',
     ),
     speech(
-      { x: 3, bottom: 4, maxW: 44, tail: 'top-right' },
+      { x: 3, bottom: 2, maxW: 36, tail: 'top-right' },
       'The water isn’t dry—it feels chilled and tangled upstream. Qing senses something sleeping in the high cavern.',
       'الماء لم يجفّ… بل يبدو عالقاً وبارداً عند المنبع. تشينغ يستشعر شيئاً نائماً في الكهف العالي.',
     ),
@@ -363,7 +363,7 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'وداخل الكهف المضاء بشعاع الشمس استقر برعم لوتسٍ زمردي عملاق تلتفّ حوله جذورٌ فضية متشابكة.',
     ),
     speech(
-      { right: 4, y: 35, maxW: 38, tail: 'bottom-left' },
+      { x: 44, y: 35, maxW: 38, tail: 'bottom-left' },
       'No wonder the spring slowed down—winter roots knotted around the Emerald Lotus before it could bloom!',
       'لا عجب أن النبع تباطأ… فقد التفّت جذور الشتاء حول اللوتس الزمردي ومنعته من التفتّح!',
     ),
@@ -449,12 +449,12 @@ export const JADE_DRAGON_APOTHECARY_BUBBLES: Record<string, StoryBubble[]> = {
       'فوق الشلالات المتدفقة، صبّت مي لين شاي اللوتس الزمردي العطر في شرفتها.',
     ),
     speech(
-      { x: 6, y: 35, maxW: 38, tail: 'bottom-right' },
+      { x: 10, y: 38, maxW: 38, tail: 'bottom-right' },
       'This cup tastes like spring sunshine—thank you for saving our stream, Miss Mei-Lin!',
       'مذاق هذا الكوب كدفء الربيع… شكراً على إنقاذ نبعنا يا آنسة مي لين!',
     ),
     speech(
-      { right: 4, y: 20, maxW: 38, tail: 'bottom-left' },
+      { right: 4, y: 20, maxW: 38, tail: 'bottom-right' },
       'Not me alone—every creature on this cliff helped the spring remember its song!',
       'ليس وحدي… بل ساعد كل كائنٍ على هذا الجرف النبعَ كي يتذكر لحنه!',
     ),
