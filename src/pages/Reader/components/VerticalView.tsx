@@ -21,6 +21,7 @@ interface VerticalViewProps {
   playingVoiceKey: string | null;
   onPlayVoice: (pageSrc: string, bubbleIdx: number, bubble: StoryBubble) => void;
   zoom: number;
+  renderAfterPage?: (pageSrc: string, pageIndex: number) => React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -41,6 +42,7 @@ export function VerticalView({
   playingVoiceKey,
   onPlayVoice,
   zoom,
+  renderAfterPage,
   children,
 }: VerticalViewProps) {
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -128,6 +130,7 @@ export function VerticalView({
             fadeTop={i > 0}
             fadeBottom={i < pages.length - 1}
           />
+          {renderAfterPage && <div className="px-2 sm:px-3">{renderAfterPage(src, i)}</div>}
         </div>
       ))}
       {children}

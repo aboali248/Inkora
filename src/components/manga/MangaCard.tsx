@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
+import { GitBranch } from 'lucide-react';
 import type { Manga } from '@/types/manga';
 import { CoverImage } from './CoverImage';
 import { useLang } from '@/contexts/LanguageContext';
 import { useHistory } from '@/contexts/HistoryContext';
 import { useCatalog } from '@/contexts/CatalogContext';
 import { chaptersOf } from '@/services/catalogService';
+import { isInteractiveStory } from '@/services/seed/interactiveStories';
 import { formatNumber } from '@/utils/format';
 import { pick } from '@/utils/localized';
 import { cn } from '@/utils/cn';
@@ -40,6 +42,12 @@ export function MangaCard({ manga, className, priority }: MangaCardProps) {
     >
       <div className="relative aspect-[2/3] overflow-hidden rounded-2xl shadow-lg shadow-black/20 ring-1 ring-line transition duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-primary/20 group-focus-visible:ring-2 group-focus-visible:ring-primary">
         <CoverImage src={manga.cover} alt="" eager={priority} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105" />
+        {isInteractiveStory(manga.id) && (
+          <span className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#120e1e]/88 px-2.5 py-1 text-[10px] font-extrabold text-amber-300 shadow-lg ring-1 ring-amber-400/45 backdrop-blur-md">
+            <GitBranch className="size-3 shrink-0" aria-hidden />
+            {t('reader.interactiveBadge')}
+          </span>
+        )}
         {hist && pct > 0 && (
           <div className="absolute inset-x-0 bottom-0 h-1.5 bg-black/55" aria-hidden>
             <div className="h-full bg-primary transition-[width] duration-500" style={{ width: `${pct}%` }} />

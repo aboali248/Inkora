@@ -18,6 +18,7 @@ interface PagedViewProps {
   playingVoiceKey: string | null;
   onPlayVoice: (pageSrc: string, bubbleIdx: number, bubble: StoryBubble) => void;
   zoom: number;
+  renderAfterPage?: (pageSrc: string, pageIndex: number) => React.ReactNode;
 }
 
 export function PagedView({
@@ -35,16 +36,19 @@ export function PagedView({
   playingVoiceKey,
   onPlayVoice,
   zoom,
+  renderAfterPage,
 }: PagedViewProps) {
   const shown = displayOrder(spreadPages(index, pages.length, mode), direction);
   const isDouble = mode === 'double' && shown.length > 1;
   const zoomed = zoom > 100;
   const maxHeight = zoomed ? 'max-h-none' : 'max-h-[calc(100dvh-7rem)]';
   const zoomStyle = zoomed ? { width: `${zoom}%`, maxWidth: `${Math.round(896 * (zoom / 100))}px` } : undefined;
+  const extraNode = renderAfterPage && pages[index] ? renderAfterPage(pages[index]!, index) : null;
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center py-20" dir="ltr">
+    <div className="flex min-h-dvh w-full flex-col items-center justify-center py-20">
       <div
+        dir="ltr"
         style={zoomStyle}
         className="flex items-center justify-center gap-0 transition-[width,max-width] duration-200"
       >
@@ -79,6 +83,7 @@ export function PagedView({
           );
         })}
       </div>
+      {extraNode && <div className="w-full px-3">{extraNode}</div>}
     </div>
   );
 }

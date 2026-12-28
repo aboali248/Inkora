@@ -1,12 +1,16 @@
-import { Settings2, X } from 'lucide-react';
+import { Settings2, Wind, X } from 'lucide-react';
 import { useLang } from '@/contexts/LanguageContext';
+import { pick } from '@/utils/localized';
 import { formatNumber } from '@/utils/format';
 import type { AutoScrollSpeed, BubbleSize, FocusInterval, ReaderSettings } from '@/types/reader';
+import type { StoryAmbienceProfile } from '@/services/seed/storyAmbience';
 import { cn } from '@/utils/cn';
 
 interface SettingsPanelProps {
   settings: ReaderSettings;
   hasVoice: boolean;
+  ambience: StoryAmbienceProfile;
+  ambientDucking: boolean;
   onChange: (patch: Partial<ReaderSettings>) => void;
   onClose: () => void;
   dark: boolean;
@@ -60,7 +64,7 @@ function Option<T extends string | number>({
   );
 }
 
-export function SettingsPanel({ settings, hasVoice, onChange, onClose, dark }: SettingsPanelProps) {
+export function SettingsPanel({ settings, hasVoice, ambience, ambientDucking, onChange, onClose, dark }: SettingsPanelProps) {
   const { t, lang } = useLang();
   return (
     <div
@@ -143,6 +147,42 @@ export function SettingsPanel({ settings, hasVoice, onChange, onClose, dark }: S
             ]}
           />
         )}
+
+        <div className="space-y-1.5">
+          <Option
+            dark={dark}
+            cols={2}
+            label={t('reader.ambient')}
+            current={settings.ambientEnabled ? 'on' : 'off'}
+            onPick={(v) => onChange({ ambientEnabled: v === 'on' })}
+            options={[
+              { value: 'on', label: t('reader.ambientOn') },
+              { value: 'off', label: t('reader.ambientOff') },
+            ]}
+          />
+          <p className={cn('inline-flex items-center gap-1 text-[9.5px] leading-snug', dark ? 'text-white/55' : 'text-black/55')}>
+            <Wind className="size-3 shrink-0 text-teal-400" aria-hidden />
+            <span>
+              {pick(ambience.label, lang)}
+              {ambientDucking ? ` · ${t('reader.ambientDucking')}` : ''}
+            </span>
+          </p>
+          {settings.ambientEnabled && (
+            <Option<number>
+              dark={dark}
+              cols={4}
+              label={t('reader.ambientVolume')}
+              current={settings.ambientVolume}
+              onPick={(v) => onChange({ ambientVolume: v })}
+              options={[
+                { value: 25, label: '25%' },
+                { value: 50, label: '50%' },
+                { value: 75, label: '75%' },
+                { value: 100, label: '100%' },
+              ]}
+            />
+          )}
+        </div>
 
         <Option<number>
           dark={dark}

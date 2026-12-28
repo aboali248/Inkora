@@ -9,9 +9,11 @@ import {
   List,
   Settings2,
   SlidersHorizontal,
+  Wind,
 } from 'lucide-react';
 import type { Chapter, Manga } from '@/types/manga';
 import type { ReaderSettings } from '@/types/reader';
+import type { StoryAmbienceProfile } from '@/services/seed/storyAmbience';
 import { useLang } from '@/contexts/LanguageContext';
 import { pick } from '@/utils/localized';
 import { formatNumber } from '@/utils/format';
@@ -25,10 +27,13 @@ interface ReaderTopBarProps {
   hasVoice: boolean;
   storyPlaying: boolean;
   storyPaused: boolean;
+  ambience: StoryAmbienceProfile;
+  ambientActive: boolean;
+  ambientDucking: boolean;
   panel: string | null;
   settings: ReaderSettings;
   onToggleStoryPlay: () => void;
-  onPanel: (p: 'chapters' | 'tools' | 'settings') => void;
+  onPanel: (p: 'chapters' | 'tools' | 'settings' | 'ambient') => void;
 }
 
 export function ReaderTopBar({
@@ -39,6 +44,9 @@ export function ReaderTopBar({
   hasVoice,
   storyPlaying,
   storyPaused,
+  ambience,
+  ambientActive,
+  ambientDucking,
   panel,
   settings,
   onToggleStoryPlay,
@@ -113,7 +121,46 @@ export function ReaderTopBar({
             </button>
           )}
 
-          {/* Grouped Reading Tools button: Focus Mode, 5s/8s/10s Timer, Voice Mute, Auto-Scroll, Fullscreen, Hide */}
+          {/* Pure non-musical environmental soundscape picker button */}
+          <button
+            type="button"
+            onClick={() => onPanel('ambient')}
+            aria-expanded={panel === 'ambient'}
+            aria-label={`${t('reader.ambientChoose')}: ${pick(ambience.label, lang)}`}
+            title={`${t('reader.ambientChoose')} · ${pick(ambience.label, lang)}${ambientDucking ? ` (${t('reader.ambientDucking')})` : ''}`}
+            className={cn(
+              iconBtn,
+              'relative',
+              panel === 'ambient'
+                ? activeBtn
+                : settings.ambientEnabled && ambientActive
+                  ? ambientDucking
+                    ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/45 hover:bg-emerald-500/30'
+                    : 'bg-teal-500/18 text-teal-300 ring-1 ring-teal-400/35 hover:bg-teal-500/28'
+                  : settings.ambientEnabled
+                    ? 'bg-teal-500/10 text-teal-200/80 ring-1 ring-teal-400/25 hover:bg-teal-500/22'
+                    : dark
+                      ? 'bg-white/8 text-white/55 hover:bg-white/15 hover:text-white'
+                      : 'bg-black/6 text-black/50 hover:bg-black/12 hover:text-black',
+            )}
+          >
+            <Wind className={cn('size-4 shrink-0', ambientDucking && 'opacity-70')} aria-hidden />
+            {settings.ambientEnabled && (
+              <span
+                aria-hidden
+                className={cn(
+                  'absolute end-1.5 top-1.5 size-1.5 rounded-full',
+                  !ambientActive
+                    ? 'bg-white/60 animate-ping'
+                    : ambientDucking
+                      ? 'bg-amber-300 animate-pulse'
+                      : 'bg-teal-400',
+                )}
+              />
+            )}
+          </button>
+
+          {/* Grouped Reading Tools button: Focus Mode, 5s/8s/10s Timer, Voice Mute, Ambience, Auto-Scroll, Fullscreen, Hide */}
           <button
             type="button"
             onClick={() => onPanel('tools')}
