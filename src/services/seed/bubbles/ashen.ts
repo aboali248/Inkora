@@ -172,7 +172,7 @@ export const ASHEN_BUBBLES: Record<string, StoryBubble[]> = {
       'فوق آخر جسرٍ يخرج من العاصمة، وقف كايلن وحده بين النار وشعبه.',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 21, tail: 'top-left' },
+      { x: 2, y: 40, maxW: 27, tail: 'bottom-left' },
       'The lords won’t forgive a burned bridge.',
       'لن يغفر السادة إحراق الجسر.',
     ),

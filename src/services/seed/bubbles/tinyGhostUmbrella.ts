@@ -74,7 +74,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'كوتارو!! لقد عدت! بحثنا عنك عند كل بركة ماءٍ في الجبل!',
     ),
     speech(
-      { x: 36, y: 64, maxW: 38, tail: 'bottom-left' },
+      { x: 41, y: 65, maxW: 38, tail: 'bottom-left' },
       'Our deepest gratitude, kind girl in the yellow coat—may clear skies follow you!',
       'جزيل شكرنا لكِ أيتها الفتاة الطيبة ذات المعطف الأصفر… لترافقكِ السماء الصافية دوماً!',
     ),
@@ -211,12 +211,12 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
   ],
   '/stories/tiny-ghost-umbrella/images/08.webp': [
     narr(
-      { x: 2, y: 2, maxW: 38 },
+      { right: 2, y: 2, maxW: 36 },
       'As the silver full moon broke through the clouds, the grand Moon Parade began beneath a glowing archway!',
       'ومع إشراق البدر الفضي بين الغيوم، انطلق موكب القمر الكبير تحت البوابة المضيئة!',
     ),
     speech(
-      { right: 2, y: 2, maxW: 34, tail: 'bottom-left' },
+      { x: 2, y: 2, maxW: 36, tail: 'bottom-right' },
       'Boom-boom-tat! Forward march, origami brigade—the festival is saved!!',
       'دوم-دوم-تا! تقدّموا يا فرقة الأوريغامي… لقد أنقذنا المهرجان!!',
     ),
@@ -248,7 +248,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'حلّقت مئات الفوانيس الورقية الذهبية والوردية بهدوء فوق البلدة النائمة تحت ضوء القمر.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { right: 2, y: 29, maxW: 38, tail: 'bottom-left' },
       'Guard your clear umbrella well, Captain Nour—until the next rainy adventure!',
       'احفظي مظلتكِ الشفافة جيداً يا قائدة نور… حتى مغامرتنا الممطرة القادمة!',
     ),
@@ -368,7 +368,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'وبانتظار الغيمة الفضية، تزيّنت ساحة المعبد كلها بعشرات فوانيس الثلج المضيئة ورجال الثلج الصغار!',
     ),
     speech(
-      { x: 2, y: 54, maxW: 44, tail: 'top-left' },
+      { x: 2, y: 54, maxW: 38, tail: 'top-right' },
       'Warm cocoa, glowing snow-domes, and twenty giggling ghosts—winter might be my favorite season now!',
       'مشروبٌ دافئ وقباب ثلجٍ مضيئة وعشرون شبحاً ضاحكاً… ربما صار الشتاء فصلي المفضل الآن!',
     ),
@@ -400,7 +400,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت الفوانيس الطافية والثلج الهادئ، نزلت نور درجات المعبد بسعادة في طريقها إلى البيت.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 40, tail: 'bottom-left' },
+      { x: 46, y: 26, maxW: 36, tail: 'bottom-right' },
       'Safe journey down the hill, Captain Nour! Next spring we’ll chase cherry blossoms together!',
       'رحلةً آمنة يا قائدة نور! وفي الربيع القادم سنطارد أزهار الكرز معاً!',
     ),
@@ -444,19 +444,19 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'وما إن ارتدى مظلته الورقية الجديدة حتى دار الصغير فرحاً ناثراً بتلات الكرز المتلألئة في الساحة!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 42, tail: 'top-right' },
+      { x: 56, bottom: 2, maxW: 34, tail: 'top-right' },
       'Look at him twirl, Kotaro—he’s summoning a whole rainbow of cherry-blossom rain!',
       'انظر إليه وهو يدور يا كوتارو… إنه يصنع مطراً مبهجاً من أزهار الكرز!',
     ),
   ],
   '/stories/tiny-ghost-umbrella/images/16.webp': [
     narr(
-      { x: 2, y: 2, maxW: 36 },
+      { right: 2, y: 2, maxW: 38 },
       'Beneath a sunlit tunnel of pink cherry branches, Nour led a merry parade of shrine spirits carrying blossom lanterns.',
       'وتحت نفقٍ مشمس من أغصان الكرز، قادت نور موكباً مرحاً من الأرواح الصغيرة بفوانيسها الوردية.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { x: 2, y: 2, maxW: 34, tail: 'bottom-right' },
       'Forward march, spring parade! Pinwheels high and paper lanterns glowing!',
       'تقدّموا يا موكب الربيع! ارفعوا الدوّارات الورقية وأضيئوا الفوانيس!',
     ),
@@ -476,7 +476,7 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'انظر… علّق تعليقة زهرة كرزٍ ذهبية إلى جوار الخوذة والفانوس وندفة الشتاء!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 40, tail: 'top-right' },
+      { x: 54, bottom: 2, maxW: 34, tail: 'top-right' },
       'Four golden charms for four unforgettable seasons under one clear umbrella!',
       'أربع تعليقاتٍ ذهبية لأربعة فصولٍ لا تُنسى تحت مظلةٍ شفافةٍ واحدة!',
     ),
@@ -488,12 +488,12 @@ export const TINY_GHOST_UMBRELLA_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت غسق الربيع البنفسجي، ارتفعت الفوانيس الورقية المضيئة نحو السماء وسط دوّامةٍ من بتلات الكرز.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 38, tail: 'bottom-left' },
+      { x: 46, y: 26, maxW: 36, tail: 'bottom-right' },
       'Until the next raindrop falls, Captain Nour—your shrine guard stands ever ready!',
       'حتى تهطل قطرة المطر القادمة يا قائدة نور… سيبقى حرس المعبد دائماً على أهبة الاستعداد!',
     ),
     speech(
-      { x: 2, y: 21, maxW: 38, tail: 'bottom-right' },
+      { x: 2, y: 29, maxW: 36, tail: 'bottom-right' },
       'Wave goodbye to our little pink friend too—we’ll bring twice as many treats next time!',
       'لوّحوا بالوداع لصديقنا الوردي الصغير أيضاً… سأحضر ضعف الحلوى في المرة القادمة!',
     ),

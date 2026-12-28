@@ -25,7 +25,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند القمة المتجمدة، توهّجت عينان زرقاوان كالجليد وسط العاصفة.',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-right' },
+      { x: 2, bottom: 2, maxW: 34, tail: 'top-right' },
       'There it is—wait… why is it limping instead of charging?!',
       'ها هو هناك… مهلاً، لماذا يعرج بدلاً من أن ينقضّ عليّ؟!',
     ),
@@ -52,14 +52,14 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'أنت… لقد أنقذت حياتي للتو؟ لماذا؟!',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
+      { right: 10, bottom: 2, maxW: 44, tail: 'top-right' },
       'Wait—three tiny cubs… and an iron snare?! You weren’t cursing the village—you were protecting them!',
       'مهلاً… ثلاثة جراءٍ صغيرة وفخٌّ حديدي؟! لم تكن تؤذي القرية… بل كنت تحميهم!',
     ),
   ],
   '/stories/winter-wolf-flute/images/03.webp': [
     speech(
-      { x: 2, y: 2, maxW: 44, tail: 'bottom-left' },
+      { x: 5, y: 2, maxW: 42, tail: 'bottom-left' },
       'Hold steady, giant… one more pull and this rusted iron breaks!',
       'اثبت أيها العملاق… شدّةٌ أخيرة وسينكسر هذا الحديد الصدئ!',
     ),
@@ -69,7 +69,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'مزّق وشاحه القرمزي ليضمد المخلب… بينما راحت الجراء الثلاثة تتفحّص حذاءه.',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { x: 5, bottom: 2, maxW: 42, tail: 'top-left' },
       'There—your paw is free. Now let’s tell the mountain this storm is over.',
       'ها قد تحرّر مخلبك أخيراً… والآن لنخبر الجبل أن هذه العاصفة قد انتهت.',
     ),
@@ -221,12 +221,12 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'انظروا فوق الصخرة! لقد حوّل بدرٌ وذئب الثلج الفضي سيل الجليد معاً!',
     ),
     speech(
-      { right: 2, y: 49, maxW: 40, tail: 'top-right' },
+      { right: 8, y: 49, maxW: 38, tail: 'top-right' },
       'Hear that cheering, giant? Nobody in the highlands will ever fear you again.',
       'أتسمع هذا الهتاف أيها العملاق؟ لن يخشاك أحدٌ في الجبال بعد اليوم.',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { x: 5, bottom: 2, maxW: 42, tail: 'top-left' },
       'Warm bread and fresh river trout by the cairn—our humble thanks to the mountain’s true guardians!',
       'خبزٌ دافئ وسمكٌ طازج عند حجر الغابة… شكرنا المتواضع لحراس الجبل الحقيقيين!',
     ),
@@ -282,12 +282,12 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'وفجأةً، خطفت ريحٌ جبلية عاتية فانوس طفلةٍ صغيرة نحو الممر الثلجي المظلم!',
     ),
     speech(
-      { x: 2, y: 56, maxW: 42, tail: 'top-right' },
+      { x: 14, y: 56, maxW: 44, tail: 'top-right' },
       'Little Lina ran after her lantern toward the upper pines—bring torches, hurry!!',
       'ركضت الصغيرة لينا خلف فانوسها نحو غابة الصنوبر العليا… أحضروا المصابيح سريعاً!!',
     ),
     speech(
-      { x: 2, y: 68, maxW: 40, tail: 'bottom-right' },
+      { x: 2, bottom: 2, maxW: 36, tail: 'top-right' },
       'Don’t worry—I know every ridge trail! I’ll find her before the frost deepens!',
       'لا تقلقوا… أعرف كل دروب القمة! سأجدها قبل أن يشتد الصقيع!',
     ),
@@ -319,7 +319,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'وجالسةً بسعادة فوق ظهر الذئب الفضي الدافئ، عادت لينا عبر درب الغابة المضيء.',
     ),
     speech(
-      { right: 2, y: 41, maxW: 42, tail: 'top-right' },
+      { right: 4, y: 41, maxW: 40, tail: 'top-right' },
       'Hold tight to his silver fur, Lina—the village bridge is just past the next bend!',
       'تمسّكي جيداً بفرائه الفضي يا لينا… جسر القرية خلف هذا المنعطف مباشرةً!',
     ),
@@ -378,12 +378,12 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'هاها، على مهلكما أيتها الجراء المرحة… أحضرنا كستناء دافئة لكم جميعاً!',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { x: 6, bottom: 2, maxW: 42, tail: 'top-left' },
       'Accept this silver-ringed cedar flute, Badr—carved by the whole village to carry our gratitude.',
       'اقبل هذا الناي المصنوع من خشب الأرز وحلقات الفضة يا بدر… هدية القرية كلها امتناناً لك.',
     ),
     speech(
-      { right: 2, y: 68, maxW: 36, tail: 'bottom-right' },
+      { right: 4, y: 67, maxW: 36, tail: 'bottom-right' },
       'Brothers of winter and spring… never parted, whatever storm blows.',
       'أخوان في الشتاء والربيع… لا تفرّقنا أي عاصفة.',
     ),
@@ -400,7 +400,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'وعند الفجر الوردي الذهبي، ذابت أضواء الشفق برفق في صباحٍ مشرق فوق القمم المثلجة.',
     ),
     speech(
-      { right: 2, y: 2, maxW: 42, tail: 'bottom-left' },
+      { x: 34, y: 25, maxW: 38, tail: 'bottom-left' },
       'Look at the valley below—every chimney is curling peacefully with morning smoke.',
       'انظر إلى الوادي في الأسفل… كل مدخنةٍ ترسل دخان الصباح بأمانٍ وسلام.',
     ),
@@ -434,7 +434,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'كان تيار الذوبان قد أزاح الجسر الخشبي، فعلقَت لينا وشيخان فوق صخرةٍ وسط المجرى.',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-right' },
+      { x: 4, bottom: 2, maxW: 36, tail: 'top-right' },
       'Hold steady on the rock, Lina—Badr and the Snow Wolf are right above the rapids!',
       'اثبتي فوق الصخرة يا لينا… بدر وذئب الثلج وصلا للتو فوق المنحدر!',
     ),
@@ -444,7 +444,7 @@ export const WINTER_WOLF_FLUTE_BUBBLES: Record<string, StoryBubble[]> = {
       'شقّت نغمة نايٍ صافية هدير المياه.',
     ),
     speech(
-      { right: 2, bottom: 2, maxW: 44, tail: 'top-left' },
+      { right: 2, bottom: 2, maxW: 44, tail: 'top-right' },
       'Carry the rope across, my brother—let’s pull that timber beam back into place!',
       'اعبر بالحبل إلى الضفة يا أخي… لنعيد تثبيت جذع الجسر في مكانه!',
     ),

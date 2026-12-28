@@ -265,7 +265,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'غير أن صمتاً قلقاً خيّم على جسر الأرز الخشبي بدلاً من رنين جرس المعبد المسائي.',
     ),
     speech(
-      { x: 2, y: 53, maxW: 42, tail: 'top-left' },
+      { x: 2, y: 49, maxW: 42, tail: 'top-right' },
       'Masked wanderers took the shrine’s sacred bell… they’re demanding our spring harvest by midnight!',
       'استولى قطاع طرقٍ مقنعون على جرس المعبد المقدس… ويطالبون بمحصول الربيع كله قبل منتصف الليل!',
     ),
@@ -275,7 +275,7 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'لا قطعة نقودٍ واحدة؟ إذن لن يعبر أحدٌ هذا الجسر… وسنصهر هذا الجرس قبل الفجر!',
     ),
     speech(
-      { x: 2, y: 66, maxW: 38, tail: 'bottom-right' },
+      { x: 2, y: 69, maxW: 38, tail: 'bottom-right' },
       'I promised Shiro I would never draw steel in anger again…',
       'لقد عاهدت شيرو ألا أستلّ نصلي بغضبٍ بعد اليوم…',
     ),
@@ -361,17 +361,17 @@ export const MOONLIT_BUBBLES: Record<string, StoryBubble[]> = {
       'انظروا… إنهم يفرّون خلف التل البعيد! لن يزعجوا جرسنا مجدداً أبداً!',
     ),
     speech(
-      { x: 2, y: 55, maxW: 32, tail: 'top-right' },
+      { x: 2, y: 51, maxW: 35, tail: 'top-right' },
       'Thank you, Miss Samurai! Please take this spring camellia for your sword’s white flower!',
       'شكراً لكِ يا آنسة الساموراي! تفضّلي زهرة الكاميليا الربيعية هذه لتضعيها بجوار زهرتكِ البيضاء!',
     ),
     narr(
-      { right: 2, y: 56, maxW: 40 },
+      { right: 2, y: 54, maxW: 40 },
       'Gently tying the fresh camellia beside Shiro’s white cherry blossom, Kuroha smiled with quiet peace.',
       'عقدت كوروها زهرة الكاميليا برفقٍ إلى جوار زهرة شيرو البيضاء، وارتسمت على وجهها ابتسامة سلامٍ عميق.',
     ),
     speech(
-      { x: 18, y: 68, maxW: 40, tail: 'bottom-right' },
+      { right: 3, y: 74, maxW: 44, tail: 'bottom-left' },
       'Did you see that, Shiro? We kept the bridge safe without unsheathing steel once.',
       'أرأيتِ ذلك يا شيرو؟ لقد حمينا الجسر دون أن نستلّ الفولاذ مرّةً واحدة.',
     ),

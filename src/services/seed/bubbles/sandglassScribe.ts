@@ -378,7 +378,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'إسطرلابٌ نحاسي وبرديةٌ فارغة لكل واحدٍ منكم… من يريد رسم خريطة قمر الليلة؟',
     ),
     speech(
-      { x: 2, bottom: 2, maxW: 44, tail: 'top-right' },
+      { x: 2, bottom: 2, maxW: 44, tail: 'top-left' },
       'Me first, Tariq! Teach us how to read the falcon constellation!',
       'أنا أولاً يا طارق! علّمنا كيف نقرأ كوكبة الصقر المضيء!',
     ),
@@ -471,7 +471,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'وتحت النجوم اجتمع علماء الصحراء وأطفال النيل حول النبع يتبادلون القصص المضيئة.',
     ),
     speech(
-      { right: 2, y: 68, maxW: 36, tail: 'bottom-right' },
+      { right: 2, y: 68, maxW: 36, tail: 'bottom-left' },
       'Fill every crystal bottle—this light belongs to every library across the sands!',
       'املؤوا كل قارورةٍ بلورية… هذا النور ملكٌ لكل مكتبةٍ على امتداد الصحراء!',
     ),
@@ -483,7 +483,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'وفي شروق اليوم التالي فوق المكتبة الكبرى، رفع جيلٌ جديد من الكتّاب الصغار بردياتٍ تضيء بالحبر الحي.',
     ),
     speech(
-      { x: 2, y: 22, maxW: 36, tail: 'bottom-right' },
+      { x: 10, y: 28, maxW: 36, tail: 'bottom-right' },
       'From river harbor to desert dune, every child now holds a piece of the sky!',
       'من ميناء النهر حتى كثبان الصحراء، بات كل طفلٍ يحمل قطعةً من السماء!',
     ),
@@ -493,7 +493,7 @@ export const SANDGLASS_SCRIBE_BUBBLES: Record<string, StoryBubble[]> = {
       'حلّق عالياً يا صقر النجوم… فقصصنا ستسافر أبعد من كل القوافل!',
     ),
     speech(
-      { x: 2, bottom: 16, maxW: 44, tail: 'top-right' },
+      { x: 2, bottom: 16, maxW: 44, tail: 'top-left' },
       'Look, Tariq! Our scrolls glow just as brightly as the morning sun!',
       'انظر يا طارق! بردياتنا تتلألأ بضياءٍ يضاهي شمس الصباح!',
     ),

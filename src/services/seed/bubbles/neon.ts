@@ -71,7 +71,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'فوق المطر، تعرض أبراج الشركة أحلاماً مسروقة على كل شاشة.',
     ),
     speech(
-      { x: 3, y: 56, maxW: 42, tail: 'top-left' },
+      { x: 3, y: 56, maxW: 42, tail: 'top-right' },
       'Found the master ledger… they didn’t delete my past—they bottled it and sold it!',
       'وجدت السجل الرئيسي… لم يحذفوا ماضيّ، بل عبّؤوه وباعوه!',
     ),
@@ -117,7 +117,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'صورةٌ متصدعة… مينهو. هو من اقتطعوه من ذاكرتي.',
     ),
     speech(
-      { x: 48, y: 24, maxW: 46, tail: 'bottom-right' },
+      { right: 3, y: 34, maxW: 40, tail: 'bottom-right' },
       'That pink jar? Rare summer memory—reserved for the Blossom Spire vault tonight.',
       'تلك القارورة الوردية؟ ذكرى صيفٍ نادرة… محجوزةٌ لخزنة برج الزهرة الليلة.',
     ),
@@ -202,7 +202,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'داخل البرج امتدّ قبوٌ مهيب يحوي عشرة آلاف حياةٍ مسروقة في قوارير.',
     ),
     speech(
-      { x: 26, y: 34, maxW: 24, tail: 'bottom-right' },
+      { x: 4, y: 34, maxW: 28, tail: 'bottom-right' },
       'Too slow—missed me!',
       'بطيءٌ جداً… أخطأتني!',
     ),
@@ -322,7 +322,7 @@ export const NEON_BUBBLES: Record<string, StoryBubble[]> = {
       'لنتفرّق عند المنحدر! استدرج المسيّرات بالدراجة… وأنا سأقفز مباشرةً نحو الشاحنة!',
     ),
     speech(
-      { right: 3, y: 69, maxW: 31, tail: 'bottom-right' },
+      { right: 3, y: 69, maxW: 31, tail: 'bottom-left' },
       'Careful, Sora—I’ll swing right back beside the rear bumper in ten seconds flat!',
       'انتبهي يا سورا… سأعود بالضبط إلى جانب المصدّ الخلفي خلال عشر ثوانٍ!',
     ),
